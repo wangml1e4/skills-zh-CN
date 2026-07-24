@@ -1,5 +1,5 @@
 interface:
-  display_name: "Writing Great Skills"
-  short_description: "Principles for predictable skills"
+  display_name: "编写优秀技能"
+  short_description: "可预测技能的原则"
 policy:
   allow_implicit_invocation: false

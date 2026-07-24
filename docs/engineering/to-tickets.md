@@ -1,56 +1,55 @@
-Quickstart:
+快速入门：
 
 ```bash
-npx skills add mattpocock/skills --skill=to-tickets
+npx skills add wangml1e4/skills-zh-CN --skill=to-tickets
 ```
 
 ```bash
 npx skills update to-tickets
 ```
 
-[Source](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-tickets)
+[来源](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-tickets)
 
-## What it does
+## 它的作用
 
-`to-tickets` breaks a plan, spec, or the current conversation into a set of **tickets** — each a tracer-bullet vertical slice — and publishes them to your configured tracker, with every ticket declaring the tickets that block it.
+`to-tickets` 将计划、规范或当前对话分解为一组**票证**（每个票证都是追踪器子弹垂直切片）并将它们发布到您配置的跟踪器，每个票证都声明阻止它的票证。
 
-Every ticket is a **tracer bullet** — a thin *vertical* slice that cuts through all integration layers end-to-end (schema, API, UI, tests), never a horizontal slice of one layer. A completed slice is demoable or verifiable on its own, which is what makes each ticket safe to hand to an agent.
+每一张票都是一个**示踪子弹**——一个薄的*垂直*切片，端到端地贯穿所有集成层（架构、API、UI、测试），而不是一层的水平切片。完整的切片可以自行拆卸或验证，这使得每张票证都可以安全地交给代理。
 
-## When to reach for it
+## 何时伸手去拿它
 
-You invoke this by typing `/to-tickets` — the agent won't reach for it on its own.
+您可以通过输入 `/to-tickets` 来调用它 - 代理不会自行获取它。
 
-Reach for it once you have an agreed plan or a written spec and you want it split into tickets. Point it at the conversation, or pass a spec or issue reference and it fetches the body and comments first. If the change hasn't been written up as a spec yet, produce one first — for that, use [to-spec](https://aihero.dev/skills-to-spec).
+一旦您有了商定的计划或书面规范，并且您希望将其分成票据，就可以使用它。将其指向对话，或者传递规范或问题参考，它会首先获取正文和评论。如果尚未将更改编写为规范，请先生成一个规范 - 为此，请使用 [to-spec](https://aihero.dev/skills-to-spec)。
 
-## Prerequisites
+## 先决条件
 
-`to-tickets` publishes into your issue tracker, so [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) must have configured the tracker and its triage label vocabulary for this repo first. On a real tracker it applies the ready-for-agent label as it publishes.
+`to-tickets` 发布到您的问题跟踪器中，因此 [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) 必须首先为此存储库配置跟踪器及其分类标签词汇。在真正的跟踪器上，它在发布时应用“准备好代理”标签。
 
-## One artifact, two readings
+## 一件神器，两份读物
 
-The blocking edges are the whole point. They make one set of tickets read two ways, depending on the tracker:
+阻挡边缘是重点。他们使一组门票有两种读取方式，具体取决于追踪器：
 
-- **Local files** → one file per ticket under `.scratch/<feature>/issues/`, numbered blockers-first, the edges written as text. You work them top-to-bottom, by hand, staying in the loop.
-- **A real tracker (GitHub, Linear)** → one issue per ticket, the edges as native blocking links (or sub-issues). Any ticket whose blockers are all done is on the **frontier** and can be grabbed — so several agents can run at once.
+- **本地文件** → 每张票在 `.scratch/<feature>/issues/` 下有一个文件，编号为阻止者优先，边缘写为文本。您可以手工从上到下地处理它们，并保持在循环中。
+- **真正的跟踪器（GitHub、Linear）** → 每票一个问题，边缘作为本机阻止链接（或子问题）。任何拦截器全部完成的票据都位于**边界**并且可以被抢到——因此多个代理可以同时运行。
 
-The edges live in the ticket regardless of medium; the medium only decides whether anything acts on them in parallel. `to-tickets` produces the artifact — how you run it (sequential by hand, or a parallel fleet) is up to you.
+无论介质如何，边缘都存在于票证中；媒介仅决定是否有任何东西并行作用于它们。 `to-tickets` 生成工件 - 如何运行它（手动顺序，或并行队列）取决于你。
 
-## Vertical slices, not horizontal ones
+## 垂直切片，而不是水平切片
 
-The whole skill turns on one distinction. A **horizontal** slice ships one layer of the change — all the schema, or all the API — and nothing works until every layer lands. A **vertical** slice, the tracer bullet, ships one narrow path through *every* layer at once, so it can be demoed the moment it's done.
+整个技能取决于一个区别。 **水平**切片传送一层更改——所有架构或所有 API——并且在每一层落地之前什么都不起作用。 **垂直**切片，曳光弹，一次通过*每一*层传送一条狭窄的路径，因此可以在完成后立即进行演示。
+在切片之前，`to-tickets` 会寻找预分解 - “让更改变得简单，然后进行简单的更改” - 以及首先起作用的顺序。然后，它会在发布任何内容之前询问您细分情况（粒度、阻塞边缘、合并或拆分什么），并首先发布阻止程序，以便每张票证的“阻塞者”可以引用真实的票证。
 
-Before slicing, `to-tickets` looks for prefactoring — "make the change easy, then make the easy change" — and orders that work first. It then quizzes you on the breakdown (granularity, blocking edges, what to merge or split) before publishing anything, and publishes blockers first so each ticket's "Blocked by" can reference a real ticket.
+## 广泛重构异常
 
-## The wide-refactor exception
+一种形状打破了示踪子弹规则：**广泛的重构**——单个机械更改（重命名一列，重新键入共享符号），其**爆炸半径**遍布整个代码库，因此一次编辑会立即破坏数千个调用站点，并且没有垂直切片可以落地。 `to-tickets` 将其切片为**扩展-收缩**：扩展（在旧表格旁边添加新表格，这样就不会中断），迁移（按爆炸半径大小分批移动呼叫站点，每批一张票，CI 始终呈绿色，因为旧表格仍然存在），然后收缩（一旦没有呼叫者留下，就删除旧表格）。当即使是批次也无法单独保持绿色时，它们共享一个集成分支，所有分支都会阻止最终的集成和验证票证，并且仅在那里承诺绿色。
 
-One shape breaks the tracer-bullet rule: a **wide refactor** — a single mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so one edit breaks thousands of call sites at once and no vertical slice can land green. `to-tickets` slices it as **expand–contract** instead: expand (add the new form beside the old so nothing breaks), migrate (move call sites over in batches sized by blast radius, one ticket per batch, CI green throughout because the old form still exists), then contract (delete the old form once no caller remains). When even the batches can't stay green alone, they share an integration branch that all block a final integrate-and-verify ticket, and green is promised only there.
+## 适合的地方
 
-## Where it fits
-
-`to-tickets` is a step in the main build chain:
+`to-tickets` 是主构建链中的一个步骤：
 
 ```txt
 grill-with-docs → to-spec → to-tickets → implement → code-review
 ```
 
-It sits between [to-spec](https://aihero.dev/skills-to-spec), which hands it a settled spec with user stories to slice against, and [implement](https://aihero.dev/skills-implement), which builds each ticket, driving [tdd](https://aihero.dev/skills-tdd) internally to write the tests test-first, before its [code-review](https://aihero.dev/skills-code-review) pass. Work the frontier one ticket per fresh context, clearing between them. When you're unsure which skill or flow fits, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.
+它位于 [to-spec](https://aihero.dev/skills-to-spec) 和 [implement](https://aihero.dev/skills-implement) 之间：前者交给它一份已确定、包含用户故事以便拆分的规范；后者构建每个票据，并在内部驱动 [tdd](https://aihero.dev/skills-tdd) 以测试先行的方式编写测试，然后再进行自身的 [code-review](https://aihero.dev/skills-code-review) 检查。在每个新上下文中只处理前沿的一张票，并在票据之间清理上下文。当您不确定哪种技能或流程适合时，[ask-matt](https://aihero.dev/skills-ask-matt) 会为您提供路线。

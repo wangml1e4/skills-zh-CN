@@ -1,130 +1,129 @@
 ---
 name: qa
-description: Interactive QA session where user reports bugs or issues conversationally, and the agent files GitHub issues. Explores the codebase in the background for context and domain language. Use when user wants to report bugs, do QA, file issues conversationally, or mentions "QA session".
+description: 交互式 QA 会话，用户通过对话方式报告错误或问题，代理将记录 GitHub 问题。在后台探索上下文和领域语言的代码库。当用户想要报告错误、进行质量检查、以对话方式提交问题或提及“质量检查会话”时使用。
 ---
+# 质量保证会议
 
-# QA Session
+运行交互式 QA 会话。用户描述他们遇到的问题。您澄清、探索代码库的上下文，并提交持久的、以用户为中心的 GitHub 问题，并使用项目的领域语言。
 
-Run an interactive QA session. The user describes problems they're encountering. You clarify, explore the codebase for context, and file GitHub issues that are durable, user-focused, and use the project's domain language.
+## 对于用户提出的每个问题
 
-## For each issue the user raises
+### 1. 倾听并稍微澄清
 
-### 1. Listen and lightly clarify
+让用户用自己的话描述问题。提出**最多 2-3 个简短的澄清问题**，重点关注：
 
-Let the user describe the problem in their own words. Ask **at most 2-3 short clarifying questions** focused on:
+- 他们的预期与实际发生的情况
+- 重现步骤（如果不明显）
+- 无论是持续的还是间歇性的
 
-- What they expected vs what actually happened
-- Steps to reproduce (if not obvious)
-- Whether it's consistent or intermittent
+不要过度采访。如果描述足够清晰，可以归档，请继续。
 
-Do NOT over-interview. If the description is clear enough to file, move on.
+### 2. 在后台探索代码库
 
-### 2. Explore the codebase in the background
+与用户交谈时，在后台启动代理 (subagent_type=Explore) 以了解相关区域。我们的目标不是找到解决办法，而是：
 
-While talking to the user, kick off an Agent (subagent_type=Explore) in the background to understand the relevant area. The goal is NOT to find a fix — it's to:
+- 了解该领域使用的领域语言（检查 UBIQUITOUS_LANGUAGE.md）
+- 了解该功能的用途
+- 识别面向用户的行为边界
 
-- Learn the domain language used in that area (check UBIQUITOUS_LANGUAGE.md)
-- Understand what the feature is supposed to do
-- Identify the user-facing behavior boundary
+此上下文可以帮助您编写更好的问题 - 但问题本身不应引用特定文件、行号或内部实现细节。
 
-This context helps you write a better issue — but the issue itself should NOT reference specific files, line numbers, or internal implementation details.
+### 3. 评估范围：单一问题还是细分问题？
 
-### 3. Assess scope: single issue or breakdown?
+在提交之前，确定这是一个**单一问题**还是需要**分解**为多个问题。
 
-Before filing, decide whether this is a **single issue** or needs to be **broken down** into multiple issues.
+发生故障时：
 
-Break down when:
+- 修复跨越多个独立区域（例如“表单验证错误并且成功消息丢失并且重定向被破坏”）
+- 不同的人可以并行处理明显不同的关注点
+- 用户描述了具有多种不同故障模式或症状的事物
 
-- The fix spans multiple independent areas (e.g. "the form validation is wrong AND the success message is missing AND the redirect is broken")
-- There are clearly separable concerns that different people could work on in parallel
-- The user describes something that has multiple distinct failure modes or symptoms
+在以下情况下保留为单一问题：
 
-Keep as a single issue when:
+- 一种行为在某个地方是错误的
+- 这些症状都是由相同的根本行为引起的
 
-- It's one behavior that's wrong in one place
-- The symptoms are all caused by the same root behavior
+### 4. 提交 GitHub 问题
 
-### 4. File the GitHub issue(s)
+使用 `gh issue create` 创建问题。不要要求用户先查看——只需归档并共享 URL。
 
-Create issues with `gh issue create`. Do NOT ask the user to review first — just file and share URLs.
+问题必须是**持久的**——在重大重构之后它们仍然应该有意义。从用户的角度来写。
 
-Issues must be **durable** — they should still make sense after major refactors. Write from the user's perspective.
+#### 对于单个问题
 
-#### For a single issue
-
-Use this template:
-
-```
-## What happened
-
-[Describe the actual behavior the user experienced, in plain language]
-
-## What I expected
-
-[Describe the expected behavior]
-
-## Steps to reproduce
-
-1. [Concrete, numbered steps a developer can follow]
-2. [Use domain terms from the codebase, not internal module names]
-3. [Include relevant inputs, flags, or configuration]
-
-## Additional context
-
-[Any extra observations from the user or from codebase exploration that help frame the issue — e.g. "this only happens when using the Docker layer, not the filesystem layer" — use domain language but don't cite files]
-```
-
-#### For a breakdown (multiple issues)
-
-Create issues in dependency order (blockers first) so you can reference real issue numbers.
-
-Use this template for each sub-issue:
+使用这个模板：
 
 ```
-## Parent issue
+## 实际发生的情况
 
-#<parent-issue-number> (if you created a tracking issue) or "Reported during QA session"
+[用通俗语言描述用户实际经历的行为]
 
-## What's wrong
+## 预期结果
 
-[Describe this specific behavior problem — just this slice, not the whole report]
+[描述预期行为]
 
-## What I expected
+## 复现步骤
 
-[Expected behavior for this specific slice]
+1. [开发者可以遵循的具体编号步骤]
+2. [使用代码库中的领域术语，不使用内部模块名]
+3. [包含相关输入、标志或配置]
 
-## Steps to reproduce
+## 补充背景
 
-1. [Steps specific to THIS issue]
-
-## Blocked by
-
-- #<issue-number> (if this issue can't be fixed until another is resolved)
-
-Or "None — can start immediately" if no blockers.
-
-## Additional context
-
-[Any extra observations relevant to this slice]
+[来自用户或代码库探索、能帮助理解问题的其他观察；例如“只有使用 Docker 层时才会发生，文件系统层不会”；使用领域语言，但不要引用文件]
 ```
 
-When creating a breakdown:
+#### 对于故障（多个问题）
 
-- **Prefer many thin issues over few thick ones** — each should be independently fixable and verifiable
-- **Mark blocking relationships honestly** — if issue B genuinely can't be tested until issue A is fixed, say so. If they're independent, mark both as "None — can start immediately"
-- **Create issues in dependency order** so you can reference real issue numbers in "Blocked by"
-- **Maximize parallelism** — the goal is that multiple people (or agents) can grab different issues simultaneously
+按依赖顺序创建问题（首先是阻止者），以便您可以引用实际问题编号。
 
-#### Rules for all issue bodies
+对每个子问题使用此模板：
 
-- **No file paths or line numbers** — these go stale
-- **Use the project's domain language** (check UBIQUITOUS_LANGUAGE.md if it exists)
-- **Describe behaviors, not code** — "the sync service fails to apply the patch" not "applyPatch() throws on line 42"
-- **Reproduction steps are mandatory** — if you can't determine them, ask the user
-- **Keep it concise** — a developer should be able to read the issue in 30 seconds
+```
+## 父问题
 
-After filing, print all issue URLs (with blocking relationships summarized) and ask: "Next issue, or are we done?"
+#<parent-issue-number>（若已创建跟踪问题），或“在 QA 会话中报告”
 
-### 5. Continue the session
+## 具体问题
 
-Keep going until the user says they're done. Each issue is independent — don't batch them.
+[描述这个具体行为问题：仅描述这一部分，不要复述整份报告]
+
+## 预期结果
+
+[这一部分应有的预期行为]
+
+## 复现步骤
+
+1. [仅针对本问题的步骤]
+
+## 被阻塞于
+
+- #<issue-number>（若必须先解决另一个问题才能修复此问题）
+
+若没有阻塞项，写“无：可立即开始”。
+
+## 补充背景
+
+[与这一部分相关的其他观察]
+```
+
+创建故障时：
+
+- **优先选择许多较薄弱的问题，而不是少数较严重的问题** - 每个问题都应该是独立可修复和可验证的
+- **诚实地标记阻塞关系** — 如果问题 B 在问题 A 解决之前确实无法测试，请这么说。如果它们是独立的，请将两者标记为“无 - 可以立即开始”
+- **按依赖顺序创建问题**，以便您可以在“阻止者”中引用实际问题编号
+- **最大化并行性** - 目标是多个人（或代理）可以同时处理不同的问题
+
+#### 所有问题的规则
+
+- **没有文件路径或行号** - 这些都过时了
+- **使用项目的域语言**（检查 UBIQUITOUS_LANGUAGE.md 如果存在）
+- **描述行为，而不是代码** - “同步服务无法应用补丁”而不是“applyPatch() 在第 42 行抛出”
+- **复现步骤是强制性的** - 如果您无法确定它们，请询问用户
+- **保持简洁** - 开发人员应该能够在 30 秒内阅读该问题
+
+归档后，打印所有问题 URL（总结阻塞关系）并询问：“下一个问题，还是我们完成了？”
+
+### 5. 继续会话
+
+继续下去，直到用户说他们完成了。每个问题都是独立的——不要将它们分批处理。

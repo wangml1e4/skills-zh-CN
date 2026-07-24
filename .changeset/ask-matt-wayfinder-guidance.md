@@ -1,10 +1,10 @@
 ---
-"mattpocock-skills": patch
+“mattpocock-skills”：补丁
 ---
 
-Make `/ask-matt` clued-up about `/wayfinder` — the heaviest, most cognitively demanding flow.
+让`/ask-matt`了解`/wayfinder`——最繁重、对认知要求最高的流程。
 
-The router now sharpens the two routing mistakes people most often make with wayfinder:
+路由器现在加剧了人们在使用寻路器时最常犯的两个路由错误：
 
-- **Over-reaching for it.** It's slower and denser than a single grill, so it's flagged as the heaviest flow and reserved for the idea that genuinely won't fit one session — a well-scoped feature belongs on `/grill-with-docs`, not here.
-- **Losing the way at the handoff.** When the map clears, wayfinder hands off, it doesn't build: merge onto the main flow at `/to-spec` (which collapses the map's linked decisions into a buildable plan) rather than looping the map straight into `/implement`. Straight-to-`/implement` is only for efforts that turned out genuinely small.
+- **过度追求它。** 它比单个烤架更慢、更密集，因此它被标记为最重的流量，并保留为真正不适合一次会话的想法 - 一个范围广泛的功能属于 `/grill-with-docs`，而不是这里。
+- **在交接处迷失方向。** 当地图清除时，寻路器交接，它不会构建：合并到 `/to-spec` 处的主流（这会将地图的链接决策折叠成可构建的计划），而不是将地图直接循环到 `/implement`。直接到`/implement`仅适用于结果确实很小的努力。

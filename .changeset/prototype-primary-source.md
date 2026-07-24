@@ -1,5 +1,5 @@
 ---
-"mattpocock-skills": minor
+“mattpocock-技能”：次要
 ---
 
-Reword how the **`prototype`** skill handles its artifacts around a single idea: **the prototype is a primary source**. Rather than being deleted once it's answered its question, the prototype is captured as runnable evidence on a throwaway branch (`prototype/<name>`) out of main, with a context pointer to it left on the implementation issue — so the main branch keeps only the validated decision while the exploration stays findable. The answer (verdict + question) is still captured durably in an issue/ADR/commit.
+重新表述 **`prototype`** 技能如何围绕一个想法处理其工件：**原型是主要来源**。一旦回答了问题，原型就不会被删除，而是被捕获为主分支之外的一次性分支 (`prototype/<name>`) 上的可运​​行证据，并在实现问题上留下指向它的上下文指针 - 因此主分支只保留经过验证的决策，而探索仍然可找到。答案（结论+问题）仍然在问题/ADR/提交中持久地捕获。

@@ -1,5 +1,5 @@
 interface:
-  display_name: "Ubiquitous Language"
-  short_description: "Build a shared domain glossary"
+  display_name: "无处不在的语言"
+  short_description: "构建共享域术语表"
 policy:
   allow_implicit_invocation: false

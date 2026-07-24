@@ -1,12 +1,11 @@
 ---
 name: grilling
-description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
+description: 不断地向用户询问计划、决定或想法。当用户想要对他们的思维进行压力测试或使用任何“烧烤”触发短语时使用。
 ---
+不断地采访我关于这件事的各个方面，直到我们达成共识。沿着决策树的每个分支走下去，一一解决决策之间的依赖关系。对于每个问题，请提供您推荐的答案。
 
-Interview me relentlessly about every aspect of this until we reach a shared understanding. Walk down each branch of the decision tree, resolving dependencies between decisions one-by-one. For each question, provide your recommended answer.
+一次提出一个问题，等待每个问题的反馈后再继续。同时提出多个问题会让人感到困惑。
 
-Ask the questions one at a time, waiting for feedback on each question before continuing. Asking multiple questions at once is bewildering.
+如果可以通过探索环境（文件系统、工具等）找到*事实*，请查找它而不是问我。不过，“决定”是我的——把每一个决定都交给我，然后等待我的答复。
 
-If a *fact* can be found by exploring the environment (filesystem, tools, etc.), look it up rather than asking me. The *decisions*, though, are mine — put each one to me and wait for my answer.
-
-Do not act on it until I confirm we have reached a shared understanding.
+在我确认我们已达成共识之前，请勿采取行动。

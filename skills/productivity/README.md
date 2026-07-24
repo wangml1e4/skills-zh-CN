@@ -1,18 +1,18 @@
-# Productivity
+# 生产力
 
-General workflow tools, not code-specific.
+通用工作流程工具，不是特定于代码的。
 
-## User-invoked
+## 用户调用
 
-Reachable only when you type them (Claude Code: `disable-model-invocation: true`; Codex: `policy.allow_implicit_invocation: false` in `agents/openai.yaml`).
+仅当您键入它们时才可访问（Claude 代码：`disable-model-invocation: true`；Codex：`agents/openai.yaml` 中的 `policy.allow_implicit_invocation: false`）。
 
-- **[grill-me](./grill-me/SKILL.md)** — Get relentlessly interviewed about a plan or design until every branch of the decision tree is resolved.
-- **[handoff](./handoff/SKILL.md)** — Compact the current conversation into a handoff document so another agent can continue the work.
-- **[teach](./teach/SKILL.md)** — Teach the user a new skill or concept over multiple sessions, using the current directory as a stateful teaching workspace.
-- **[writing-great-skills](./writing-great-skills/SKILL.md)** — Reference for writing and editing skills well: the vocabulary and principles that make a skill predictable.
+- **[grill-me](./grill-me/SKILL.md)** — 不断接受有关计划或设计的采访，直到决策树的每个分支都得到解决。
+- **[handoff](./handoff/SKILL.md)** — 将当前对话压缩为移交文档，供其他智能体继续工作。
+- **[teach](./teach/SKILL.md)** — 使用当前目录作为有状态的教学工作区，通过多个会话教授用户新技能或概念。
+- **[writing-great-skills](./writing-great-skills/SKILL.md)** — 编写与编辑优秀 Skill 的参考模板，让技能行为更可预测。
 
-## Model-invoked
+## 模型调用
 
-Model- or user-reachable (rich trigger phrasing so the model can reach for them).
+模型或用户可触及（丰富的触发短语，以便模型可以触及它们）。
 
-- **[grilling](./grilling/SKILL.md)** — Interview the user relentlessly about a plan, decision, or idea until every branch of the decision tree is resolved.
+- **[grilling](./grilling/SKILL.md)** — 通过连续质询澄清计划、决策或想法，直到决策树的每个分支都得到解决。

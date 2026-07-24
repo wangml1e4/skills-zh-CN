@@ -1,30 +1,30 @@
-# Matt Pocock Skills
+# 马特·波考克技能
 
-A collection of agent skills (slash commands and behaviors) loaded by Claude Code. Skills are organized into buckets and consumed by per-repo configuration emitted by `/setup-matt-pocock-skills`.
+由 Claude Code 加载的代理技能（斜线命令和行为）的集合。技能被组织到存储桶中，并由 `/setup-matt-pocock-skills` 发出的每个存储库配置消耗。
 
-## Language
+## 语言
 
-**Issue tracker**:
-The tool that hosts a repo's issues — GitHub Issues, Linear, a local `.scratch/` markdown convention, or similar. Skills like `to-tickets`, `to-spec`, `triage`, and `qa` read from and write to it.
-_Avoid_: backlog manager, backlog backend, issue host
+**问题跟踪器**：
+托管存储库问题的工具 - GitHub Issues、Linear、本地 `.scratch/` 降价约定或类似工具。 `to-tickets`、`to-spec`、`triage` 和 `qa` 等技能对其进行读取和写入。
+_避免_：积压管理器、积压后端、问题主机
 
-**Issue**:
-A single tracked unit of work inside an **Issue tracker** — a bug, task, spec, or slice produced by `to-tickets`.
-_Avoid_: ticket (use only when quoting external systems that call them tickets, or for a **Decision ticket** — see below)
+**问题**：
+**问题跟踪器**内的单个跟踪工作单元 - 由 `to-tickets` 生成的错误、任务、规范或切片。
+_避免_：票证（仅在引用称为票证的外部系统时使用，或用于**决策票证** - 见下文）
 
-**Decision ticket**:
-A `wayfinder` unit — a child **Issue** of a `wayfinder:map` holding a *question* whose resolution is a decision, not a slice of a build to execute. The **decision** qualifier is what keeps it distinct from an implementation ticket; `wayfinder` introduces the term, then uses "ticket".
+**决定票**：
+`wayfinder` 单元 — `wayfinder:map` 的子 **Issue** 持有一个 *问题*，其解决方案是一个决定，而不是要执行的构建的一部分。 **决定** 限定符使其与实施票证不同； `wayfinder` 引入该术语，然后使用“ticket”。
 
-**Triage role**:
-A canonical state-machine label applied to an **Issue** during triage (e.g. `needs-triage`, `ready-for-afk`). Each role maps to a real label string in the **Issue tracker** via `docs/agents/triage-labels.md`.
+**分类角色**：
+在分类期间应用于 **问题** 的规范状态机标签（例如 `needs-triage`、`ready-for-afk`）。每个角色通过 `docs/agents/triage-labels.md` 映射到 **问题跟踪器** 中的真实标签字符串。
 
-## Relationships
+## 关系
 
-- An **Issue tracker** holds many **Issues**
-- An **Issue** carries one **Triage role** at a time
-- A **Decision ticket** is an **Issue** (a child of a `wayfinder:map`)
+- **问题跟踪器**包含许多**问题**
+- **问题**一次承载一个**分类角色**
+- **决策票**是一个 **问题**（`wayfinder:map` 的子级）
 
-## Flagged ambiguities
+## 标记的歧义
 
-- "backlog" was previously used to mean both the *tool* hosting issues and the *body of work* inside it — resolved: the tool is the **Issue tracker**; "backlog" is no longer used as a domain term.
-- "backlog backend" / "backlog manager" — resolved: collapsed into **Issue tracker**.
+- “积压”以前用于表示*工具*托管问题和其中的*工作主体* - 已解决：该工具是**问题跟踪器**； “backlog”不再用作领域术语。
+- “积压后端”/“积压管理器” — 已解决：折叠到 **问题跟踪器**。

@@ -1,36 +1,36 @@
-Quickstart:
+快速入门：
 
 ```bash
-npx skills add mattpocock/skills --skill=handoff
+npx skills add wangml1e4/skills-zh-CN --skill=handoff
 ```
 
 ```bash
 npx skills update handoff
 ```
 
-[Source](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff)
+[来源](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff)
 
-## What it does
+## 它的作用
 
-`handoff` compacts the current conversation into a **handoff document** — a single write-up a fresh agent can read to pick up the work where you left off.
+`handoff` 将当前对话压缩为**交接文档** — 新代理可以阅读的单个文章，以从您上次停下的地方继续工作。
 
-It does **not** re-state what already lives elsewhere. Anything captured in a spec, plan, ADR, issue, commit, or diff is referenced by path or URL, never copied. The document carries only the live thread — what you were doing, why, and what's next — and it's saved to your OS's temporary directory, not into the workspace, so it never becomes another artifact to maintain.
+它**不**重申其他地方已经存在的内容。规范、计划、ADR、问题、提交或差异中捕获的任何内容都通过路径或 URL 引用，从不复制。该文档仅包含实时线程 - 您正在做什么、为什么以及接下来要做什么 - 并且它被保存到操作系统的临时目录中，而不是保存到工作区中，因此它永远不会成为另一个需要维护的工件。
 
-## When to reach for it
+## 何时伸手去拿它
 
-You invoke this by typing `/handoff` — the agent won't reach for it on its own. Pass a note about what the next session is for and the document is tailored to it.
+您可以通过输入 `/handoff` 来调用它 - 代理不会自行获取它。传递关于下一次会议的目的的说明，并且该文档是为此量身定制的。
 
-Reach for this when a conversation has gone long enough that its context is at risk — you're near a context limit, wrapping for the day, or deliberately handing the work to another agent — and you want the thread preserved without dragging the whole transcript along.
+当对话持续时间足够长，其上下文处于危险之中时（您接近上下文限制、结束一天的工作或故意将工作交给另一个代理）并且您希望保留线程而不拖拽整个记录，请达到此目的。
 
-## What the document carries
+## 文件内容
 
-- **The live thread** — what's in flight and why, in the conversation's own terms, minus anything already written down elsewhere.
-- **Suggested skills** — a pointer to the skills the next agent should reach for to continue.
-- **References, not copies** — links and paths to the specs, plans, ADRs, issues, and diffs that hold the settled detail.
-- **Redacted secrets** — API keys, passwords, and PII stripped before the document is written.
+- **实时线索** — 正在发生的事情以及原因，用对话本身的术语来说，减去其他地方已经写下的任何内容。
+- **建议的技能** — 指示下一个智能体应掌握哪些技能才能继续。
+- **参考，而不是副本** - 包含已确定细节的规范、计划、ADR、问题和差异的链接和路径。
+- **经过编辑的秘密** — 在编写文档之前删除 API 密钥、密码和 PII。
 
-The idea to hold onto is **compaction**: a handoff is the conversation squeezed down to just its resumable core, so a fresh agent inherits the momentum, not the noise.
+坚持的想法是**压缩**：切换是将对话压缩到可恢复的核心，因此新的代理继承了动力，而不是噪音。
 
-## Where it fits
+## 适合的地方
 
-`handoff` is a reach-for-it-anytime standalone — it sits at the seam between two sessions rather than inside a build chain. It pairs naturally with the artifact-producing skills whose output it points at: [to-spec](https://aihero.dev/skills-to-spec), because a finished spec is exactly the kind of settled detail a handoff references instead of repeating. When you're unsure which skill fits the moment, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.
+`handoff` 是一个随时可用的独立项目 - 它位于两个会话之间的接缝处，而不是构建链内。它自然地与工件生成技能配对，其输出指向：[to-spec](https://aihero.dev/skills-to-spec)，因为完成的规范正是交接引用而不是重复的那种确定的细节。当您不确定哪种技能适合当前情况时，[ask-matt](https://aihero.dev/skills-ask-matt) 会引导您。

@@ -1,15 +1,14 @@
 ---
 name: implement
-description: "Implement a piece of work based on a spec or set of tickets."
+description: “根据规范或一组门票来实施一项工作。”
 disable-model-invocation: true
 ---
+实施用户在规范或票据中描述的工作。
 
-Implement the work described by the user in the spec or tickets.
+尽可能在预先商定的接缝处使用 /tdd。
 
-Use /tdd where possible, at pre-agreed seams.
+定期运行类型检查，定期运行单个测试文件，最后运行一次完整的测试套件。
 
-Run typechecking regularly, single test files regularly, and the full test suite once at the end.
+完成后，使用 /code-review 来审查工作。
 
-Once done, use /code-review to review the work.
-
-Commit your work to the current branch.
+将您的工作提交到当前分支。

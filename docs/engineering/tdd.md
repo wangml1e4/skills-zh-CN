@@ -1,47 +1,47 @@
-Quickstart:
+快速入门：
 
 ```bash
-npx skills add mattpocock/skills --skill=tdd
+npx skills add wangml1e4/skills-zh-CN --skill=tdd
 ```
 
 ```bash
 npx skills update tdd
 ```
 
-[Source](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd)
+[来源](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd)
 
-## What it does
+## 它的作用
 
-`tdd` builds a feature or fixes a bug test-first, one behaviour at a time, driving the code out through a red-green loop.
+`tdd` 构建一个功能或修复一个错误，测试优先，一次一个行为，通过红绿循环驱动代码。
 
-It will **not** write all the tests up front. Batching the tests first ("horizontal slicing") produces tests of _imagined_ behaviour — they check the shape of things and go numb to real changes. `tdd` instead takes vertical slices: one test, then just enough code to pass it, then the next test, each cycle informed by what the last one taught you. Tests target public interfaces only, so the implementation underneath can change without the tests moving.
+它不会预先编写所有测试。首先对测试进行批处理（“水平切片”）会产生_想象_行为的测试——它们检查事物的形状并对真实的变化感到麻木。 `tdd` 相反采用垂直切片：一个测试，然后是足够的代码来通过它，然后是下一个测试，每个周期都根据上一个测试的内容进行通知。测试仅针对公共接口，因此底层的实现可以在测试不移动的情况下改变。
 
-## When to reach for it
+## 何时伸手去拿它
 
-Type `/tdd`, or the agent reaches for it automatically when a task fits — building a feature or fixing a bug test-first, or when you say "red-green-refactor".
+输入 `/tdd`，或者当任务适合时代理会自动获取它 - 构建功能或修复错误测试优先，或者当你说“红绿重构”时。
 
-Reach for it when there's a concrete behaviour to build and you want tests that survive a refactor. If the behaviour isn't pinned down yet, settle the spec first — for that, use [to-spec](https://aihero.dev/skills-to-spec). When the work is really about the shape of the interface rather than the tests, use [codebase-design](https://aihero.dev/skills-codebase-design); `tdd` calls into it for the deep-module vocabulary during planning.
+当需要构建具体行为并且您希望测试能够在重构中幸存下来时，就可以使用它。如果行为尚未确定，请首先确定规范 - 为此，请使用 [to-spec](https://aihero.dev/skills-to-spec)。当工作实际上是关于界面的形状而不是测试时，请使用 [codebase-design](https://aihero.dev/skills-codebase-design); `tdd` 在规划期间调用它来获取深层模块词汇。
 
-## Red-green, one slice at a time
+## 红绿，一次一片
 
-The leading idea is the **red-green loop**: write one failing test (red), add just enough code to pass it (green), then repeat for the next behaviour — each cycle informed by what the last one taught you. The very first cycle is a **tracer bullet**: one test that proves a single path works end-to-end, before you build outward from it. Because you just wrote the code, you know exactly which behaviour matters and how to verify it — you never outrun your headlights by committing to test structure you don't yet understand.
+主要思想是**红-绿循环**：编写一个失败的测试（红色），添加足够的代码以通过它（绿色），然后重复下一个行为 - 每个循环都根据上一个循环所教的内容进行通知。第一个周期是**示踪子弹**：在您向外构建之前，一个测试证明单个路径可以端到端地工作。因为您刚刚编写了代码，所以您确切地知道哪些行为重要以及如何验证它 - 您永远不会因为致力于您尚不理解的测试结构而超越您的头灯。
 
-Two rules keep the tests honest. A good test reads like a specification ("user can checkout with valid cart") and exercises real code paths through the public API, so renaming an internal function never breaks it. And expected values come from an independent source of truth — a known-good literal, a worked example, the spec — never recomputed the way the code computes them, which is how a **tautological** test passes by construction and tells you nothing.
+有两条规则可以保证测试的诚实性。一个好的测试读起来就像一个规范（“用户可以使用有效的购物车结帐”）并通过公共 API 练习真实的代码路径，因此重命名内部函数永远不会破坏它。预期值来自独立的事实来源——已知的良好文字、有效的示例、规范——从未重新计算代码计算它们的方式，这就是**同义反复**测试如何通过构造并告诉你什么。
 
-Refactoring only happens once the suite is green; never while red.
+仅当套件处于绿色状态时才会进行重构；从来没有红过。
 
-## It's working if
+## 它的工作如果
 
-- It writes one test, gets it passing, and only then writes the next — not a batch of tests followed by a batch of code.
-- The tests name behaviours, not internals, and would survive an internal rename.
-- Expected values are literals from the spec, not figures derived the same way the code derives them.
+- 它编写一个测试，使其通过，然后才编写下一个测试 - 而不是一批测试后面跟着一批代码。
+- 测试命名的是行为，而不是内部，并且在内部重命名后仍然存在。
+- 预期值是规范中的文字，而不是按照代码派生它们的方式派生的数字。
 
-## Where it fits
+## 适合的地方
 
-`tdd` is the red-green loop the main build chain runs to write code:
+`tdd` 是主构建链运行以编写代码的红绿循环：
 
 ```txt
 grill-with-docs → to-spec → to-tickets → implement → code-review
 ```
 
-[implement](https://aihero.dev/skills-implement) is the chain's build step, and it drives `tdd` internally to build each ticket test-first before handing off to [code-review](https://aihero.dev/skills-code-review) — so `tdd` is the engine inside that step rather than a step of its own. You can also reach for it directly, whenever there's a concrete behaviour to build without a full spec. Its other neighbour is [codebase-design](https://aihero.dev/skills-codebase-design), which it leans on to find deep-module seams worth testing at. When you're unsure which skill or flow fits, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.
+[implement](https://aihero.dev/skills-implement) 是链的构建步骤，它在内部驱动 `tdd` 构建每个票证，然后将其交给 [code-review](https://aihero.dev/skills-code-review) — 因此 `tdd` 是该步骤内的引擎，而不是它自己的步骤。当需要构建具体的行为而没有完整的规范时，您也可以直接获取它。它的另一个邻居是 [codebase-design](https://aihero.dev/skills-codebase-design)，它依靠它来寻找值得测试的深层模块接缝。当您不确定哪种技能或流程适合时，[ask-matt](https://aihero.dev/skills-ask-matt) 会为您提供路线。

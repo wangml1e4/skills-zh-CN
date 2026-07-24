@@ -1,5 +1,5 @@
 interface:
-  display_name: "Edit Article"
-  short_description: "Restructure and tighten a draft"
+  display_name: "编辑文章"
+  short_description: "重组并收紧草案"
 policy:
   allow_implicit_invocation: false

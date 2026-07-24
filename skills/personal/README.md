@@ -1,6 +1,6 @@
-# Personal
+# 个人
 
-Skills tied to my own setup, not promoted in the plugin.
+技能与我自己的设置相关，未在插件中提升。
 
-- **[edit-article](./edit-article/SKILL.md)** — Edit and improve articles by restructuring sections, improving clarity, and tightening prose.
-- **[obsidian-vault](./obsidian-vault/SKILL.md)** — Search, create, and manage notes in an Obsidian vault with wikilinks and index notes.
+- **[编辑文章](./edit-article/SKILL.md)** — 通过重组章节、提高清晰度和收紧散文来编辑和改进文章。
+- **[obsidian-vault](./obsidian-vault/SKILL.md)** — 使用维基链接和索引注释在黑曜石保管库中搜索、创建和管理注释。

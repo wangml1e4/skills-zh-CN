@@ -1,8 +1,8 @@
-# Deprecated
+# 已弃用
 
-Skills I no longer use.
+我不再使用的技能。
 
-- **[design-an-interface](./design-an-interface/SKILL.md)** — Generate multiple radically different interface designs for a module using parallel sub-agents.
-- **[qa](./qa/SKILL.md)** — Interactive QA session where user reports bugs conversationally and the agent files GitHub issues.
-- **[request-refactor-plan](./request-refactor-plan/SKILL.md)** — Create a detailed refactor plan with tiny commits via user interview, then file it as a GitHub issue.
-- **[ubiquitous-language](./ubiquitous-language/SKILL.md)** — Extract a DDD-style ubiquitous language glossary from the current conversation.
+- **[设计接口](./design-an-interface/SKILL.md)** — 使用并行子代理为模块生成多个完全不同的接口设计。
+- **[qa](./qa/SKILL.md)** — 交互式 QA 会话，用户以对话方式报告错误，代理记录 GitHub 问题。
+- **[request-refactor-plan](./request-refactor-plan/SKILL.md)** — 通过用户访谈创建一个包含微小提交的详细重构计划，然后将其归档为 GitHub 问题。
+- **[ubiquitous-language](./ubiquitous-language/SKILL.md)** — 从当前对话中提取 DDD 风格的普遍语言词汇表。

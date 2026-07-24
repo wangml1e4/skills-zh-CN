@@ -1,24 +1,23 @@
-Skills are organized into bucket folders under `skills/`:
+技能被组织到 `skills/` 下的存储桶文件夹中：
 
-- `engineering/` — daily code work
-- `productivity/` — daily non-code workflow tools
-- `misc/` — kept around but rarely used, not promoted
-- `personal/` — tied to my own setup, not promoted
-- `in-progress/` — drafts not yet ready to ship
-- `deprecated/` — no longer used
+- `engineering/` — 日常代码工作
+- `productivity/` — 日常非代码工作流程工具
+- `misc/` — 保留但很少使用，不推广
+- `personal/` — 与我自己的设置相关，未升级
+- `in-progress/` — 汇票尚未准备好发货
+- `deprecated/` — 不再使用
 
-Every skill in `engineering/` or `productivity/` (the **promoted** buckets) must have a reference in the top-level `README.md` and an entry in `.claude-plugin/plugin.json`'s `skills` array (the Claude Code plugin ships exactly the promoted set). Skills in `misc/`, `personal/`, `in-progress/`, and `deprecated/` must not appear in either.
+`engineering/` 或 `productivity/`（**提升**存储桶）中的每项技能都必须在顶级 `README.md` 中有一个引用，并在 `.claude-plugin/plugin.json` 的 `skills` 数组中拥有一个条目（Claude Code 插件恰好提供了提升的集合）。 `misc/`、`personal/`、`in-progress/` 和 `deprecated/` 中的技能不得出现在其中任何一个中。
 
-The repo is also its own single-plugin Claude Code marketplace: `.claude-plugin/marketplace.json` lists the one `mattpocock-skills` plugin. When bumping the release version, keep `.claude-plugin/plugin.json`'s `version` in sync with `package.json`'s — Claude uses the plugin `version` to decide when installed users see an update. Run `claude plugin validate . --strict` after touching either manifest. Why a Claude plugin but not (yet) a Codex one lives in [.agents/adr/0002-ship-as-a-claude-code-plugin.md](./.agents/adr/0002-ship-as-a-claude-code-plugin.md).
+该存储库也是其自己的单插件 Claude Code 市场：`.claude-plugin/marketplace.json` 列出了一个 `mattpocock-skills` 插件。当发布发布版本时，保持 `.claude-plugin/plugin.json` 的 `version` 与 `package.json` 同步 — Claude 使用插件 `version` 来决定安装的用户何时看到更新。触摸任一清单后运行 `claude plugin validate . --strict`。为什么 Claude 插件而不是 Codex 插件存在于 [.agents/adr/0002-ship-as-a-claude-code-plugin.md](./.agents/adr/0002-ship-as-a-claude-code-plugin.md) 中。
 
-Each skill entry in the top-level `README.md` must link the skill name to its `SKILL.md`.
+顶级 `README.md` 中的每个技能条目必须将技能名称链接到其 `SKILL.md`。
 
-Each bucket folder has a `README.md` that lists every skill in the bucket with a one-line description, with the skill name linked to its `SKILL.md`. The promoted buckets' `README.md`s and the top-level `README.md` group entries into **User-invoked** and **Model-invoked**; non-promoted bucket `README.md`s (`misc/`, `personal/`) use a flat list.
+每个存储桶文件夹都有一个 `README.md`，其中列出了存储桶中的每项技能，并带有一行描述，技能名称链接到其 `SKILL.md`。提升的存储桶的 `README.md` 和顶级 `README.md` 将条目分组到 **用户调用** 和 **模型调用**；非升级存储桶 `README.md` (`misc/`, `personal/`) 使用平面列表。
 
-Skills in `engineering/` and `productivity/` also have a human-facing docs page at `docs/<bucket>/<skill-name>.md` (the docs tree mirrors those two bucket folders under `skills/`). The published URL is `https://aihero.dev/skills-<skill-name>` regardless of bucket — the docs path is repo organisation only. When you add, rename, or change the behaviour of a skill in `engineering/` or `productivity/`, create or re-sync its docs page following [.agents/writing-docs.md](./.agents/writing-docs.md). Skills in the non-promoted buckets (`misc/`, `personal/`, `in-progress/`, `deprecated/`) get **no** docs page.
+`engineering/` 和 `productivity/` 中的技能在 `docs/<bucket>/<skill-name>.md` 处也有一个面向人的文档页面（文档树镜像 `skills/` 下的这两个存储桶文件夹）。无论存储桶如何，发布的 URL 都是 `https://aihero.dev/skills-<skill-name>` — 文档路径仅是存储库组织。当您在 `engineering/` 或 `productivity/` 中添加、重命名或更改技能行为时，请按照 [.agents/writing-docs.md](./.agents/writing-docs.md) 创建或重新同步其文档页面。非升级桶中的技能（`misc/`、`personal/`、`in-progress/`、`deprecated/`）没有**文档页面。
 
-Every `SKILL.md` is either user-invoked (`disable-model-invocation: true` plus `policy.allow_implicit_invocation: false` in `agents/openai.yaml`, reachable only by the human) or model-invoked (model- or user-reachable). See [.agents/invocation.md](./.agents/invocation.md).
+每个 `SKILL.md` 要么是用户调用的（`disable-model-invocation: true` 加上 `agents/openai.yaml` 中的 `policy.allow_implicit_invocation: false`，只能由人类访问），要么是模型调用的（模型或用户可访问）。请参阅[.agents/invocation.md](./.agents/invocation.md)。
+[`ask-matt`](./skills/engineering/ask-matt/SKILL.md) 是映射每个用户可访问的技能及其关联方式的路由器。重新同步文档页面的触发器同样适用于它：每当您添加、重命名、删除或更改用户可访问的技能如何适应流程时，重新读取 `ask-matt` 的 `SKILL.md` 并更新它，以便地图保持准确 — 一项它从未提及的新技能，或者它仍然路由到的陈旧技能，都是一个撒谎的路由器。
 
-[`ask-matt`](./skills/engineering/ask-matt/SKILL.md) is the router that maps every user-reachable skill and how they relate. The same trigger that re-syncs a docs page applies to it: whenever you add, rename, remove, or change how a user-reachable skill fits the flows, re-read `ask-matt`'s `SKILL.md` and update it so the map stays accurate — a new skill it never mentions, or a stale one it still routes to, is a router that lies.
-
-To (re)link every skill into the local harness skill directories (`~/.claude/skills`, `~/.agents/skills`), run `scripts/link-skills.sh`. Each entry is a symlink into this repo, so a `git pull` keeps installed skills current; re-run the script after adding, removing, or renaming a skill.
+要将每个技能（重新）链接到本地​​线束技能目录（`~/.claude/skills`、`~/.agents/skills`），请运行 `scripts/link-skills.sh`。每个条目都是此存储库的符号链接，因此 `git pull` 使已安装的技能保持最新；添加、删除或重命名技能后重新运行脚本。

@@ -1,5 +1,5 @@
 interface:
-  display_name: "Batch Grill Me"
-  short_description: "Sharpen a plan a round of questions at a time"
+  display_name: "批量质询"
+  short_description: "一次通过一轮问题完善计划"
 policy:
   allow_implicit_invocation: false

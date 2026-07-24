@@ -1,7 +1,7 @@
 ---
-"mattpocock-skills": patch
+“mattpocock-skills”：补丁
 ---
 
-Name the `/wayfinder` unit a **decision ticket**.
+将 `/wayfinder` 单元命名为 **决策票**。
 
-People kept reading a wayfinder ticket as an ordinary *implementation* ticket — a slice of a build to execute — when wayfinder uses them as **decision tickets**: questions whose resolution is a decision. The skill description and its opening line now introduce "decision ticket" (and say what makes it one), and the `ask-matt` / engineering README wayfinder blurbs and the docs page match — while "ticket" stays the everyday word once the term is established. `CONTEXT.md` records **Decision ticket** as a domain term so the "avoid: ticket" guidance no longer contradicts wayfinder's deliberate use of the word.
+人们一直将 wayfinder 票证视为普通的“实现”票证（要执行的构建的一部分），而 wayfinder 将它们用作“决策票证”：其解决方案是决策的问题。技能描述及其开场白现在介绍了“决策票”（并说明其成因），以及 `ask-matt` / 工程自述文件寻路器简介和文档页面匹配 — 而“票”在术语确立后仍保留为日常用语。 `CONTEXT.md` 将 **决策票证** 记录为域术语，因此“避免：票证”指南不再与 wayfinder 故意使用该词相矛盾。

@@ -1,128 +1,125 @@
 ---
 name: wayfinder
-description: Plan a huge chunk of work — more than one agent session can hold — as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.
+description: 计划一大块工作（多个代理会话可以容纳）作为问题跟踪器上的决策单共享地图，并一次解决一个问题，直到到达目的地的道路清晰为止。
 disable-model-invocation: true
 ---
+一个松散的想法已经到来——对于一个代理会话来说太大了，并且笼罩在迷雾中：从这里到**目的地**的路还不可见。寻路的目的是找到那条路，而不是在目的地充电。这项技能在存储库的问题跟踪器上以**共享地图**的形式绘制出路线图，然后处理其**决策票**（其解决方案是一项决策，而不是要执行的构建片段的问题），一次一个，直到路线清晰为止。
 
-A loose idea has arrived — too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision tickets** — questions whose resolution is a decision, not slices of a build to execute — one at a time until the route is clear.
+每次努力的目的地都会有所不同，命名它是绘制图表的第一步——它塑造了每一张票。它可能是一个需要移交和迭代的规范，一个在规划开始之前锁定的决定，或者是像数据结构迁移这样的就地更改。该地图与领域无关——工程工作、课程内容，任何适合形状的东西。
 
-The destination varies per effort, and naming it is the first act of charting — it shapes every ticket. It might be a spec to hand off and iterate on, a decision to lock before planning starts, or a change made in place like a data-structure migration. The map is domain-agnostic — engineering work, course content, whatever fits the shape.
+## 计划，而不是执行
 
-## Plan, don't do
+默认情况下，Wayfinder 正在**规划**：每一张票都会做出一个决定，当道路畅通无阻时，地图就完成了——在有人去做这件事之前，没有什么需要决定的。只做工作的拉力通常是你已经到达地图边缘并且是时候交接的信号。一项工作可以在其**注释**中覆盖这一点——将执行带入地图本身——但如果没有它，就会产生决策，而不是可交付成果。
 
-Wayfinder is **planning** by default: each ticket resolves a decision, and the map is done when the way is clear — nothing left to decide before someone goes and does the thing. The pull to just do the work is usually the signal you've reached the edge of the map and it's time to hand off. An effort can override this in its **Notes** — carrying execution into the map itself — but absent that, produce decisions, not deliverables.
+## 按名称引用
 
-## Refer by name
+每张地图和门票都是一个问题，因此它有一个**名称**——它的标题。在人类阅读的所有内容中——旁白、地图迄今为止的决策——都用这个名字来引用它，而不是用一个简单的 ID、数字或 slug。 `#42, #43, #44` 的墙难以辨认；名字一目了然。 id 和 URL 不会消失——名称包裹着它的链接——但它们“在”名称的“内部”，从不代替它。
 
-Every map and ticket is an issue, so it has a **name** — its title. In everything the human reads — narration, the map's Decisions-so-far — refer to it by that name, never by a bare id, number, or slug. A wall of `#42, #43, #44` is illegible; names read at a glance. The id and URL don't vanish — a name wraps its link — but they ride *inside* the name, never stand in for it.
+## 地图
 
-## The Map
+该地图是该存储库问题跟踪器上的一个问题，标记为 `wayfinder:map` — 规范工件。它的门票是地图的子问题。
 
-The map is a single issue on this repo's issue tracker, labelled `wayfinder:map` — the canonical artifact. Its tickets are child issues of the map.
+该地图是一个**索引**，而不是一个商店。它列出了所做的决定并指向包含其详细信息的票证；一个决定只存在于一个地方——它的票证——所以地图永远不会重述它，只提供要点和链接。
 
-The map is an **index**, not a store. It lists the decisions made and points at the tickets that hold their detail; a decision lives in exactly one place — its ticket — so the map never restates it, only gists it and links.
+**地图、其子票证、阻塞和边界查询实际存在的情况是特定于跟踪器的。**应该已向您提供问题跟踪器 - 如果没有，请运行 `/setup-matt-pocock-skills`。请参阅跟踪器文档的“寻路操作”部分，了解 _this_ repo 如何表达它们。如果未提供跟踪器，则默认为 local-markdown 跟踪器。
 
-**Where the map, its child tickets, blocking, and frontier queries physically live is tracker-specific.** The issue tracker should have been provided to you — run `/setup-matt-pocock-skills` if not. Consult the tracker doc's "Wayfinding operations" section for how _this_ repo expresses them. If no tracker has been provided, default to the local-markdown tracker.
+### 地图主体
 
-### The map body
-
-The whole map at low resolution, loaded once per session. Open tickets are **not** listed — they are open child issues, found by query.
-
+整个地图的分辨率较低，每个会话加载一次。开放票证**未**列出 - 它们是通过查询找到的开放子问题。
 ```markdown
-## Destination
+## 目的地
 
-<what reaching the end of this map looks like — the spec, decision, or change this effort is finding its way to. One or two lines; every session orients to it before choosing a ticket.>
+<这张地图抵达终点时的状态：本次工作正寻找的规范、决策或变更。写一两行；每个会话在选择任务单前都应先据此定位。>
 
-## Notes
+## 备注
 
-<domain; skills every session should consult; standing preferences for this effort>
+<领域信息；每个会话都应调用的技能；本次工作的长期偏好>
 
-## Decisions so far
+## 已作决策
 
-<!-- the index — one line per closed ticket: enough to judge relevance, then zoom the link for the detail the ticket holds -->
+<!-- 索引：每张已关闭任务单一行，足以判断相关性；需要细节时再进入链接 -->
 
-- [<closed ticket title>](link) — <one-line gist of the answer>
+- [<已关闭任务单标题>](链接) — <答案的一行摘要>
 
-## Not yet specified
+## 尚未明确
 
-<!-- see "Fog of war": in-scope fog you can't ticket yet; graduates as the frontier advances -->
+<!-- 参见“战争迷雾”：尚无法拆成任务单、但仍在范围内的迷雾；随着边界推进而逐步明确 -->
 
-## Out of scope
+## 不在范围内
 
-<!-- see "Out of scope": work ruled beyond the destination; closed, never graduates -->
+<!-- 参见“不在范围内”：目的地之外、已关闭且不会自然回归的工作 -->
 ```
 
-### Tickets
+### 门票
 
-Each ticket is a **child issue** of the map; the tracker's issue id is its identity. Its body is the question, sized to one 100K token agent session:
+每张票都是地图的**子问题**；跟踪器的问题 ID 是其身份。它的主体是问题，大小为一个 100K 令牌代理会话：
 
 ```markdown
-## Question
+## 问题
 
-<the decision or investigation this ticket resolves>
+<此任务单要解决的决策或调研>
 ```
 
-Each ticket carries a `wayfinder:<type>` label — one of `research`, `prototype`, `grilling`, `task` (see [Ticket Types](#ticket-types)).
+每张门票均带有 `wayfinder:<type>` 标签 — `research`、`prototype`、`grilling`、`task` 之一（请参阅[门票类型](#门票类型)）。
 
-A session **claims** a ticket by assigning it to the dev driving the map, **first**, before any work, so concurrent sessions skip it. That assignee _is_ the claim: an open, unassigned ticket is unclaimed.
+在任何工作之前，会话**首先**通过将其分配给驱动地图的开发人员来申领**一张票证，因此并发会话会跳过它。该受让人_是_索赔：一张开放的、未分配的票证无人认领。
 
-Blocking uses the tracker's **native** dependency relationship — essential because it renders the frontier _visually_ in the tracker's own UI, so the human sees what's takeable without opening the map. Only a tracker that lacks native blocking falls back to a body convention. A ticket is **unblocked** when every ticket blocking it is closed; the **frontier** is the open, unblocked, unclaimed children — the edge of the known.
+阻止使用跟踪器的**本机**依赖关系 - 至关重要，因为它在跟踪器自己的 UI 中以视觉方式呈现边界，因此人们无需打开地图即可看到可以采取的措施。只有缺乏本机阻止的跟踪器才会退回到身体约定。当阻塞某个票证的每个票证都被关闭时，该票证就被**解封**； **边境**是开放的、畅通无阻的、无人认领的孩子——已知的边缘。
 
-The answer isn't part of the body — it's recorded on resolution (see [Work through the map](#work-through-the-map)). Assets created while resolving a ticket are linked from the issue, not pasted in.
+答案不是正文的一部分 - 它记录在解决说明中（请参阅[浏览地图](#浏览地图)）。解决票证时创建的资产是从问题链接的，而不是粘贴进去的。
 
-## Ticket Types
+## 门票类型
 
-Every ticket is either **HITL** — human in the loop, worked *with* a human who speaks for themselves — or **AFK**, driven by the agent alone. A HITL ticket only resolves through that live exchange; the agent never stands in for the human's side of it (a grilling agent that answers its own questions has broken this).
+每张票要么是**HITL**（人在循环中，与*为自己说话的人一起工作），要么是**AFK**，由代理单独驱动。 HITL 票据只能通过实时交换解决；智能体永远不会代表人类（一个能够回答自己问题的拷问智能体已经打破了这一点）。
 
-- **Research** (AFK): Reading documentation, third-party APIs, or local resources like knowledge bases to surface a fact a decision waits on. Resolved by a `/research` **subagent**. Use when knowledge outside the current working directory is required.
-- **Prototype** (HITL): Raise the fidelity of the discussion by making a cheap, rough, concrete artifact to react to — an outline, a rough take, a stub, or UI/logic code via the /prototype skill. Links the prototype as an asset. Use when "how should it look" or "how should it behave" is the key question.
-- **Grilling** (HITL): Conversation via the /grilling and /domain-modeling skills, one question at a time. The default case.
-- **Task** (HITL or AFK): Manual work that must happen before a *decision* can be made — nothing to decide, prototype, or research, but the discussion is blocked until it's done. Signing up for a service so its API can be judged, provisioning access, moving data so its shape can be seen. This is the one type that *does* rather than decides — and it earns its place by unblocking a decision, not by delivering the destination. The agent drives it alone where it can (AFK); otherwise it hands the human a precise checklist (HITL). Resolved when the work is done; the answer records what was done and any resulting facts (credentials location, new URLs, row counts) later tickets depend on.
+- **研究** (AFK)：阅读文档、第三方 API 或知识库等本地资源，以揭示决策等待的事实。由 `/research` **子代理** 解决。当需要当前工作目录之外的知识时使用。
+- **原型**（HITL）：通过制作一个廉价、粗糙、具体的工件来做出反应，从而提高讨论的保真度 - 通过 /prototype 技能来响应大纲、粗略、存根或 UI/逻辑代码。将原型链接为资产。当“它应该看起来如何”或“它应该如何表现”是关键问题时使用。
+- **烧烤**（HITL）：通过/烧烤和/领域建模技能进行对话，一次一个问题。默认情况。
+- **任务**（HITL 或 AFK）：在做出“决定”之前必须进行的手动工作 - 无需决定、原型或研究，但在完成之前讨论会被阻止。注册服务，以便可以判断其 API、配置访问权限、移动数据，以便可以看到其形状。这是一种“做”而不是做决定的类型——它通过解除决策障碍而不是通过交付目的地来赢得自己的地位。代理独自驾驶它到可以的地方（AFK）；否则，它会向人类提供一份精确的清单（HITL）。工作完成后解决；答案记录了所做的事情以及后续票证所依赖的任何结果事实（凭证位置、新 URL、行数）。
 
-## Fog of war
+## 战争迷雾
 
-The map is _deliberately_ incomplete: don't chart what you can't yet see. Beyond the live tickets lies the **fog of war** — the dim view of decisions and investigations you can tell are coming but can't yet pin down, because they hang on questions still open. Resolving a ticket clears the fog ahead of it, graduating whatever's now specifiable into fresh tickets — one at a time, until the way to the destination is clear and no tickets remain.
+地图是_故意_不完整的：不要绘制你还看不到的东西。除了现场门票之外，还有**战争迷雾**——你可以看出决策和调查即将到来，但还无法确定，因为它们悬而未决的问题。解决一张票证就可以清除前面的迷雾，将现在可以指定的任何内容逐渐转化为新的票证——一次一张，直到通往目的地的道路畅通无阻并且没有票证剩下。
 
-The map's **Not yet specified** section is where that dim view is written down: the suspected question, the area to revisit later. It's the undiscovered frontier _toward_ the destination — everything here is in scope, just not sharp enough to ticket. Write as loosely or as fully as the view allows; it doubles as a signpost for collaborators reading where the effort is headed.
+地图的**尚未指定**部分是记录昏暗视图的地方：可疑的问题，稍后重新访问的区域。这是通往目的地的未被发现的前沿——这里的一切都在范围内，只是不够清晰，无法售票。在视图允许的范围内尽可能宽松地或尽可能完整地编写；它同时也是合作者了解工作进展方向的路标。
 
-**Fog or ticket?** The test is whether you can state the question precisely now — _not_ whether you can answer it now.
+**雾还是票？** 测试的是你现在是否可以准确地陈述问题 - _不是_你现在是否可以回答它。
 
-- **Ticket when** the question is already sharp — even if it's blocked and you can't act on it yet.
-- **Not yet specified when** you can't yet phrase it that sharply. Don't pre-slice the fog into ticket-sized pieces: it's coarser than a ticket, and one patch may graduate into several tickets, or none, once the frontier reaches it.
+- **当**问题已经很尖锐时，即使它被阻止并且您还无法采取行动。
+- **尚未指定何时**，你还不能那么尖锐地表达它。不要将雾预先切成票据大小的碎片：它比票据更粗糙，并且一旦到达边界，一小块可能会逐渐变成多张票据，或者没有。
 
-**Not yet specified** excludes what's already decided (Decisions so far), what's already a live ticket, and what's out of scope (the next section).
+**尚未指定**不包括已经决定的内容（到目前为止的决定）、已经是实时票证的内容以及超出范围的内容（下一节）。
 
-## Out of scope
+## 超出范围
 
-Fog only ever gathers _toward_ the destination. The destination fixes the scope, so work beyond it is **out of scope** — it isn't fog, and it doesn't belong in **Not yet specified**. It gets its own **Out of scope** section on the map: work you've consciously ruled out of _this_ effort. Scope, not sharpness, lands it here.
+雾只会向目的地聚集。目的地固定了范围，因此超出范围的工作**超出范围** - 它不是雾，也不属于**尚未指定**。它在地图上有自己的**超出范围**部分：您有意识地排除在_this_工作之外的工作。这里的重点是范围，而不是清晰度。
+超出范围的工作永远不会结束——边界停在目的地——所以只有重新绘制目的地，它才会返回，然后作为新的努力，而不是恢复。
 
-Out-of-scope work never graduates — the frontier stops at the destination — so it returns only if the destination is redrawn, and then as a fresh effort, not a resumption.
+裁定某些内容超出范围是一种范围界定行为，而不是路线上的一步。当一张已经存在的工单结果超出了目的地——在制图时范围错误，或者被决议暴露——**关闭它**（已关闭的工单明确地超出了边界）并在**超出范围**部分中留下一行：要点加上为什么它超出范围，链接到已关闭的工单。它不参与**迄今为止的决策**，它记录了实际走过的路线——范围边界并不是其上的一步。
 
-Ruling something out of scope is a scoping act, not a step on the route. When a ticket that already exists turns out to sit past the destination — mis-scoped in while charting, or exposed by a resolution — **close it** (a closed ticket is unambiguously off the frontier) and leave one line in the **Out of scope** section: the gist plus why it's out of scope, linking the closed ticket. It stays out of **Decisions so far**, which records the route actually walked — a scope boundary isn't a step on it.
+## 调用
 
-## Invocation
+两种模式。无论哪种方式，**每次会话都不要解决超过一张票证** - 研究票证除外。
 
-Two modes. Either way, **never resolve more than one ticket per session** — with the exception of research tickets.
+### 绘制地图
 
-### Chart the map
+用户以松散的想法调用。
 
-User invokes with a loose idea.
+1. **命名目的地。** 运行 `/grilling` 和 `/domain-modeling` 会话来确定此地图的目标 — 规范、决策或更改。目的地固定了范围，所以先解决了。
+2. **绘制边界图。** 再次质询，这次**广度优先**：在整个空间中呈扇形分布，而不是深入任何一条线索，浮现出开放的决策和现在可以采取的第一步。**如果没有雾**，到达目的地的路已经畅通无阻，整个旅程足够小，适合一次完成；您不需要地图。停下来询问用户他们想如何继续。
+3. **创建地图**（标签`wayfinder:map`）：填写目的地和注释，到目前为止的决策为空，将雾草绘为**尚未指定**。
+4. **创建您现在可以指定的票证**作为地图的子问题 - 然后在**第二遍**中连接阻塞边缘（问题需要 id 才能相互引用）。布线将它们分为边界和阻塞；您尚未指定的所有内容都处于迷雾中 - **尚未指定**部分。
+5. **启动研究子代理。** 对于您刚刚创建的每个 `research` 票证，启动 `/research` 子代理以并行解决它，并使用票证中的上下文指针在一次性 `research/<name>` 分支上捕获其结果。
+6. 停止——绘制图表是一次的工作；它无法手动解决任何问题。
 
-1. **Name the destination.** Run a `/grilling` and `/domain-modeling` session to pin down what this map is finding its way to — the spec, decision, or change. The destination fixes the scope, so it's settled first.
-2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** — the way to the destination is already clear, the whole journey small enough for one session — you don't need a map. Stop and ask the user how they'd like to proceed.
-3. **Create the map** (label `wayfinder:map`): Destination and Notes filled in, Decisions-so-far empty, the fog sketched into **Not yet specified**.
-4. **Create the tickets you can specify now** as child issues of the map — then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog — the **Not yet specified** section.
-5. **Fire the research subagents.** For each `research` ticket you just created, spin up a `/research` subagent to resolve it in parallel, capturing its findings on a throwaway `research/<name>` branch with a context pointer from the ticket.
-6. Stop — charting is one session's work; it hand-resolves nothing.
+### 浏览地图
 
-### Work through the map
+用户使用地图（URL 或数字）进行调用。票证是**可选的** — 如果没有票证，您将选择下一个决定，而不是用户。
 
-User invokes with a map (URL or number). A ticket is **optional** — without one, you pick the next decision, not the user.
+1. 加载**地图** — 低分辨率视图，而不是每个票证主体。
+2. 选择门票。如果用户指定了其中一个，则使用它。否则按顺序拿第一张边境票。 **认领它**：在任何工作之前将其分配给自己。
+3. 解决它 — **按需缩放**：按需获取任何相关或已关闭工单的完整正文；调用 `## Notes` 块名称的技能。如有疑问，请使用 `/grilling` 和 `/domain-modeling`。
+4. 记录解决方案：将答案作为**解决方案评论**发布，**关闭**问题，并将上下文指针**附加到地图的迄今为止的决策。
+5. 添加新出现的票证（create-then-wire）；毕业答案已经指定的任何迷雾，清除**尚未指定**中的每个毕业补丁，因此它仅作为新票存在。如果答案显示一张票（这张或另一张）位于目的地之外，**将其排除在范围之外**，而不是在路线上解决它。如果该决定使地图的其他部分无效，请更新或删除这些票证。
 
-1. Load the **map** — the low-res view, not every ticket body.
-2. Choose the ticket. If the user named one, use it. Otherwise take the first frontier ticket in order. **Claim it**: assign it to yourself before any work.
-3. Resolve it — **zoom as needed**: fetch the full body of any related or closed ticket on demand; invoke the skills the `## Notes` block names. If in doubt, use `/grilling` and `/domain-modeling`.
-4. Record the resolution: post the answer as a **resolution comment**, **close** the issue, and **append a context pointer** to the map's Decisions-so-far.
-5. Add newly-surfaced tickets (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals a ticket — this one or another — sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets.
-
-The user may run unblocked tickets in parallel, so expect other sessions to be editing the tracker concurrently.
+用户可以并行运行未阻止的票证，因此期望其他会话同时编辑跟踪器。

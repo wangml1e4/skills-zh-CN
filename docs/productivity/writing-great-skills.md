@@ -1,45 +1,45 @@
-Quickstart:
+快速入门：
 
 ```bash
-npx skills add mattpocock/skills --skill=writing-great-skills
+npx skills add wangml1e4/skills-zh-CN --skill=writing-great-skills
 ```
 
 ```bash
 npx skills update writing-great-skills
 ```
 
-[Source](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-great-skills)
+[来源](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-great-skills)
 
-## What it does
+## 它的作用
 
-`writing-great-skills` is the reference you write and edit skills against — the shared vocabulary and principles that make a skill predictable.
+`writing-great-skills` 是您编写和编辑技能所依据的参考——使技能可预测的共享词汇和原则。
 
-A skill's job is to wrangle determinism out of a stochastic system, so the goal is not the same *output* every run but the same *process*. **Predictability** is the root virtue, and every design choice is judged against it — not against how clever, complete, or exhaustive the skill reads.
+技能的工作是将确定性从随机系统中剔除出来，因此目标不是每次运行都相同的“输出”，而是相同的“过程”。 **可预测性**是根本美德，每一个设计选择都是根据它来判断的——而不是根据技能的巧妙、完整或详尽来判断。
 
-## When to reach for it
+## 何时伸手去拿它
 
-You invoke this by typing `/writing-great-skills` — the agent won't reach for it on its own.
+您可以通过输入 `/writing-great-skills` 来调用它 - 代理不会自行获取它。
 
-Reach for it whenever you're authoring a new skill or editing an existing one and want it to behave the same way every time: deciding invocation mode, writing a description, choosing what lives in `SKILL.md` versus a linked file, or diagnosing why a skill misfires.
+每当您创作一项新技能或编辑一项现有技能并希望它每次都以相同的方式运行时，请使用它：决定调用模式、编写描述、选择 `SKILL.md` 中的内容与链接文件，或者诊断技能失败的原因。
 
-## Cognitive load
+## 认知负荷
 
-The concept the whole reference turns on is **cognitive load** — and its counterpart, **context load**. Every skill spends one or the other:
+整个参考文献所涉及的概念是**认知负荷** - 及其对应的概念，**情境负荷**。每项技能都会花费一个或另一个：
 
-- A **model-invoked** skill keeps a description in the window every turn, so it costs **context load** but fires on its own.
-- A **user-invoked** skill strips that description; it costs zero context load, but now *you* are the index that has to remember it exists — that's **cognitive load**.
+- **模型调用**技能每回合都会在窗口中保留一个描述，因此它需要**上下文加载**，但会自行触发。
+- **用户调用的**技能会删除该描述；它的上下文负载为零，但现在*你*是必须记住它存在的索引 - 这就是**认知负载**。
 
-Most of these skills are user-invoked, which is why cognitive load is the pressure the whole system is built to manage: when user-invoked skills multiply past what you can hold in your head, the cure is a **router skill** that names the others and when to reach for each. Once you're thinking in these two loads, most authoring decisions — split or don't, inline or disclose, model- or user-invoked — become the same trade made in different places.
+这些技能中的大多数都是用户调用的，这就是为什么认知负荷是整个系统要管理的压力：当用户调用的技能倍增超过您头脑中可以容纳的技能时，解决方法是**路由器技能**，它列出了其他技能以及何时达到每个技能。一旦您考虑了这两种负载，大多数创作决策（拆分或不拆分、内联或披露、模型调用或用户调用）都会成为在不同地方进行的相同交易。
 
-## The other levers
+## 其他杠杆
 
-The rest of the reference is the toolkit for spending those loads well:
+参考的其余部分是用于很好地消耗这些负载的工具包：
 
-- **Leading words** — a compact concept already in the model's pretraining (_tight_, _red_, _tracer bullet_) that the agent thinks with while running the skill. It anchors execution *and* invocation in the fewest tokens; hunt restatements that a single word can retire.
-- **Information hierarchy** — the ladder from in-skill step, to in-skill reference, to external reference behind a **context pointer**. **Progressive disclosure** is the move down that ladder so the top stays legible.
-- **Pruning** — single source of truth, relevance, and the no-op test applied sentence by sentence, against **sediment** and **sprawl**.
-- **Failure modes** — **premature completion**, **duplication**, **sediment**, **sprawl**, **no-op** — to diagnose a skill that isn't behaving.
+- **引导词** - 模型预训练中已经存在的紧凑概念（_tight_、_red_、_tracerBullet_），代理在运行技能时会思考该概念。它将执行*和*调用锚定在最少的标记中；寻找一个单词可以退休的重述。
+- **信息层次结构** — 从技能内步骤到技能内参考、到**上下文指针**后面的外部参考的阶梯。 **渐进式披露**是沿着梯子向下移动，以便顶部保持清晰。
+- **修剪** — 单一事实来源、相关性以及逐句应用的无操作测试，以防止**沉积物**和**蔓延**。
+- **失败模式** — **过早完成**、**重复**、**沉积**、**蔓延**、**无操作** — 诊断不正常的技能。
 
-## Where it fits
+## 适合的地方
 
-This is a reach-for-it-anytime standalone reference — the meta-skill you consult while building the rest of the set, not a step in a chain. Its natural neighbour is any router you maintain, because a router is the direct cure for the cognitive load that user-invoked skills pile up; when you're unsure which skill or flow fits a task, [ask-matt](https://aihero.dev/skills-ask-matt) routes you over the whole set.
+这是一个随时可用的独立参考——您在构建其余部分时参考的元技能，而不是链条中的一个步骤。它的天然邻居是您维护的任何路由器，因为路由器是解决用户调用的技能堆积的认知负载的直接方法；当您不确定哪种技能或流程适合某项任务时，[ask-matt](https://aihero.dev/skills-ask-matt) 会引导您完成整套技能或流程。

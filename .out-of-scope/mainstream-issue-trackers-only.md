@@ -1,25 +1,25 @@
-# Issue tracker integrations are limited to mainstream tools
+# 问题跟踪器集成仅限于主流工具
 
-`setup-matt-pocock-skills` only offers first-class support for **mainstream** issue trackers. Requests to add support for niche, new, or single-vendor experimental trackers are out of scope.
+`setup-matt-pocock-skills` 只为 **主流** 问题跟踪器提供一流的支持。添加对利基、新或单一供应商实验跟踪器的支持的请求超出了范围。
 
-## Why this is out of scope
+## 为什么这超出了范围
 
-Every issue-tracker backend hard-codes a CLI shape into the skills (commands, flags, output parsing). Each new backend is permanent maintenance surface — it has to keep working as the tool's CLI evolves, and it has to keep being tested against `/to-spec`, `/to-tickets`, `/triage`, and friends. That cost is only worth paying for trackers a meaningful fraction of users actually have.
+每个问题跟踪器后端都将 CLI 形状硬编码到技能中（命令、标志、输出解析）。每个新的后端都是永久的维护面——它必须随着工具的 CLI 的发展而继续工作，并且必须不断针对 `/to-spec`、`/to-tickets`、`/triage` 和朋友进行测试。只有为一小部分用户实际拥有的追踪器支付这笔费用才值得。
 
-"Mainstream" is a judgment call, not a numeric bar:
+“主流”是一个判断力，而不是一个数字：
 
-- GitHub, GitLab, and Backlog.md are the kind of tools we'd consider mainstream — broadly known, widely used, well past the experimental phase.
-- A brand-new agent-focused tool with a few hundred GitHub stars is not, no matter how interesting the design.
+- GitHub、GitLab 和 Backlog.md 是我们认为主流的工具——广为人知、广泛使用、早已过了实验阶段。
+- 无论设计多么有趣，一个拥有数百个 GitHub star 的全新的以代理为中心的工具都不是。
 
-Stars, age, and download counts are useful signals when making the call but none of them is the rule. The rule is: would a typical engineer recognise this tool and have plausibly chosen it for their team?
+星级、年龄和下载计数是拨打电话时有用的信号，但它们都不是规则。规则是：典型的工程师会认识这个工具并为他们的团队合理地选择它吗？
 
-The escape hatches for non-mainstream trackers already exist:
+非主流追踪器的逃生舱口已经存在：
 
-- `local markdown` for lightweight in-repo tracking.
-- `other/custom` for users who want to wire something up themselves.
+- `local markdown` 用于轻量级仓库内跟踪。
+- `other/custom` 适合想要自己接线的用户。
 
-Neither requires the core skills to know about the specific tool.
+两者都不需要了解特定工具的核心技能。
 
-## Prior requests
+## 之前的请求
 
-- #99 — "Add dex as an issue tracker backend" (dex was ~3 months old and ~300 stars at the time of the request)
+- #99 —“添加 dex 作为问题跟踪器后端”（dex 大约 3 个月大，在请求时大约有 300 颗星）

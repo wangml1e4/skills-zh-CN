@@ -1,33 +1,32 @@
 ---
 name: migrate-to-shoehorn
-description: Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tests, or needs partial test data.
+description: 将测试文件从 `as` 类型断言迁移到 @total-typescript/shoehorn。当用户提到鞋拔子、想要在测试中替换 `as` 或需要部分测试数据时使用。
 ---
+# 迁移到 Shoehorn
 
-# Migrate to Shoehorn
+## 为什么是鞋拔？
 
-## Why shoehorn?
+`shoehorn` 允许您在测试中传递部分数据，同时保持 TypeScript 满意。它用类型安全的替代方案替换了 `as` 断言。
 
-`shoehorn` lets you pass partial data in tests while keeping TypeScript happy. It replaces `as` assertions with type-safe alternatives.
+**仅测试代码。**切勿在生产代码中使用鞋拔子。
 
-**Test code only.** Never use shoehorn in production code.
+`as`在测试中出现的问题：
 
-Problems with `as` in tests:
+- 受过训练不使用它
+- 必须手动指定目标类型
+- 对于故意错误的数据，双为（`as unknown as Type`）
 
-- Trained not to use it
-- Must manually specify target type
-- Double-as (`as unknown as Type`) for intentionally wrong data
-
-## Install
+## 安装
 
 ```bash
 npm i @total-typescript/shoehorn
 ```
 
-## Migration patterns
+## 迁移模式
 
-### Large objects with few needed properties
+### 大型对象，所需属性很少
 
-Before:
+之前：
 
 ```ts
 type Request = {
@@ -48,7 +47,7 @@ it("gets user by id", () => {
 });
 ```
 
-After:
+之后：
 
 ```ts
 import { fromPartial } from "@total-typescript/shoehorn";
@@ -64,13 +63,13 @@ it("gets user by id", () => {
 
 ### `as Type` → `fromPartial()`
 
-Before:
+之前：
 
 ```ts
 getUser({ body: { id: "123" } } as Request);
 ```
 
-After:
+之后：
 
 ```ts
 import { fromPartial } from "@total-typescript/shoehorn";
@@ -80,13 +79,13 @@ getUser(fromPartial({ body: { id: "123" } }));
 
 ### `as unknown as Type` → `fromAny()`
 
-Before:
+之前：
 
 ```ts
 getUser({ body: { id: 123 } } as unknown as Request); // wrong type on purpose
 ```
 
-After:
+之后：
 
 ```ts
 import { fromAny } from "@total-typescript/shoehorn";
@@ -94,25 +93,25 @@ import { fromAny } from "@total-typescript/shoehorn";
 getUser(fromAny({ body: { id: 123 } }));
 ```
 
-## When to use each
+## 何时使用每个
 
-| Function        | Use case                                           |
-| --------------- | -------------------------------------------------- |
-| `fromPartial()` | Pass partial data that still type-checks           |
-| `fromAny()`     | Pass intentionally wrong data (keeps autocomplete) |
-| `fromExact()`   | Force full object (swap with fromPartial later)    |
+|功能|使用案例|
+| ---------------- | -------------------------------------------------- |
+| `fromPartial()` |传递仍进行类型检查的部分数据 |
+| `fromAny()` |故意传递错误的数据（保持自动完成）|
+| `fromExact()` |强制完整对象（稍后与 fromPartial 交换）|
 
-## Workflow
+## 工作流程
 
-1. **Gather requirements** - ask user:
-   - What test files have `as` assertions causing problems?
-   - Are they dealing with large objects where only some properties matter?
-   - Do they need to pass intentionally wrong data for error testing?
+1. **收集需求** - 询问用户：
+   - 哪些测试文件中的 `as` 断言会导致问题？
+   - 他们是否正在处理仅某些属性重要的大型对象？
+   - 他们是否需要故意传递错误的数据进行错误测试？
 
-2. **Install and migrate**:
-   - [ ] Install: `npm i @total-typescript/shoehorn`
-   - [ ] Find test files with `as` assertions: `grep -r " as [A-Z]" --include="*.test.ts" --include="*.spec.ts"`
-   - [ ] Replace `as Type` with `fromPartial()`
-   - [ ] Replace `as unknown as Type` with `fromAny()`
-   - [ ] Add imports from `@total-typescript/shoehorn`
-   - [ ] Run type check to verify
+2. **安装和迁移**：
+   - [ ] 安装：`npm i @total-typescript/shoehorn`
+   - [ ] 查找带有 `as` 断言的测试文件：`grep -r " as [A-Z]" --include="*.test.ts" --include="*.spec.ts"`
+   - [ ] 将 `as Type` 替换为 `fromPartial()`
+   - [ ] 将 `as unknown as Type` 替换为 `fromAny()`
+   - [ ] 添加从 `@total-typescript/shoehorn` 的导入
+   - [ ] 运行类型检查来验证

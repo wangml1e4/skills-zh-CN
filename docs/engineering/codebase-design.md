@@ -1,43 +1,42 @@
-Quickstart:
+快速入门：
 
 ```bash
-npx skills add mattpocock/skills --skill=codebase-design
+npx skills add wangml1e4/skills-zh-CN --skill=codebase-design
 ```
 
 ```bash
 npx skills update codebase-design
 ```
 
-[Source](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design)
+[来源](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design)
 
-## What it does
+## 它的作用
 
-`codebase-design` gives you a shared, precise vocabulary for designing **deep modules** — a lot of behaviour hidden behind a small interface, placed at a clean seam, testable through that interface.
+`codebase-design` 为您提供了用于设计**深层模块**的共享、精确的词汇——隐藏在小界面后面的大量行为，放置在干净的接缝处，可通过该界面进行测试。
 
-It is a **language, not a procedure**. It doesn't restructure your code or hand you a refactor plan — it fixes the words (module, interface, depth, seam, adapter, leverage, locality) so that every design conversation and every other skill that touches design speaks the same way. Consistent language is the whole point; "component," "service," "API," and "boundary" are deliberately banned because they blur the distinctions that matter.
+它是一种**语言，而不是过程**。它不会重组您的代码或为您提供重构计划 - 它会修复单词（模块、接口、深度、接缝、适配器、杠杆、局部性），以便每次设计对话和涉及设计的其他技能都以相同的方式表达。一致的语言才是重点； “组件”、“服务”、“API”和“边界”被故意禁止，因为它们模糊了重要的区别。
 
-## When to reach for it
+## 何时伸手去拿它
 
-Type `/codebase-design`, or the agent reaches for it automatically when a task fits.
+输入 `/codebase-design`，或者当任务合适时，代理会自动伸手去拿它。
 
-Reach for it when you're designing or improving a module's interface, hunting for deepening opportunities, deciding where a seam goes, or making code more testable and AI-navigable. Other skills pull it in whenever they need the deep-module vocabulary. If you want to sharpen the project's *domain* terms rather than its module design, use [domain-modeling](https://aihero.dev/skills-domain-modeling) instead; to run a whole architecture pass over an existing codebase, use [improve-codebase-architecture](https://aihero.dev/skills-improve-codebase-architecture).
+当您设计或改进模块的界面、寻找深化机会、决定接缝位置或使代码更易于测试和人工智能导航时，请使用它。其他技能在需要深层模块词汇时就会介入。如果您想强化项目的*域*术语而不是其模块设计，请使用 [domain-modeling](https://aihero.dev/skills-domain-modeling) 代替；要运行整个架构并传递现有代码库，请使用 [improve-codebase-architecture](https://aihero.dev/skills-improve-codebase-architecture)。
 
-## Deep, not shallow
+## 深而不浅
 
-A module is **deep** when a large amount of behaviour sits behind a small interface, and **shallow** when the interface is nearly as complex as the implementation. Depth is measured as **leverage** — how much a caller (or a test) can exercise per unit of interface they have to learn. Crucially, depth is a property of the *interface*, not the implementation: a deep module can be internally composed of small, swappable parts that just never surface to callers.
+当大量行为位于一个小接口后面时，模块是**深**；当接口几乎与实现一样复杂时，模块是**浅**。深度以**杠杆**来衡量——调用者（或测试）可以对他们必须学习的每个界面单元进行多少练习。至关重要的是，深度是*接口*的属性，而不是实现：深层模块可以在内部由小的、可交换的部分组成，而这些部分永远不会向调用者显现。
 
-Two checks do most of the work. The **deletion test**: imagine deleting the module — if complexity vanishes, it was a pass-through; if it reappears across N callers, it was earning its keep. And **one adapter means a hypothetical seam; two adapters means a real one** — don't cut a seam until something actually varies across it.
+两项检查完成了大部分工作。 **删除测试**：想象一下删除模块——如果复杂性消失，那么它就是一个传递；如果它再次出现在 N 个调用者中，那么它就赚到了钱。 **一个适配器意味着一条假设的接缝；两个适配器意味着一个真正的适配器**——在实际发生变化之前不要剪掉接缝。
 
-## The interface is the test surface
+## 该界面为测试面
+调用者和测试跨越相同的接缝，因此放置得当的界面为测试提供了持久的目标，同时下面的代码可以自由移动。这就是为什么词汇坚持在重载的“边界”上使用**接缝**（羽毛术语——无需编辑就可以改变行为的地方），以及为什么这里的“接口”意味着*调用者必须知道的每一个事实*：签名，是的，但也包括不变量、排序、错误模式和性能——而不仅仅是类型级别的表面。
 
-Callers and tests cross the same seam, so a well-placed interface gives tests something durable to aim at while the code underneath moves freely. That's why the vocabulary insists on **seam** (Feathers' term — a place you can change behaviour without editing there) over the overloaded "boundary," and why "interface" here means *every fact a caller must know*: signatures, yes, but also invariants, ordering, error modes, and performance — not just the type-level surface.
+## 故意拉出来
 
-## Pulled out on purpose
+`codebase-design` 是深度模块词汇表的**单一事实来源**，它被拆分为它自己的模型调用技能，因此任何东西都可以到达它。其他技能指出它而不是重述这些词：[tdd](https://aihero.dev/skills-tdd) 在编写测试之前借用它来放置接缝，[improve-codebase-architecture](https://aihero.dev/skills-improve-codebase-architecture) 在重组现有代码时依赖它，而 [to-spec](https://aihero.dev/skills-to-spec) 在编写规范之前勾画接缝并深化机会时会说它。
 
-`codebase-design` is the **single source of truth** for the deep-module vocabulary, split out as its own model-invoked skill so anything can reach it. Other skills point at it rather than restating the words: [tdd](https://aihero.dev/skills-tdd) borrows it to place a seam before writing the test, [improve-codebase-architecture](https://aihero.dev/skills-improve-codebase-architecture) leans on it while restructuring existing code, and [to-spec](https://aihero.dev/skills-to-spec) speaks it when it sketches seams and deepening opportunities before writing a spec.
+保持它独立的一点是，您也可以单独使用它——作为如何考虑模块设计的**参考**——而不会触发任何这些技能要求的更大流程。在一个地方修改一次单词，然后每次设计对话都会继承它们。
 
-The point of keeping it standalone is that you can also reach for it on its own — as a **reference** for how to think about module design — without triggering the larger process any of those skills mandate. Fix the words once, in one place, and every design conversation inherits them.
+## 适合的地方
 
-## Where it fits
-
-`codebase-design` is a **reach-for-it-anytime standalone** — the shared vocabulary layer under the engineering skills. Its closest neighbour is [domain-modeling](https://aihero.dev/skills-domain-modeling), the parallel vocabulary skill for the problem domain rather than the module structure. When you're unsure which skill or flow fits, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.
+`codebase-design` 是一个**随时可用的独立** - 工程技能下的共享词汇层。它最接近的邻居是 [domain-modeling](https://aihero.dev/skills-domain-modeling)，问题域的并行词汇技能而不是模块结构。当您不确定哪种技能或流程适合时，[ask-matt](https://aihero.dev/skills-ask-matt) 会为您提供路线。

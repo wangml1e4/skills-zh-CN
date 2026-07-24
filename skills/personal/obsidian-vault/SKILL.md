@@ -1,58 +1,57 @@
 ---
 name: obsidian-vault
-description: Search, create, and manage notes in the Obsidian vault with wikilinks and index notes. Use when user wants to find, create, or organize notes in Obsidian.
+description: 使用维基链接和索引注释在黑曜石库中搜索、创建和管理注释。当用户想要在 Obsidian 中查找、创建或组织笔记时使用。
 ---
+# 黑曜石宝库
 
-# Obsidian Vault
-
-## Vault location
+## 金库位置
 
 `/mnt/d/Obsidian Vault/AI Research/`
 
-Mostly flat at root level.
+根部大多平坦。
 
-## Naming conventions
+## 命名约定
 
-- **Index notes**: aggregate related topics (e.g., `Ralph Wiggum Index.md`, `Skills Index.md`, `RAG Index.md`)
-- **Title case** for all note names
-- No folders for organization - use links and index notes instead
+- **索引注释**：汇总相关主题（例如，`Ralph Wiggum Index.md`、`Skills Index.md`、`RAG Index.md`）
+- **标题大小写**适用于所有音符名称
+- 没有用于组织的文件夹 - 使用链接和索引注释代替
 
-## Linking
+## 链接
 
-- Use Obsidian `[[wikilinks]]` syntax: `[[Note Title]]`
-- Notes link to dependencies/related notes at the bottom
-- Index notes are just lists of `[[wikilinks]]`
+- 使用黑曜石 `[[wikilinks]]` 语法：`[[Note Title]]`
+- 注释链接到底部的依赖项/相关注释
+- 索引注释只是 `[[wikilinks]]` 的列表
 
-## Workflows
+## 工作流程
 
-### Search for notes
+### 搜索笔记
 
 ```bash
-# Search by filename
+# 按文件名搜索
 find "/mnt/d/Obsidian Vault/AI Research/" -name "*.md" | grep -i "keyword"
 
-# Search by content
+# 按内容搜索
 grep -rl "keyword" "/mnt/d/Obsidian Vault/AI Research/" --include="*.md"
 ```
 
-Or use Grep/Glob tools directly on the vault path.
+或者直接在保管库路径上使用 Grep/Glob 工具。
 
-### Create a new note
+### 创建一个新笔记
 
-1. Use **Title Case** for filename
-2. Write content as a unit of learning (per vault rules)
-3. Add `[[wikilinks]]` to related notes at the bottom
-4. If part of a numbered sequence, use the hierarchical numbering scheme
+1. 使用**标题大小写**作为文件名
+2. 将内容作为学习单元编写（根据 Vault 规则）
+3. 在底部相关注释中添加 `[[wikilinks]]`。
+4. 如果是编号序列的一部分，请使用分层编号方案
 
-### Find related notes
+### 查找相关注释
 
-Search for `[[Note Title]]` across the vault to find backlinks:
+在保管库中搜索 `[[Note Title]]` 以查找反向链接：
 
 ```bash
 grep -rl "\\[\\[Note Title\\]\\]" "/mnt/d/Obsidian Vault/AI Research/"
 ```
 
-### Find index notes
+### 查找索引注释
 
 ```bash
 find "/mnt/d/Obsidian Vault/AI Research/" -name "*Index*"

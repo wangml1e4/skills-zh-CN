@@ -1,15 +1,15 @@
 ---
 name: batch-grill-me
-description: A relentless interview that asks every frontier question at once, round by round.
+description: 一场不知疲倦的访谈，逐轮提出每一个前沿问题。
 disable-model-invocation: true
 ---
 
-Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
+与用户进行无休止的访谈，直至达成共同理解。将此过程映射为**设计树**：每一个决策都会分支出依赖它的后续决策。
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled — the questions you can ask *now* without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
+按**轮次**推进这棵树。**前沿（frontier）**是指所有前置条件已确定的决策——即你可以立即提问、无需猜测尚未听到的答案的问题。在每一轮中一次性提出整个前沿的所有问题：对每个问题进行编号并给出你的推荐回答，然后等待用户的回复再进行下一轮。
 
-Each round the user answers reshapes the tree — settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a *later* round, not this one.
+每轮用户作答后都会重塑设计树——已确定的决策会将前沿向外扩展，并解锁那些依赖它们的未决问题。重新计算前沿并提出下一轮的提问。若某个问题的答案依赖于本轮中尚未解答的另一个问题，则该问题属于*后续*轮次，而非当前这一轮。
 
-Finding *facts* is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent to find it — don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report — ask the rest of the frontier now. The *decisions* are the user's — put each to them and wait.
+查找**事实（facts）**是你的职责，而非用户的。当下游的前沿性问题需要从环境（文件系统、工具等）获取事实时，派遣子代理去查找——不要询问用户那些你自己可以查到的信息。不要在此类问题上阻塞：正在进行的探索属于未决前置条件，因此只有其下游的问题需要等待子代理的报告——其余前沿问题应立即提出。**决策**由用户做出——将每个决策提交给用户并等待反馈。
 
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
+当前沿为空时即表示会话结束：设计树的每一个分支都已访问过，没有任何内容被静默假设。在用户确认你已达成共同理解之前，不要采取行动。

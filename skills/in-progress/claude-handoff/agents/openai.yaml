@@ -1,5 +1,5 @@
 interface:
-  display_name: "Claude Handoff"
-  short_description: "Hand off to a background agent"
+  display_name: "Claude 交接"
+  short_description: "交给后台代理"
 policy:
   allow_implicit_invocation: false

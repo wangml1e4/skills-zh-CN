@@ -1,45 +1,45 @@
-# Issue tracker: GitHub
+# 问题跟踪器：GitHub
 
-Issues and PRDs for this repo live as GitHub issues. Use the `gh` CLI for all operations.
+此存储库的问题和 PRD 作为 GitHub 问题存在。使用 `gh` CLI 进行所有操作。
 
-## Conventions
+## 惯例
 
-- **Create an issue**: `gh issue create --title "..." --body "..."`. Use a heredoc for multi-line bodies.
-- **Read an issue**: `gh issue view <number> --comments`, filtering comments by `jq` and also fetching labels.
-- **List issues**: `gh issue list --state open --json number,title,body,labels,comments --jq '[.[] | {number, title, body, labels: [.labels[].name], comments: [.comments[].body]}]'` with appropriate `--label` and `--state` filters.
-- **Comment on an issue**: `gh issue comment <number> --body "..."`
-- **Apply / remove labels**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`
-- **Close**: `gh issue close <number> --comment "..."`
+- **创建问题**：`gh issue create --title "..." --body "..."`。对多行体使用定界符。
+- **阅读一期**：`gh issue view <number> --comments`，过滤 `jq` 的评论并获取标签。
+- **列出问题**：`gh issue list --state open --json number,title,body,labels,comments --jq '[.[] | {number, title, body, labels: [.labels[].name], comments: [.comments[].body]}]'` 以及适当的 `--label` 和 `--state` 过滤器。
+- **对问题发表评论**：`gh issue comment <number> --body "..."`
+- **应用/删除标签**：`gh issue edit <number> --add-label "..."` / `--remove-label "..."`
+- **关闭**：`gh issue close <number> --comment "..."`
 
-Infer the repo from `git remote -v` — `gh` does this automatically when run inside a clone.
+从 `git remote -v` 推断存储库 - `gh` 在克隆内运行时会自动执行此操作。
 
-## Pull requests as a triage surface
+## 将请求作为分类表面
 
-**PRs as a request surface: no.** _(Set to `yes` if this repo treats external PRs as feature requests; `/triage` reads this flag.)_
+**PR 作为请求表面：否。** _（如果此存储库将外部 PR 视为功能请求，则设置为 `yes`；`/triage` 读取此标志。）_
 
-When set to `yes`, PRs run through the same labels and states as issues, using the `gh pr` equivalents:
+当设置为 `yes` 时，PR 会使用与问题相同的标签和状态，并使用 `gh pr` 等效项：
 
-- **Read a PR**: `gh pr view <number> --comments` and `gh pr diff <number>` for the diff.
-- **List external PRs for triage**: `gh pr list --state open --json number,title,body,labels,author,authorAssociation,comments` then keep only `authorAssociation` of `CONTRIBUTOR`, `FIRST_TIME_CONTRIBUTOR`, or `NONE` (drop `OWNER`/`MEMBER`/`COLLABORATOR`).
-- **Comment / label / close**: `gh pr comment`, `gh pr edit --add-label`/`--remove-label`, `gh pr close`.
+- **阅读 PR**：`gh pr view <number> --comments` 和 `gh pr diff <number>` 的差异。
+- **列出外部 PR 以进行分类**：`gh pr list --state open --json number,title,body,labels,author,authorAssociation,comments`，然后仅保留 `CONTRIBUTOR`、`FIRST_TIME_CONTRIBUTOR` 或 `NONE` 中的 `authorAssociation`（删除 `OWNER`/`MEMBER`/`COLLABORATOR`）。
+- **评论/标签/关闭**：`gh pr comment`、`gh pr edit --add-label`/`--remove-label`、`gh pr close`。
 
-GitHub shares one number space across issues and PRs, so a bare `#42` may be either — resolve with `gh pr view 42` and fall back to `gh issue view 42`.
+GitHub 在问题和 PR 之间共享一个数字空间，因此裸露的 `#42` 可能是其中之一 - 使用 `gh pr view 42` 解析并回退到 `gh issue view 42`。
 
-## When a skill says "publish to the issue tracker"
+## 当技能说“发布到问题跟踪器”时
 
-Create a GitHub issue.
+创建 GitHub 问题。
 
-## When a skill says "fetch the relevant ticket"
+## 当技能说“获取相关票证”时
 
-Run `gh issue view <number> --comments`.
+运行`gh issue view <number> --comments`。
 
-## Wayfinding operations
+## 寻路操作
 
-Used by `/wayfinder`. The **map** is a single issue with **child** issues as tickets.
+`/wayfinder` 使用。 **地图**是单个问题，其中**子**问题作为票证。
 
-- **Map**: a single issue labelled `wayfinder:map`, holding the Notes / Decisions-so-far / Fog body. `gh issue create --label wayfinder:map`.
-- **Child ticket**: an issue linked to the map as a GitHub sub-issue (`gh api` on the sub-issues endpoint). Where sub-issues aren't enabled, add the child to a task list in the map body and put `Part of #<map>` at the top of the child body. Labels: `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`). Once claimed, the ticket is assigned to the driving dev.
-- **Blocking**: GitHub's **native issue dependencies** — the canonical, UI-visible representation. Add an edge with `gh api --method POST repos/<owner>/<repo>/issues/<child>/dependencies/blocked_by -F issue_id=<blocker-db-id>`, where `<blocker-db-id>` is the blocker's numeric **database id** (`gh api repos/<owner>/<repo>/issues/<n> --jq .id`, _not_ the `#number` or `node_id`). GitHub reports `issue_dependencies_summary.blocked_by` (open blockers only — the live gate). Where dependencies aren't available, fall back to a `Blocked by: #<n>, #<n>` line at the top of the child body. A ticket is unblocked when every blocker is closed.
-- **Frontier query**: list the map's open children (`gh issue list --state open`, scoped to the map's sub-issues / task list), drop any with an open blocker (`issue_dependencies_summary.blocked_by > 0`, or an open issue in the `Blocked by` line) or an assignee; first in map order wins.
-- **Claim**: `gh issue edit <n> --add-assignee @me` — the session's first write.
-- **Resolve**: `gh issue comment <n> --body "<answer>"`, then `gh issue close <n>`, then append a context pointer (gist + link) to the map's Decisions-so-far.
+- **地图**：标记为 `wayfinder:map` 的单个问题，包含注释/到目前为止的决定/雾正文。 `gh issue create --label wayfinder:map`。
+- **子票证**：作为 GitHub 子问题链接到地图的问题（子问题端点上的 `gh api`）。如果未启用子问题，请将子问题添加到地图主体中的任务列表中，并将 `Part of #<map>` 放在子主体的顶部。标签：`wayfinder:<type>`（`research`/`prototype`/`grilling`/`task`）。一旦领取，罚单将分配给驾驶开发人员。
+- **阻止**：GitHub 的 **本机问题依赖项** — 规范的、UI 可见的表示。添加带有 `gh api --method POST repos/<owner>/<repo>/issues/<child>/dependencies/blocked_by -F issue_id=<blocker-db-id>` 的边，其中 `<blocker-db-id>` 是阻止者的数字**数据库 ID**（`gh api repos/<owner>/<repo>/issues/<n> --jq .id`，而不是 `#number` 或 `node_id`）。 GitHub 报告 `issue_dependencies_summary.blocked_by`（仅打开拦截器 - 实时门）。如果依赖项不可用，请退回到子正文顶部的 `Blocked by: #<n>, #<n>` 行。当每个阻塞器都关闭时，票证就会被解除阻塞。
+- **前沿查询**：列出地图的开放子项（`gh issue list --state open`，范围为地图的子问题/任务列表），删除任何具有开放阻止者（`issue_dependencies_summary.blocked_by > 0`，或 `Blocked by` 行中的开放问题）或受让人的内容；地图顺序第一者获胜。
+- **声明**：`gh issue edit <n> --add-assignee @me` — 会话的第一次写入。
+- **解决**：`gh issue comment <n> --body "<answer>"`，然后 `gh issue close <n>`，然后将上下文指针（要点 + 链接）附加到地图的到目前为止的决策。

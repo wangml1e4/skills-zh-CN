@@ -1,15 +1,15 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when the user wants to pin down domain terminology or a ubiquitous language, record an architectural decision, or when another skill needs to maintain the domain model.
+description: 构建并完善项目的领域模型。当用户希望明确领域术语或通用语言、记录架构决策，或者需要其他技能维护领域模型时请使用此操作。
 ---
 
-# Domain Modeling
+# 领域建模
 
-Actively build and sharpen the project's domain model as you design. This is the *active* discipline — challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `CONTEXT.md` for vocabulary is not this skill — that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
+在设计过程中，积极构建并打磨项目的领域模型。这是一种*主动*的纪律——挑战术语、发明边缘案例场景，并在概念结晶的瞬间写下词汇表和决策。（仅仅阅读 `CONTEXT.md` 获取词汇并不是这项技能——那是任何技能都能做到的一行习惯。这项技能适用于你正在改变模型时，而不仅仅是消费它。）
 
-## File structure
+## 文件结构
 
-Most repos have a single context:
+大多数仓库只有一个上下文：
 
 ```
 /
@@ -21,54 +21,54 @@ Most repos have a single context:
 └── src/
 ```
 
-If a `CONTEXT-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
+如果根目录下存在 `CONTEXT-MAP.md`，则该仓库具有多个上下文。该地图指向每个上下文的存放位置：
 
 ```
 /
 ├── CONTEXT-MAP.md
 ├── docs/
-│   └── adr/                          ← system-wide decisions
+│   └── adr/                          ← 系统级决策
 ├── src/
 │   ├── ordering/
 │   │   ├── CONTEXT.md
-│   │   └── docs/adr/                 ← context-specific decisions
+│   │   └── docs/adr/                 ← 特定上下文的决策
 │   └── billing/
 │       ├── CONTEXT.md
 │       └── docs/adr/
 ```
 
-Create files lazily — only when you have something to write. If no `CONTEXT.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+按需创建文件——只有当你有内容要写时才创建。如果不存在 `CONTEXT.md`，则在解析第一个术语时创建一个。如果不存在 `docs/adr/`，则当需要第一个 ADR 时创建它。
 
-## During the session
+## 在会话期间
 
-### Challenge against the glossary
+### 针对词汇表提出挑战
 
-When the user uses a term that conflicts with the existing language in `CONTEXT.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y — which is it?"
+当用户使用与 `CONTEXT.md` 中现有语言冲突的术语时，立即指出。“你的词汇表将'cancellation'定义为 X，但似乎你想表达 Y——到底是哪一个？”
 
-### Sharpen fuzzy language
+### 打磨模糊的语言
 
-When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account' — do you mean the Customer or the User? Those are different things."
+当用户使用含糊或过载的术语时，提议一个精确的正则化术语。“你说的是‘account’——你是指 Customer（客户）还是 User（用户）？那是不同的东西。”
 
-### Discuss concrete scenarios
+### 讨论具体场景
 
-When domain relationships are being discussed, stress-test them with specific scenarios. Invent scenarios that probe edge cases and force the user to be precise about the boundaries between concepts.
+当讨论领域关系时，使用特定场景对其进行压力测试。发明探测边缘案例的场景，并迫使用户明确概念之间的边界。
 
-### Cross-reference with code
+### 与代码交叉引用
 
-When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible — which is right?"
+当用户陈述某事物的工作方式时，检查代码是否一致。如果发现矛盾，将其暴露出来：“你的代码取消整个 Orders（订单），但你刚才说部分取消是可能的——哪个是对的？”
 
-### Update CONTEXT.md inline
+### 在行内更新 CONTEXT.md
 
-When a term is resolved, update `CONTEXT.md` right there. Don't batch these up — capture them as they happen. Use the format in [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md).
+当术语得到解决时，立即在那里更新 `CONTEXT.md`。不要将这些操作批量处理——随着它们发生而捕获它们。使用 [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md) 中的格式。
 
-`CONTEXT.md` should be totally devoid of implementation details. Do not treat `CONTEXT.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
+`CONTEXT.md` 应完全不含实现细节。不要把 `CONTEXT.md` 当作规范、草稿纸或存储实现决策的仓库。它只是一个词汇表，别无其他。
 
-### Offer ADRs sparingly
+### 谨慎提供 ADRs
 
-Only offer to create an ADR when all three are true:
+仅在以下三个条件全部满足时才提议创建 ADR：
 
-1. **Hard to reverse** — the cost of changing your mind later is meaningful
-2. **Surprising without context** — a future reader will wonder "why did they do it this way?"
-3. **The result of a real trade-off** — there were genuine alternatives and you picked one for specific reasons
+1. **难以逆转**——后来改变主意的成本是有意义的
+2. **缺乏上下文则令人惊讶**——未来的读者会想知道“他们为什么这样做？”
+3. **真实权衡的结果**——存在真正的替代方案，你出于特定原因选择了其中一个
 
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+如果缺少其中任何一项，跳过 ADR。使用 [ADR-FORMAT.md](./ADR-FORMAT.md) 中的格式。

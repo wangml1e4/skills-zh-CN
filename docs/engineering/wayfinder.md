@@ -1,44 +1,43 @@
-Quickstart:
+快速入门：
 
 ```bash
-npx skills add mattpocock/skills --skill=wayfinder
+npx skills add wangml1e4/skills-zh-CN --skill=wayfinder
 ```
 
 ```bash
 npx skills update wayfinder
 ```
 
-[Source](https://github.com/mattpocock/skills/tree/main/skills/engineering/wayfinder)
+[来源](https://github.com/mattpocock/skills/tree/main/skills/engineering/wayfinder)
 
-## What it does
+## 它的作用
 
-`wayfinder` takes an effort too big for one agent session — wrapped in fog, where the way from here to the goal isn't visible yet — and charts it as a **shared map** of **decision tickets** on your issue tracker, then resolves them one at a time until the way is clear. It **plans, it doesn't do**: every ticket resolves a decision — a question to settle, not a slice of a build to execute — and the map is done when nothing is left to decide before someone goes and builds the thing — so it produces decisions, not deliverables.
+`wayfinder` 对于一次代理会话来说需要付出巨大的努力 - 笼罩在迷雾中，从这里到目标的道路尚不可见 - 并将其绘制为问题跟踪器上的 **决策票证** 的 **共享地图**，然后一次解决一个问题，直到道路清晰为止。它**计划，但它不执行**：每张票证都解决了一个决定——一个需要解决的问题，而不是要执行的构建的一部分——并且当在有人去构建东西之前没有什么需要决定的时候，地图就完成了——所以它产生的是决策，而不是可交付成果。
 
-## When to reach for it
+## 何时伸手去拿它
 
-You invoke this by typing `/wayfinder` — the agent won't reach for it on its own.
+您可以通过输入 `/wayfinder` 来调用它 - 代理不会自行获取它。
 
-Reach for it when an effort is **more than one agent session can hold** and the route to its **destination** is still foggy — you can feel the shape of the work but can't yet write it down as a spec or a plan. For turning an *already-clear* thread into a spec, use [to-spec](https://aihero.dev/skills-to-spec); for slicing an already-understood plan into buildable tickets, use [to-tickets](https://aihero.dev/skills-to-tickets). Wayfinder sits upstream of both: it's what you run when there's too much fog to spec directly.
+当一项工作**超过一次代理会议可以进行**并且到达其**目的地**的路线仍然模糊时，就可以达到它 - 你可以感觉到工作的形状，但还不能将其写下来作为规范或计划。要将*已经清除的*线程转换为规范，请使用 [to-spec](https://aihero.dev/skills-to-spec);要将已经理解的计划分割成可构建的票证，请使用 [to-tickets](https://aihero.dev/skills-to-tickets)。 Wayfinder 位于两者的上游：当雾气太大而无法直接指定时，您可以运行它。
 
-## Prerequisites
+## 先决条件
 
-The map and its tickets live on the repo's issue tracker, so wayfinder needs the tracker wiring that [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) lays down — it seeds a "Wayfinding operations" section describing how the map, child tickets, blocking, and frontier queries are expressed for GitHub, GitLab, or local-markdown. Absent that doc, wayfinder defaults to a local-markdown map.
+地图及其票证存在于存储库的问题跟踪器上，因此 wayfinder 需要 [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) 放置的跟踪器接线 - 它播种了一个“寻路操作”部分，描述如何为 GitHub、GitLab 或本地 markdown 表达地图、子票证、阻塞和前沿查询。如果没有该文档，wayfinder 默认为本地 markdown 地图。
 
-## The map is an index, fog is the frontier
+## 地图是索引，雾是边界
 
-The **map** is a single `wayfinder:map` issue whose tickets are its child issues — one shared URL the whole team can watch. It's an **index, not a store**: each decision lives in exactly one place (its ticket), and the map only gists and links, never restates. A session loads the map at low resolution and zooms into individual tickets on demand.
+**地图** 是一个 `wayfinder:map` 问题，其票证是其子问题 - 整个团队都可以观看的共享 URL。这是一个**索引，而不是商店**：每个决策都位于一个地方（它的票证），并且地图只有要点和链接，从不重述。会话以低分辨率加载地图，并根据需要放大到各个门票。
+除了现场门票之外，还有**战争迷雾**——你可以知道即将做出决定，但还无法确定。检验某件事是问题还是迷雾的标准是你是否能“现在准确地陈述问题”，而不是你是否能回答它。解决票证可以清除前面的迷雾，**毕业**现在可以指定为新票证的任何内容。 **前沿**是开放的、畅通无阻的、无人认领的门票——已知的边缘——它是跟踪器的本机阻塞在视觉上呈现的内容，因此您无需打开地图即可看到可以拿走的东西。雾气只聚集*朝***目的地**；超过它的工作将被排除在**范围之外**，关闭，永远不会毕业。
 
-Beyond the live tickets lies the **fog of war** — decisions you can tell are coming but can't yet pin down. The test for whether something is a ticket or still fog is whether you can *state the question precisely now*, not whether you can answer it. Resolving a ticket clears the fog ahead of it, **graduating** whatever's now specifiable into fresh tickets. The **frontier** is the open, unblocked, unclaimed tickets — the edge of the known — and it's what the tracker's native blocking renders visually, so you see what's takeable without opening the map. Fog only gathers *toward* the **destination**; work past it is ruled **out of scope**, closed, never graduating.
+每张票都是**HITL**（人类参与循环——烧烤、原型）或**AFK**（单独代理——研究）； HITL 票证只能通过实时交换来解决，因此代理永远不会回答自己的问题。研究仍然是一张真正的票证——共享拦截器下游决策仍然存在——但因为它是 AFK，所以会话不会停止并读取：它会触发 `/research` **子代理** 并行销毁票证，保持前沿快速，并捕获一次性 `research/<name>` 分支上的发现。
 
-Every ticket is **HITL** (human in the loop — grilling, prototype) or **AFK** (agent alone — research); a HITL ticket only resolves through a live exchange, so the agent never answers its own questions. Research stays a real ticket — a shared blocker downstream decisions hang on — but because it's AFK, a session doesn't stop and read: it fires a `/research` **subagent** to burn the ticket down in parallel, keeping the frontier fast, and captures the findings on a throwaway `research/<name>` branch.
+## 它的工作如果
 
-## It's working if
+- 命名**目的地**是任何票证存在之前的第一步，因为它确定了每张票证的衡量范围。
+- 一张地图就是一期`wayfinder:map`；票证是它的子问题，由 **name** 引用，而不是裸露的 `#42`。
+- 会话最多解决一张票证（研究票证除外），将答案记录为解决评论，关闭票证，并将单行指针附加到*到目前为止的决定*。
+- 如果开口格栅表面**没有雾**，它会停下来并告诉您旅程足够小，可以跳过地图。
 
-- Naming the **destination** is the first act — before any ticket exists — because it fixes the scope every ticket is measured against.
-- One map is one `wayfinder:map` issue; tickets are its child issues, referred to by **name**, never a bare `#42`.
-- A session resolves **at most one ticket** (research tickets excepted), records the answer as a resolution comment, closes the ticket, and appends a one-line pointer to *Decisions so far*.
-- If the opening grill surfaces **no fog**, it stops and tells you the journey is small enough to skip the map.
+## 适合的地方
 
-## Where it fits
-
-`wayfinder` is a big-idea **on-ramp**: an effort too large and foggy to spec in one sitting generates a cleared map of decisions, which then merges onto the main build flow. When the fog is pushed back and the way is clear, hand off to [to-spec](https://aihero.dev/skills-to-spec) to schedule the multi-session build (or, if the effort turned out small, implement directly). It leans on [grilling](https://aihero.dev/skills-grilling) and [domain-modeling](https://aihero.dev/skills-domain-modeling) to resolve individual tickets, and on [prototype](https://aihero.dev/skills-prototype) and [research](https://aihero.dev/skills-research) for the ticket types that need them. When you're unsure which skill or flow fits, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.
+`wayfinder` 是一个伟大的想法**入口**：一项工作太大且模糊，无法一次性规范生成清晰的决策图，然后将其合并到主要构建流程中。当迷雾被驱散并且道路变得清晰时，将任务交给 [to-spec](https://aihero.dev/skills-to-spec) 来安排多会话构建（或者，如果工作量不大，则直接实施）。它依靠 [烧烤](https://aihero.dev/skills-grilling) 和 [领域建模](https://aihero.dev/skills-domain-modeling) 来解决单个票证，并依靠 [原型](https://aihero.dev/skills-prototype) 和 [研究](https://aihero.dev/skills-research) 来解决需要它们的票证类型。当您不确定哪种技能或流程适合时，[ask-matt](https://aihero.dev/skills-ask-matt) 会为您提供路线。

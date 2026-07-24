@@ -1,31 +1,31 @@
-# MISSION.md Format
+# MISSION.md 格式
 
-`MISSION.md` lives at the workspace root. It captures the _reason_ the user is learning this topic. Every teaching decision — what to teach next, which resources to surface, which exercises to design — should trace back to this document.
+`MISSION.md` 位于工作空间根目录。它捕获了用户学习该主题的_原因_。每个教学决策——接下来教什么、展示哪些资源、设计哪些练习——都应该追溯到这个文件。
 
-## Template
+## 模板
 
 ```md
-# Mission: {Topic}
+# 学习任务：{主题}
 
-## Why
-{1-3 sentences. The concrete real-world goal the user is chasing. What changes in their life or work when they have this skill? Avoid abstract framings like "to understand X" — push for the underlying outcome.}
+## 原因
+{用 1–3 句话说明用户正在追求的具体真实目标。掌握这项技能后，他们的生活或工作会发生什么变化？避免“理解 X”之类的抽象表述，追问其真正想达成的结果。}
 
-## Success looks like
-- {A specific, observable thing the user will be able to do}
-- {Another specific thing}
+## 成功的表现
+- {用户将能够完成的一项具体、可观察的事情}
+- {另一项具体的事情}
 - {…}
 
-## Constraints
-- {Time, budget, prior commitments, learning preferences, anything that bounds the approach}
+## 约束
+- {时间、预算、既有承诺、学习偏好，或任何限制方法的条件}
 
-## Out of scope
-- {Adjacent topics the user explicitly does not want to chase right now — protects the zone of proximal development}
+## 暂不涉及
+- {用户明确暂时不想学习的相邻主题，用以保护最近发展区}
 ```
 
-## Rules
+## 规则
 
-- **One mission per workspace.** If the user wants to learn two unrelated things, that is two workspaces.
-- **Concrete over abstract.** "Run a half marathon by October" beats "get fitter." "Ship a Rust CLI to my team" beats "learn Rust."
-- **Push back on vagueness.** If the user cannot articulate why, interview them before writing anything. A bad mission is worse than no mission.
-- **Revise when reality shifts.** Missions change. When the user's goal moves, update this file — don't leave a stale mission steering future sessions.
-- **Keep it short.** If `MISSION.md` runs past a screen, it has stopped being a compass and started being a plan.
+- **每个工作区一个任务。** 如果用户想要学习两个不相关的事物，那就是两个工作区。
+- **具体胜于抽象。** “十月之前跑一次半程马拉松”胜过“变得更健康”。 “向我的团队提供 Rust CLI”胜过“学习 Rust”。
+- **拒绝含糊不清。** 如果用户无法阐明原因，请在编写任何内容之前采访他们。糟糕的使命比没有使命更糟糕。
+- **当现实发生变化时进行修改。** 任务发生变化。当用户的目标发生变化时，更新此文件 - 不要留下陈旧的任务来引导未来的会话。
+- **保持简短。** 如果 `MISSION.md` 跑过屏幕，它就不再是一个指南针，而是开始成为一个计划。

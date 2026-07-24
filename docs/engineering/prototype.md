@@ -1,42 +1,41 @@
-Quickstart:
+快速入门：
 
 ```bash
-npx skills add mattpocock/skills --skill=prototype
+npx skills add wangml1e4/skills-zh-CN --skill=prototype
 ```
 
 ```bash
 npx skills update prototype
 ```
 
-[Source](https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype)
+[来源](https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype)
 
-## What it does
+## 它的作用
 
-`prototype` builds a small, disposable program whose only job is to answer one design question — does this state model feel right, or what should this UI look like.
+`prototype` 构建了一个小型的一次性程序，其唯一的工作就是回答一个设计问题——这个状态模型感觉是否正确，或者这个 UI 应该是什么样子。
 
-The code is **throwaway from day one**, and marked as such. It carries no tests, no error handling beyond what makes it run, no abstractions, and no persistence. The point is to learn something fast and then delete it — so the moment you start hardening it, you've stopped prototyping.
+该代码**从第一天起就被丢弃**，并如此标记。它不进行任何测试，不进行超出其运行范围的错误处理，没有抽象，也没有持久性。关键是快速学习一些东西，然后删除它——所以当你开始强化它的那一刻，你就停止了原型设计。
 
-## When to reach for it
+## 何时伸手去拿它
 
-Type `/prototype`, or the agent reaches for it automatically when a task fits.
+输入 `/prototype`，或者当任务合适时，代理会自动伸手去拿它。
 
-Reach for it when you have a design question that's hard to settle on paper — a state machine with cases you can't hold in your head, or a screen you can't picture until you see a few versions side by side. If instead something already built is misbehaving and you need to find out why, use [diagnosing-bugs](https://aihero.dev/skills-diagnosing-bugs); prototyping explores what to build, not why the built thing is broken.
+当你遇到一个很难在纸上解决的设计问题时，就去解决它——一个状态机，里面有你无法记住的情况，或者一个屏幕，除非你并排看到几个版本，否则你无法想象。相反，如果已经构建的某些内容行为异常并且您需要找出原因，请使用 [diagnosing-bugs](https://aihero.dev/skills-diagnosing-bugs);原型设计探索要构建什么，而不是为什么构建的东西会被破坏。
 
-## Two branches
+## 两个分支
 
-The question decides the shape, and there are two shapes:
+问题决定形状，有两种形状：
 
-- **"Does this logic / state model feel right?"** — a tiny interactive terminal app that pushes the state machine through the awkward cases, printing the full state after every action so you can watch what changes.
-- **"What should this look like?"** — several radically different UI variations on one route, switchable from a floating bar, so you compare real renders instead of imagining them.
+- **“这个逻辑/状态模型感觉正确吗？”** — 一个小型交互式终端应用程序，可推动状态机度过尴尬的情况，在每次操作后打印完整状态，以便您可以观察发生了什么变化。
+- **“这应该是什么样子？”** — 一条路线上有几种截然不同的 UI 变体，可从浮动栏切换，因此您可以比较真实的渲染而不是想象它们。
 
-Picking the wrong branch wastes the whole prototype, so the question comes first. Both branches keep state in memory, run from one command, and surface the full state on every step.
+选择错误的分支会浪费整个原型，所以问题是第一位的。两个分支都将状态保存在内存中，从一个命令运行，并在每一步上显示完整状态。
 
-## Keep the prototype as a primary source
+## 将原型作为主要来源
 
-A finished prototype leaves two things. The **answer** — the verdict plus the question it settled — is what you capture durably (a commit message, an ADR, an issue). The **prototype itself is a primary source** — the runnable evidence the answer came from.
+完成的原型留下两件事。 **答案** — 判决加上它解决的问题 — 是您持久捕获的内容（提交消息、ADR、问题）。 **原型本身是主要来源**——答案来自的可运行证据。
+原型不属于主分支：没有测试，没有错误处理，不需要维护。但这并不是摧毁它的理由。捕获答案后，将任何经过验证的决策折叠到实际代码中，然后捕获一次性分支上的原型（在主分支之外，从未合并），并在实现问题上留下指向它的上下文指针。主枝保持干净；对于任何想要重新运行原始探索的人来说，只需点击一下即可。在主分支中腐烂的原型已经失去了它的用途——在侧分支上作为主要来源捕获的原型却没有。
 
-The prototype doesn't belong in the main branch: no tests, no error handling, nothing to maintain. But that's not a reason to destroy it. Once the answer is captured, fold any validated decision into the real code, then capture the prototype on a throwaway branch — out of main, never merged — and leave a context pointer to it on the implementation issue. The main branch stays clean; the raw exploration stays one click away for anyone who wants to re-run it. A prototype left rotting in the main branch has outlived its purpose — a prototype captured as a primary source on a side branch hasn't.
+## 适合的地方
 
-## Where it fits
-
-`prototype` is a reach-for-it-anytime standalone: you drop into it to resolve a design question, then drop back out. Its answer often feeds the next step — a validated state model or UI direction becomes settled input for [to-spec](https://aihero.dev/skills-to-spec) to write up, or an architectural decision worth recording via [domain-modeling](https://aihero.dev/skills-domain-modeling). When you're unsure which skill or flow fits, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.
+`prototype` 是一款随时可用的独立游戏：您可以投入其中解决设计问题，然后退出。它的答案通常会为下一步提供支持——经过验证的状态模型或 UI 方向成为 [to-spec](https://aihero.dev/skills-to-spec) 编写的固定输入，或者值得通过 [domain-modeling](https://aihero.dev/skills-domain-modeling) 记录的架构决策。当您不确定哪种技能或流程适合时，[ask-matt](https://aihero.dev/skills-ask-matt) 会为您提供路线。

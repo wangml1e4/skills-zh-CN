@@ -1,201 +1,201 @@
-# Glossary — Building Great Skills
+# 词汇表：构建优秀技能
 
-The domain model for what makes a skill great. A skill exists to wrangle determinism out of a stochastic system; the root virtue is **Predictability**, and every term below is a lever on it. This is the disclosed reference for [`writing-great-skills`](SKILL.md).
+这是一套定义优秀技能的领域模型。技能的存在，是为了从随机系统中提炼确定性；其根本美德是**可预测性**，下列每个术语都是实现它的杠杆。这是 [`writing-great-skills`](SKILL.md) 所披露的参考资料。
 
-The terms are grouped by axis: **Invocation** (how a skill is reached), **Information Hierarchy** (how its content is arranged), **Steering** (how the agent's runtime behaviour is shaped), and **Pruning** (how it is kept lean). Each **failure mode** lives beside the lever that cures it, tagged _failure mode_.
+术语按四个维度分组：**调用方式**（技能如何被触发）、**信息层级**（内容如何组织）、**行为引导**（如何塑造 Agent 的运行时行为）和**修剪**（如何保持精简）。每个**失败模式**都与其修复杠杆相邻，并标注为“失败模式”。
 
-**Bold terms** in any definition are themselves defined in this glossary; find them by their heading.
+任意定义中加粗的词，也会在本词汇表中以标题形式定义。
 
-## Predictability
+## 可预测性
 
-The degree to which a skill makes the agent behave the same _way_ on every run — the same process, not the same output (a brainstorming skill should _predictably_ diverge; its tokens vary, its behaviour doesn't). The root virtue every other term serves — cost and maintainability are symptoms of it, not rivals.
+技能让 Agent 每次都以相同**方式**行事的程度：过程相同，而不是输出相同。头脑风暴技能应当可预测地发散；它的 token 可以不同，行为却不应随机。可预测性是所有其他术语服务的根本美德；成本和可维护性是它的症状，而非竞争目标。
 
-_Avoid_: consistency, reliability, robustness, output-determinism
+_避免使用：一致性、可靠性、健壮性、输出确定性_
 
-## Invocation
+## 调用方式
 
-How a skill is reached — and the two loads you pay for the choice.
+技能如何被触发，以及该选择会付出的两种负载。
 
-### Model-Invoked
+### 模型可调用
 
-A skill that keeps its **description** field, so the agent can see it and fire it autonomously — and the human can still type its name, so model-invocation always _includes_ user reach. There is no model-only state: a description only ever _adds_ agent discovery, never removes the human's. Pays a permanent **context load** on every turn in exchange for that discoverability. Reachable by other skills, because the description that makes it agent-discoverable makes it invocable. A model-invoked skill whose content is all **reference** is also one home for shared reference: another skill can invoke it, so reference needed by several skills lives in one place. Pick model-invocation only when the agent must reach the skill on its own; if it never fires except by hand, drop the description and pay no context load.
+保留 **description** 字段的技能，Agent 可以看见并自主触发它，人也仍可手动输入其名称。因此模型可调用总是包含用户可调用；不存在“仅模型可调用”的状态。它以每轮永久的**上下文负载**换取可发现性。因为 description 使其对 Agent 可发现，它也可被其他技能调用。内容完全是**参考资料**的模型可调用技能，还可以成为共享资料的归宿：多个技能所需的资料可放在一处，由其他技能调用。只有 Agent 必须自主调用它时才选择此模式；若它永远只会手动运行，就移除 description，免除上下文负载。
 
-_Avoid_: ability, tool, capability
+_避免使用：能力、工具、功能_
 
-### User-Invoked
+### 用户调用
 
-A skill with its **description** stripped — invisible to the agent and reachable only by the human typing its name (user-_only_, where **model-invoked** is user-_and-agent_). Trades agent-discoverability for zero **context load**. Because it has no description, nothing but the human can reach it: no other skill can fire it.
+description 被移除的技能，对 Agent 不可见，只能由人手动输入其名称调用；它是“仅用户”，而模型可调用是“用户和 Agent”。它以零**上下文负载**交换 Agent 的不可发现性。因为没有 description，除人以外没有任何主体可以触发它，其他技能也不行。
 
-_Avoid_: procedure, workflow, command
+_避免使用：流程、工作流、命令_
 
 ### Description
 
-The skill's machine-readable trigger, and the one **context pointer** a **model-invoked** skill is forced to keep loaded at all times. Its mere presence _is_ the invocation axis: keep it and the skill is model-invoked (and reachable by other skills); delete it and the skill is **user-invoked**, reachable only by the human. The source of a model-invoked skill's **context load**.
+技能的机器可读触发器，也是模型可调用技能被迫常驻的唯一**上下文指针**。它的存在本身决定调用维度：保留它，技能就模型可调用（其他技能也可调用）；删除它，技能就用户调用，只能由人触发。它是模型可调用技能**上下文负载**的来源。
 
-_Avoid_: frontmatter, summary
+_避免使用：frontmatter、摘要_
 
-### Context Pointer
+### 上下文指针
 
-A reference held in the agent's context that names some out-of-context material and encodes the condition for reaching it. The **description** is the top-level context pointer (context window → skill); pointers to disclosed files are the same object one level down. Its wording, not the target, decides _when_ the agent reaches — and _how reliably_. A must-have target behind a weakly worded pointer is a variance bug: fix the wording first, and inline the material only if sharpening fails.
+保留在 Agent 上下文中、指向上下文外资料并编码读取条件的引用。description 是顶层上下文指针（上下文窗口 → 技能）；指向披露文件的指针是向下一层的同类对象。指针的措辞，而非目标文件，决定 Agent 何时读取、读取得多可靠。若某必需资料藏在措辞薄弱的指针后，这就是方差缺陷：先强化措辞，只有无效时才将资料重新内联。
 
-_Avoid_: link, reference, import
+_避免使用：链接、引用、导入_
 
-### Context Load
+### 上下文负载
 
-The cost a **model-invoked** skill imposes on the agent's context window — its **description**, always loaded, spending both tokens and attention. What **user-invoked** skills escape by having no description, and the brake on splitting into more model-invoked skills.
+模型可调用技能施加在 Agent 上下文窗口上的成本：其 description 每轮都常驻，消耗 token 和注意力。用户调用技能通过没有 description 免除此成本；它也是继续拆分更多模型可调用技能时的制动器。
 
-_Avoid_: token cost, context bloat
+_避免使用：token 成本、上下文膨胀_
 
-### Cognitive Load
+### 认知负载
 
-The cost a **user-invoked** skill imposes on the human — what they must hold in their head: which skills exist and when to reach for each (the human is the index). What **model-invocation** removes by being agent-discoverable, and the brake on splitting into more user-invoked skills. Not a cost to minimise: it is the price of human agency, the reason some skills stay user-invoked. Spend it where human judgement matters; remove it where it does not.
+用户调用技能施加在人身上的成本：人需要记住有哪些技能、何时调用它们，人就是索引。模型可调用以 Agent 可发现性消除了这项成本；它也是继续拆分更多用户调用技能时的制动器。它并非要被最小化的成本：它是人类主导权的代价，也是部分技能应保持用户调用的理由。应把它花在需要人类判断的地方，其他地方则应移除它。
 
-_Avoid_: human index, burden, overhead
+_避免使用：人类索引、负担、开销_
 
-### Router Skill
+### 路由技能
 
-A **user-invoked** skill whose job is to point at your other user-invoked skills — naming each and when to reach for it — so the human has one skill to remember instead of many. It can only hint, never fire them: user-invoked skills have no **description**, so nothing but the human can reach them. The cure for **cognitive load** when user-invoked skills multiply.
+一个用户调用技能，职责是指向其他用户调用技能：说明每个技能及其适用时机，让人只需记住一个技能。它只能提示，不能触发其他技能；用户调用技能没有 description，只有人能调用。它是用户调用技能过多时，解决**认知负载**的办法。
 
-_Avoid_: dispatcher, menu, registry, index, router procedure
+_避免使用：调度器、菜单、注册表、索引、路由流程_
 
-### Granularity
+### 粒度
 
-How finely you divide skills. Finer division spends one of the two loads: more **model-invoked** skills spend **context load** (more descriptions crowding the window and competing for attention); more **user-invoked** skills spend **cognitive load** (more for the human to remember and reach for). Two cuts guide the division. By **invocation**, split off a model-invoked skill where you have a distinct **leading word** to trigger it — a trigger word you actually use in your prompts. By **sequence**, split a run of **steps** where a step's **post-completion steps** need hiding, since isolating it in its own context clears what follows. Beware the reverse: merging sequences exposes each step's post-completion steps to what follows, inviting premature completion.
+技能被拆分得多细。更细的划分会消耗两种负载之一：更多模型可调用技能消耗**上下文负载**（更多 description 挤占窗口并竞争注意力）；更多用户调用技能消耗**认知负载**（人要记住更多技能）。有两种拆分指导。按**调用方式**：在存在可独立触发的**引导词**时，拆出模型可调用技能，且这个词应真实出现在你的提示词里。按**顺序**：当某一步的**完成后步骤**需要被隐藏时拆分，因为隔离到独立上下文能清除后续内容。反过来也要注意：合并顺序会暴露后续步骤，诱发过早完成。
 
-_Avoid_: chunking, modularity
+_避免使用：分块、模块化_
 
-## Information Hierarchy
+## 信息层级
 
-How a skill's content is arranged, and how far down the ladder each piece sits.
+技能内容如何安排，以及每一部分在层级中下沉到多深。
 
-### Information Hierarchy
+### 信息层级
 
-A skill's content ranked by how immediately the agent needs it — a single ladder, produced by two cuts: in-file or behind a pointer, and step or reference. The rungs:
+按 Agent 对内容的即时需求排序的单一阶梯，由两个切分产生：是否在文件内，以及是步骤还是参考资料。层级为：
 
-- **Steps** — in-file, primary
-- **Reference**, in-file — secondary
-- **Reference**, disclosed — behind a **context pointer**
+- **步骤**：文件内，主层级。
+- **文件内参考资料**：次层级。
+- **已披露参考资料**：位于**上下文指针**之后。
 
-A skill with no **steps** uses just the bottom two rungs — often a legitimately flat peer-set (e.g. every rule of a review on one rung), which is a fine arrangement, not a smell. The hierarchy is independent of invocation: a skill can be model- or user-invoked whether it is all steps, all reference, or both. When a skill has steps, in-file reference that should be disclosed buries them and turns attending to them into a coin-flip — a variance lever, not just a legibility one. Keep the top of the ladder legible; push down it whatever you can.
+没有**步骤**的技能只使用后两层；这常是合理的平级集合，例如审查规则同处一层，并非坏味道。层级独立于调用方式：技能无论模型调用还是用户调用，都可以只有步骤、只有参考资料或两者兼有。若技能有步骤，本应披露的文件内参考资料会淹没步骤，让 Agent 是否注意到它们变成掷硬币；这是方差杠杆，不只是可读性问题。顶部必须保持清晰，能下沉的内容都应下沉。
 
-_Avoid_: structure, organization, layout
+_避免使用：结构、组织、布局_
 
-### Steps
+### 步骤
 
-The ordered actions the agent performs — when a skill has them, the primary tier of its content, and the part that earns its place in SKILL.md. Not every skill has steps: a skill can be all steps (`tdd`), all **reference** (a review), or both, independent of invocation. Every step ends on a **completion criterion**, clear or vague.
+Agent 按顺序执行的动作；当技能有步骤时，它是内容的主层级，也是技能存在于 `SKILL.md` 的理由。并非所有技能都有步骤：技能可全部是步骤（如 `tdd`）、全部是**参考资料**（如审查），或两者兼有，与调用方式无关。每步都以清晰或模糊的**完成标准**结束。
 
-_Avoid_: workflow, instructions, choreography
+_避免使用：工作流、指令、编排_
 
-### Reference
+### 参考资料
 
-Material the agent refers to on demand — definitions, facts, parameters, examples, conditional instructions. When a skill has **steps** it is secondary to them; when a skill has none it is the entire content; or it lives outside any skill entirely — see **External Reference**. Reached via **context pointers**, and the prime candidate for **progressive disclosure**.
+Agent 按需查阅的材料：定义、事实、参数、示例、条件性说明。若技能有步骤，它是次层级；若没有步骤，它构成全部内容；也可以完全位于技能系统外，见**外部参考资料**。它通过**上下文指针**进入，也是**渐进披露**的首要候选。
 
-_Avoid_: supporting material, docs, background
+_避免使用：支撑材料、文档、背景_
 
-### External Reference
+### 外部参考资料
 
-**Reference** that lives outside the skill system — a plain file, no **description**, no **steps**, not invocable — that any skill can point at. The home for shared reference that needn't fire on its own, and the only shared home two **user-invoked** skills can use, since neither has a description and so neither can fire the other.
+位于技能系统之外的**参考资料**：普通文件，没有 description、没有步骤、不可调用，任意技能都可指向它。它适合不必自行触发的共享资料，也是两个用户调用技能唯一可共享的归宿，因为两者都没有 description，无法互相调用。
 
-_Avoid_: doc, resource, knowledge base
+_避免使用：文档、资源、知识库_
 
-### Progressive Disclosure
+### 渐进披露
 
-Moving **reference** down the ladder — out of SKILL.md and behind a **context pointer** — so the top stays legible. Not primarily a token optimisation; it is how the **information hierarchy** is protected. Licensed by **branching**: disclose what only some branches need, inline what every path needs, and if a pointer fires unreliably on must-have material, sharpen its wording, and pull it back inline only if that fails.
+沿层级向下移动**参考资料**：将它从 `SKILL.md` 移到**上下文指针**之后，让顶部保持清晰。这首先不是 token 优化，而是保护**信息层级**。它由**分支**授权：仅部分分支需要的内容应披露，所有路径都需要的内容应内联；若指向必需资料的指针触发不可靠，先强化措辞，仍无效才收回内联。
 
-_Avoid_: lazy loading, chunking
+_避免使用：惰性加载、分块_
 
-### Co-location
+### 共置
 
-Keeping the material an agent needs at once in one place — a concept's definition, rules, and caveats under a single heading, not scattered across the file — so reading one part brings its neighbours with it. The within-file companion to the **Information Hierarchy**: the hierarchy ranks _how far down_ a piece sits; co-location decides _what sits beside it_ once there. There is no formula for the right format of a body of **reference**; the test is that a skill should read like documentation written for the agent, and grouped material reads that way where scattered material does not. Distinct from **Duplication**: that repeats one meaning in two places, where scattering fragments a single meaning across many.
+将 Agent 同时需要的材料放在一起：某概念的定义、规则和例外应在同一标题下，而非散落各处，使读取其中一部分时能同时得到邻近内容。它是**信息层级**在文件内部的对应物：层级决定材料应下沉多深，共置决定同一层里什么应相邻。参考资料没有唯一正确的正文格式；判断标准是技能应读起来像为 Agent 写的文档，而在需要处归组的材料更符合这一点。它不同于**重复**：后者是在两处复述同一含义，前者是把同一含义的碎片散落多处。
 
-_Avoid_: grouping, clustering, cohesion
+_避免使用：分组、聚类、内聚_
 
-### Sprawl
+### 膨胀
 
-_Failure mode._ A skill that is simply too long — too many lines in SKILL.md — independent of whether they are stale or repeated. Even an all-live, all-unique skill can sprawl. It costs readability (the agent wades through more before it can act, and attention thins across the excess), maintainability (every extra line is one more to keep **relevant**), and tokens. The cure is the **information hierarchy**: push **reference** down behind **context pointers**, and split by **branch** or sequence so each path carries only what it needs. Distinct from **sediment** (length from stale accumulation) and **duplication** (length from repeated meaning) — sprawl is length itself, whatever its cause.
+_失败模式。_ 技能本身过长，即使每一行都仍有效且不重复。它损害可读性（Agent 行动前要穿过更多文本，注意力被稀释）、可维护性（多一行就多一行要检查**相关性**），并消耗 token。解决办法是**信息层级**：把**参考资料**移到**上下文指针**之后，并按分支或顺序拆分，使每条路径只携带所需内容。它不同于由陈旧内容造成的**沉积**，也不同于重复含义造成的**重复**；膨胀只关乎长度本身。
 
-_Avoid_: bloat, length, size, verbosity
+_避免使用：臃肿、长度、大小、冗长_
 
-## Steering
+## 行为引导
 
-The levers that shape the agent's runtime behaviour toward **Predictability**.
+将 Agent 的运行时行为塑造成更可预测的杠杆。
 
-### Branch
+### 分支
 
-A distinct way a skill can be invoked — a case the skill handles — so different runs take different paths through it. A skill with many steps may carry many branches; a linear one has none.
+技能可被调用的一种不同方式，即它处理的一种情形，使不同运行沿不同路径前进。步骤很多的技能可能有很多分支；线性技能则没有。
 
-_Avoid_: path, case, fork
+_避免使用：路径、情况、分叉_
 
-### Leading Word
+### 引导词
 
-A compact concept — also called a _Leitwort_ — already living in the model's pretraining, that the agent thinks with while running the skill. It encodes a behavioural principle in the fewest possible tokens by invoking priors the model already holds (e.g. _lesson_, _proximal zone of development_, _fog of war_, _tracer bullets_). Repeated as a token, never as a sentence, it accumulates a distributed definition across the skill and anchors a whole region of behaviour. Coining your own works if you define it clearly, but a made-up word recruits no priors — you pay in definition tokens what a pretrained word gives free. Reach for an existing word first.
+一个紧凑概念，也可称 Leitwort，已经存在于模型预训练中，Agent 在执行技能时会借它思考。它用最少 token 编码一种行为原则，并调用模型先验，例如 *lesson*、*proximal zone of development*、*fog of war*、*tracer bullets*。它应作为一个 token 重复，而不是作为一句解释重复，在整个技能中形成分布式定义，并锚定一片行为。你可以造新词，只要清晰定义；但自造词没有先验，需要用定义 token 补回已有词免费提供的东西，所以应先寻找已有词。
 
-A leading word serves **predictability** twice. In the body it anchors **execution** — the agent reaches for the same behaviour every time the concept appears, and inside flat reference it focuses attention on a class of thing to look for, recruiting the right checks each run. In the **description** it anchors **invocation** — and not only within the skill: when the same word lives in your prompts, your docs, and your codebase, the agent links that shared language to the skill and fires it more reliably. Word a description with the leading words you actually use when you want the skill.
+引导词以两种方式服务**可预测性**。在正文中，它锚定**执行**：每次出现概念，Agent 都更容易采用同一行为；在平级参考资料中，它会将注意力聚焦于应检查的一类事物，促使每次运行使用正确检查。在 **description** 中，它锚定**调用**，且不限于技能内部：当同一词出现在你的提示词、文档和代码库中，Agent 会把共享语言与技能关联，更可靠地触发它。description 应使用你实际用来要求该技能的引导词。
 
-_Avoid_: keyword, term, motif
+_避免使用：关键词、术语、主题词_
 
-### Completion Criterion
+### 完成标准
 
-The condition that tells the agent a unit of work is done — the target it judges against. Two properties make it a lever, not just a quality. Its **clarity** (can the agent tell done from not-done?) resists **premature completion** — a vague bound ("understanding reached") lets the agent declare done and slip to the next step; this axis needs _steps_ to bite, since premature completion is a between-steps failure. Its **demand** (how much it requires) sets **legwork** — "every modified model accounted for" forces thorough work where "produce a change list" does not — and this axis is _not_ step-bound: it can bind a body of flat reference too, which is how a skill with no steps still carries an exhaustiveness bar ("every rule applied"). The strongest criteria are both checkable and exhaustive.
+告诉 Agent 一个工作单元何时完成的条件，即它判断时所对照的目标。它有两个性质，令其成为杠杆而非普通质量。**清晰度**（Agent 能否区分完成与未完成）抵御**过早完成**：模糊边界如“已达成理解”允许 Agent 自行宣布完成并进入下一步。此维度需要**步骤**才能发挥作用，因为过早完成发生在步骤之间。**要求度**（它要求做到什么程度）决定**案头工作**：“已覆盖每个被修改的模型”会强制彻底工作，而“产出变更列表”不会；该维度并不局限于步骤，也可约束平级参考资料，这正是没有步骤的技能仍能要求穷尽性的原因，例如“已应用每一条规则”。最强的完成标准既可检查，又穷尽。
 
-_Avoid_: done condition, exit condition, stopping rule
+_避免使用：完成条件、退出条件、停止规则_
 
-### Legwork
+### 案头工作
 
-The work an agent does behind the scenes within a single step — reading files, exploring the codebase, making changes, digging up what it needs rather than offloading to the user. It lives below the step structure: never written as its own step, latent in the wording, controlled by the agent rather than the skill. The within-step counterpart to **post-completion steps**' across-step pull. Raised by a **leading word** (_comprehensive_, _thorough_) or a **completion criterion** that demands the work be exhaustive — including the demand axis applied to flat reference, which is what drives a skill of flat reference to cover all its rungs. Goes thin either when that demand is missing or when **premature completion** cuts the step short.
+Agent 在单一步骤内部完成的幕后工作：读文件、探索代码库、做修改、挖掘所需信息，而不是把这些任务交还给用户。它位于步骤结构之下：不应写成独立步骤，而是潜藏在措辞中，由 Agent 而非技能控制。它与步骤间的**完成后步骤**拉力相对：前者发生在步骤内。更强的引导词（如“全面”“彻底”）或要求穷尽的**完成标准**会提升案头工作；该要求也适用于平级参考资料，使其覆盖所有层级。案头工作会因缺少要求，或因**过早完成**提前截断步骤而变薄。
 
-_Avoid_: scope, effort, diligence, coverage
+_避免使用：范围、投入、勤勉、覆盖率_
 
-### Post-Completion Steps
+### 完成后步骤
 
-The **steps** that follow the current step. Visible, they pull the agent forward into **premature completion** — the more it sees, the stronger the tug; the defence is to hide them by splitting the sequence of steps into two.
+当前步骤之后的**步骤**。当它们可见时，会把 Agent 向前拉，诱发**过早完成**；看到得越多，拉力越大。应通过拆分顺序把它们隐藏起来。
 
-_Avoid_: horizon, fog of war, lookahead
+_避免使用：视界、战争迷雾、前瞻_
 
-### Premature Completion
+### 过早完成
 
-_Failure mode._ Ending the current step before it is genuinely done, because the agent's attention slips to being done rather than to the work. A between-steps failure: it needs **steps** to occur — a skill with no steps that quits early isn't premature completion but thin **legwork** under an unmet demand. A tug-of-war between two forces: visible **post-completion steps** (the pull forward) and the **completion criterion**'s clarity (the resistance — a sharp, checkable bar holds; a vague one gives way). Fuzziness is the necessary condition: a sharp bound resists the pull no matter how many later steps are visible, so a step that never rushes needs no defending. Two levers hold a step that does, but reach for them in order: **sharpen the bound first** — it is local and cheap. Only when the criterion is irreducibly fuzzy _and_ you actually observe the rush do you **hide the later steps** — and hiding only works across a real context boundary (a user-invoked hand-off or a subagent dispatch; an inline model-invoked call leaves the later steps in context and clears nothing). One cause of thin legwork, but distinct from it: legwork can be thin even when a step runs to full completion.
+_失败模式。_ 当前步骤尚未真正完成，Agent 的注意力却从工作滑向“完成”。这是步骤之间的失败，因此需要存在**步骤**；没有步骤的技能若过早退出，并非过早完成，而是在未满足要求时**案头工作**不足。它是两种力量的拉锯：可见的**完成后步骤**向前拉，**完成标准**的清晰度提供阻力；清晰、可检查的标准能顶住拉力，模糊标准则会让步。模糊是必要条件：明确边界能抵御任意数量的后续步骤，因此一个从不草率结束的步骤无需防御。可按顺序使用两个杠杆：先**强化边界**，局部且廉价；仅当标准不可避免地模糊，且确实观察到草率行为时，才**隐藏后续步骤**。隐藏只能在真正的上下文边界上生效，例如用户调用的交接或子 Agent 派发；内联的模型调用不会清除后续步骤。它是案头工作不足的一种原因，但两者不同：即使步骤完整运行，案头工作仍可能不足。
 
-_Avoid_: premature closure, the rush, rushing, shortcutting
+_避免使用：过早收束、草率、抢进度、走捷径_
 
-### Negation
+### 否定式引导
 
-_Failure mode._ Steering by prohibition — telling the agent what _not_ to do — which drags the forbidden behaviour into context and makes it _more_ available, not less. _Don't think of an elephant_, and the elephant is all there is; _never write verbose comments_, and verbosity is the pattern the agent has just read. The negation is a weak modifier the strongly-activated concept overruns, so the ban half-reads as an instruction to do the thing. Its **leading word** is the _elephant_: whatever a prohibition names into the frame. Cure: prompt the **positive** — describe the target behaviour ("write one-line comments") so the banned one is never spoken. A prohibition earns its place only as a hard guardrail on a behaviour you cannot phrase positively; even then, pair it with the positive target so attention lands on what to do.
+_失败模式。_ 用禁止方式引导 Agent：告诉它不要做什么，反而会把被禁止的行为放进上下文，使其更容易被激活。“不要想大象”之后，注意力里只有大象；“永远不要写冗长注释”则让冗长注释成为刚读到的模式。否定词是弱修饰，强烈激活的概念会压过它，禁令可能被半读成“去做这件事”。它的**引导词**是“大象”，即每条禁止语命名进入框架的事物。修复方式是**正向引导**：描述目标行为，例如“注释只写一行”，从而根本不提被禁止对象。禁止语只应作为无法正向表达的硬护栏；即使如此，也必须同时配上正向目标，让注意力落在该做什么上。
 
-_Avoid_: ironic rebound, don't-prompting, the pink elephant
+_避免使用：讽刺性反弹、不要式提示、粉红大象_
 
-## Pruning
+## 修剪
 
-Keeping a skill lean — each remedy paired with the failure it cures.
+保持技能精简，并让每种补救措施与其要解决的失败模式对应。
 
-### Single Source of Truth
+### 单一事实来源
 
-The desired state where each meaning lives in exactly one authoritative place, so a change to the skill's behaviour is a change in one place. **Duplication** is its violation.
+每个含义恰好存在一个权威位置的理想状态，因此改变技能行为时只需修改一处。**重复**违反了它。
 
-_Avoid_: home, canonical location
+_避免使用：归宿、规范位置_
 
-### Duplication
+### 重复
 
-_Failure mode._ The same meaning given more than one **single source of truth**. It costs maintenance (change one place, you must change the others), costs tokens, and inflates prominence — repeating a meaning weights it on the ladder past its real rank. The accidental inverse of a **leading word**, which raises attention on purpose by repeating a token, never the meaning.
+_失败模式。_ 同一含义拥有多个**单一事实来源**。它增加维护成本（改一处就必须改多处）、增加 token 成本，并抬高显著性：重复会让一个含义在层级中的权重超过其应有位置。这与**引导词**相反：引导词有意重复 token 以吸引注意，但从不完整重复含义。
 
-_Avoid_: repetition, redundancy
+_避免使用：复述、冗余_
 
-### Relevance
+### 相关性
 
-Whether a line still bears on what the skill does — the lens for what to keep. A line loses relevance either by never bearing on the task (mere exposition, or a **branch** that should be disclosed) or by going stale: drifting out of date as the behaviour or world it describes changes. Shorter skills are easier to keep relevant, because each line is cheaper to check. Distinct from **no-op**: relevance asks whether a line bears on the task, not whether it changes behaviour.
+一行内容是否仍服务于技能要做的事，是决定保留什么的视角。一行可能从一开始就不相关，例如单纯阐述，或本应披露的**分支**；也可能因行为或现实变化而陈旧。技能越短，检查每行的成本越低。它不同于**无效指令**：相关性问这行是否关乎任务，无效指令问它是否改变行为。
 
-_Avoid_: load-bearing, staleness, freshness
+_避免使用：承重性、陈旧度、新鲜度_
 
-### Sediment
+### 沉积
 
-_Failure mode._ Layers of old content that settle in a skill and are never cleared, because adding feels safe and removing feels risky — so stale and irrelevant lines accumulate and you must core down through them to find what is still live. The default fate of any skill without a pruning discipline; the slow erosion of **relevance**, as opposed to **duplication**'s repeated meaning.
+_失败模式。_ 因为添加看似安全、删除令人不安，旧内容一层层沉积且从不清理，陈旧和不相关的文字不断累积，你必须钻过它们才能找到仍有效的部分。没有修剪纪律的技能最终都会如此；它是**相关性**的缓慢侵蚀，不同于重复含义的**重复**。
 
-_Avoid_: accretion, bloat, cruft, rot
+_避免使用：累积、膨胀、杂物、腐化_
 
-### No-Op
+### 无效指令
 
-_Failure mode._ An instruction that changes nothing because the model already does it by default — you pay load to tell the agent what it would do anyway. The test: does a line change behaviour versus the default? A line can be perfectly **relevant** and still be a no-op. The same priors that make a **leading word** free make a no-op worthless.
+_失败模式。_ 一条指令不会改变任何行为，因为模型默认已经会这么做；你为告诉模型本会做的事支付了上下文成本。测试方法是：相对默认行为，这一句是否会带来变化？一行可以完全**相关**，却仍是无效指令。使引导词免费生效的同一先验，也会让无效指令毫无价值。
 
-A leading word is a _technique_; No-Op is a _verdict_ on a line — and they cross. A leading word too weak to beat the default is a no-op (_be thorough_ when the agent is already thorough-ish), and the fix is a stronger word that passes the verdict (_relentless_), not a different technique. So the No-Op test — does it change behaviour versus the default? — is also how you grade whether a leading word is earning its repetitions. This is model-relative, not reader-relative: two people disagreeing over whether a line is a no-op disagree about the default, and settle it by running the skill, not by debate.
+引导词是一种**技术**；无效指令是对一句话的**判定**，两者交叉。弱到无法超越默认行为的引导词就是无效指令，例如模型本就大致会做的“请细致”；修复不是换技术，而是采用能通过判定的更强词，如“彻底”。因此，“相对默认行为是否改变？”既是无效指令测试，也是衡量引导词是否值得重复的方式。它取决于模型，而非读者；两人若对一句是否无效有分歧，实质是在争论模型默认行为，应通过运行技能而非辩论来解决。
 
-_Avoid_: redundant instruction, restating the obvious, belaboring
+_避免使用：冗余指令、重述常识、过度解释_

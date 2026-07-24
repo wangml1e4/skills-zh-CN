@@ -1,11 +1,11 @@
-# Out-of-Scope Knowledge Base
+# 超出范围的知识库
 
-The `.out-of-scope/` directory in a repo stores persistent records of rejected feature requests. It serves two purposes:
+存储库中的 `.out-of-scope/` 目录存储被拒绝的功能请求的持久记录。它有两个目的：
 
-1. **Institutional memory** — why a feature was rejected, so the reasoning isn't lost when the issue is closed
-2. **Deduplication** — when a new issue comes in that matches a prior rejection, the skill can surface the previous decision instead of re-litigating it
+1. **机构记忆** - 为什么某个功能被拒绝，因此当问题结束时推理不会丢失
+2. **重复数据删除**——当出现与之前的拒绝相匹配的新问题时，该技能可以浮现之前的决定，而不是重新提起诉讼
 
-## Directory structure
+## 目录结构
 
 ```
 .out-of-scope/
@@ -14,92 +14,89 @@ The `.out-of-scope/` directory in a repo stores persistent records of rejected f
 └── graphql-api.md
 ```
 
-One file per **concept**, not per issue. Multiple issues requesting the same thing are grouped under one file.
+每个**概念**一个文件，而不是每个问题。请求同一件事的多个问题被分组在一个文件下。
 
-## File format
+## 文件格式
 
-The file should be written in a relaxed, readable style — more like a short design document than a database entry. Use paragraphs, code samples, and examples to make the reasoning clear and useful to someone encountering it for the first time.
+该文件应该以轻松、可读的风格编写——更像是一个简短的设计文档，而不是数据库条目。使用段落、代码示例和示例来使推理清晰并对第一次遇到它的人有用。
 
 ```markdown
-# Dark Mode
+# 深色模式
 
-This project does not support dark mode or user-facing theming.
+本项目不支持深色模式或面向用户的主题切换。
 
-## Why this is out of scope
+## 为什么不在范围内
 
-The rendering pipeline assumes a single color palette defined in
-`ThemeConfig`. Supporting multiple themes would require:
+渲染管线假定只使用一套由 `ThemeConfig` 定义的颜色调色板。支持多个主题将需要：
 
-- A theme context provider wrapping the entire component tree
-- Per-component theme-aware style resolution
-- A persistence layer for user theme preferences
+- 一个包裹整个组件树的主题上下文提供器
+- 每个组件都能感知主题的样式解析
+- 保存用户主题偏好的持久化层
 
-This is a significant architectural change that doesn't align with the
-project's focus on content authoring. Theming is a concern for downstream
-consumers who embed or redistribute the output.
+这是一项重大的架构变更，与项目专注于内容创作的方向不符。主题是嵌入或再分发输出的下游使用者应处理的关注点。
 
 ```ts
-// The current ThemeConfig interface is not designed for runtime switching:
+// 当前的 ThemeConfig 接口不是为运行时切换而设计的：
 interface ThemeConfig {
-  colors: ColorPalette; // single palette, resolved at build time
+  colors: ColorPalette; // 单一调色板，在构建时解析
   fonts: FontStack;
 }
 ```
 
-## Prior requests
+## 先前请求
 
-- #42 — "Add dark mode support"
-- #87 — "Night theme for accessibility"
-- #134 — "Dark theme option"
+- #42 — “添加深色模式支持”
+- #87 — “无障碍夜间主题”
+- #134 — “深色主题选项”
 ```
 
-### Naming the file
+### 命名文件
 
-Use a short, descriptive kebab-case name for the concept: `dark-mode.md`, `plugin-system.md`, `graphql-api.md`. The name should be recognizable enough that someone browsing the directory understands what was rejected without opening the file.
+使用简短的、描述性的 kebab-case 名称来表示该概念：`dark-mode.md`、`plugin-system.md`、`graphql-api.md`。该名称应该足够容易识别，以便浏览目录的人无需打开文件即可了解被拒绝的内容。
 
-### Writing the reason
+### 写出原因
 
-The reason should be substantive — not "we don't want this" but why. Good reasons reference:
+原因应该是实质性的——不是“我们不想要这个”，而是为什么。好理由参考：
 
-- Project scope or philosophy ("This project focuses on X; theming is a downstream concern")
-- Technical constraints ("Supporting this would require Y, which conflicts with our Z architecture")
-- Strategic decisions ("We chose to use A instead of B because...")
+- 项目范围或理念（“该项目专注于 X；主题是下游关注点”）
+- 技术限制（“支持这一点需要 Y，这与我们的 Z 架构相冲突”）
+- 战略决策（“我们选择使用 A 而不是 B，因为......”）
 
-The reason should be durable. Avoid referencing temporary circumstances ("we're too busy right now") — those aren't real rejections, they're deferrals.
+理由应该是持久的。避免提及临时情况（“我们现在太忙了”）——这些并不是真正的拒绝，而是推迟。
 
-## When to check `.out-of-scope/`
+## 何时检查 `.out-of-scope/`
 
-During triage (Step 1: Gather context), read all files in `.out-of-scope/`. When evaluating a new issue:
+在分类期间（步骤 1：收集上下文），读取 `.out-of-scope/` 中的所有文件。评估新问题时：
 
-- Check if the request matches an existing out-of-scope concept
-- Matching is by concept similarity, not keyword — "night theme" matches `dark-mode.md`
-- If there's a match, surface it to the maintainer: "This is similar to `.out-of-scope/dark-mode.md` — we rejected this before because [reason]. Do you still feel the same way?"
+- 检查请求是否与现有的超出范围的概念匹配
+- 匹配是根据概念相似度，而不是关键字——“夜间主题”匹配 `dark-mode.md`
+- 如果有匹配，请将其呈现给维护人员：“这与 `.out-of-scope/dark-mode.md` 类似 - 我们之前拒绝了这个，因为[原因]。你仍然有同样的感觉吗？”
 
-The maintainer may:
+维护者可以：
 
-- **Confirm** — the new issue gets added to the existing file's "Prior requests" list, then closed
-- **Reconsider** — the out-of-scope file gets deleted or updated, and the issue proceeds through normal triage
-- **Disagree** — the issues are related but distinct, proceed with normal triage
+- **确认** — 新问题将添加到现有文件的“先前请求”列表中，然后关闭
+- **重新考虑** — 超出范围的文件被删除或更新，并且问题通过正常分类继续进行
+- **不同意** — 问题相关但不同，继续正常分类
 
-## When to write to `.out-of-scope/`
+## 何时写入 `.out-of-scope/`
 
-Only when an **enhancement** (not a bug) is *rejected* as `wontfix`. This applies to enhancement PRs exactly as it does to issues — a rejected PR is recorded here so the same request doesn't return as fresh code.
+仅当**增强**（不是错误）被“拒绝”为 `wontfix` 时。这适用于增强 PR，就像适用于问题一样 — 被拒绝的 PR 会记录在此处，因此相同的请求不会作为新代码返回。
 
-Do **not** write here when something is closed as `wontfix` because it's **already implemented**. That's a built feature, not a rejected one; recording it would poison the dedup checks with false rejections. Instead, the closing comment points to where the feature already lives.
+当某些内容被关闭为 `wontfix` 时，不要**写在这里，因为它**已经实现了**。这是一项内置功能，而不是被拒绝的功能；记录它会因错误拒绝而毒害重复数据删除检查。相反，结束语指出了该功能已经存在的位置。
 
-The flow:
+流程：
 
-1. Maintainer decides a feature request is out of scope
-2. Check if a matching `.out-of-scope/` file already exists
-3. If yes: append the new issue to the "Prior requests" list
-4. If no: create a new file with the concept name, decision, reason, and first prior request
-5. Post a comment on the issue explaining the decision and mentioning the `.out-of-scope/` file
-6. Close the issue with the `wontfix` label
+1. 维护者认为功能请求超出范围
+2. 检查匹配的 `.out-of-scope/` 文件是否已经存在
+3. 如果是：将新问题追加到“优先请求”列表中
+4. 如果否：创建一个新文件，其中包含概念名称、决策、原因和第一个先前请求
+5. 在问题上发表评论，解释该决定并提及 `.out-of-scope/` 文件
+6. 用 `wontfix` 标签关闭问题
 
-## Updating or removing out-of-scope files
+## 更新或删除超出范围的文件
 
-If the maintainer changes their mind about a previously rejected concept:
+如果维护者改变了对之前拒绝的概念的想法：
 
-- Delete the `.out-of-scope/` file
-- The skill does not need to reopen old issues — they're historical records
-- The new issue that triggered the reconsideration proceeds through normal triage
+- 删除`.out-of-scope/`文件
+- 该技能不需要重新打开旧问题 - 它们是历史记录
+- 触发复议的新问题通过正常分类进行

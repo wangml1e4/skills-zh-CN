@@ -1,18 +1,18 @@
 ---
 name: claude-handoff
-description: Hand the current conversation off to a fresh background agent that picks up the work immediately.
-argument-hint: "What will the next session be used for?"
+description: 将当前对话移交到一个全新的后台代理，使其立即接手工作。
+argument-hint: "下一个会话将用于什么？"
 disable-model-invocation: true
 ---
 
-Write a handoff summary of the current conversation so a fresh agent can continue the work. Instead of saving it, launch a background agent seeded with the summary as its prompt: `claude --bg --name "<descriptive name>" "<handoff summary>"`. It starts in the current working directory and returns immediately; the user manages it with `claude agents`.
+编写当前对话的交接摘要，以便新代理能够继续工作。不要保存它，而是启动一个以该摘要作为提示词的背景代理：`claude --bg --name "<描述性名称>" "<交接摘要>"`。它在当前工作目录中运行并立即返回；用户通过 `claude agents` 进行管理。
 
-Always pass `-n`/`--name` with a descriptive name (e.g. `--name "Fix login bug"`) — it sets the display name shown in the job list, session picker, and terminal title.
+始终使用 `-n`/`--name` 配合具有描述性的名称（例如 `--name "修复登录 bug"`）——它设置作业列表、会话选择器和终端标题中显示的显示名称。
 
-Include a "suggested skills" section in the summary, which suggests skills that the agent should invoke.
+在摘要中包含一个“建议技能”部分，其中列出代理应调用的技能。
 
-Do not duplicate content already captured in other artifacts (PRDs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
+不要重复其他工件（PRD、计划、ADR、问题、提交、差异）中已捕获的内容；相反，通过路径或 URL 引用它们。
 
-Redact any sensitive information, such as API keys, passwords, or personally identifiable information — the summary becomes the agent's prompt.
+删除任何敏感信息，例如 API 密钥、密码或个人身份信息——该摘要将成为代理的提示词。
 
-If the user passed arguments, treat them as a description of what the next session will focus on and tailor the summary accordingly.
+如果用户传递了参数，将其视为对下一会话重点的描述，并据此调整摘要内容。

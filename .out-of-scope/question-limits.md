@@ -1,18 +1,18 @@
-# Hard limits on the number of questions during grilling
+# 烧烤过程中问题数量的硬性限制
 
-The `/grill-me` skill (and grilling sessions inside other skills) does not enforce a maximum number of questions. Requests to add a configurable cap or hard ceiling are out of scope.
+`/grill-me` 技能（以及其他技能中的盘问环节）不强制要求最大数量的问题。添加可配置上限或硬上限的请求超出了范围。
 
-## Why this is out of scope
+## 为什么这超出了范围
 
-Grilling is intentionally open-ended. The point is to keep digging until each branch of the decision tree is resolved — some plans need three questions, some need fifty. A fixed cap would either cut off useful exploration on hard problems or feel arbitrary on easy ones.
+烧烤是故意开放式的。关键是要继续挖掘，直到决策树的每个分支都得到解决——有些计划需要三个问题，有些需要五十个问题。固定上限要么会切断对困难问题的有用探索，要么会让人感觉对简单问题的任意探索。
 
-If a session feels too long, the right escape hatches already exist:
+如果感觉会话时间太长，正确的逃生舱口已经存在：
 
-- The user can stop the session at any time and accept the current state of the plan.
-- The user can tell the model to wrap up, summarise, and move on — natural-language steering is the intended control surface, not a numeric limit.
+- 用户可以随时停止会话并接受计划的当前状态。
+- 用户可以告诉模型结束、总结并继续 - 自然语言控制是预期的控制界面，而不是数字限制。
 
-Adding a hard cap would also conflate two different failure modes: a model that asks too many questions because the plan is genuinely under-specified (working as intended) vs. a model that asks redundant or low-value questions (a prompt-quality issue, not a quantity issue). The fix for the latter belongs in the skill prompt, not in a counter.
+添加硬上限还会混淆两种不同的故障模式：由于计划确实不明确（按预期工作）而提出太多问题的模型与提出冗余或低价值问题的模型（即时质量问题，而不是数量问题）。后者的修复属于技能提示，而不是计数器。
 
-## Prior requests
+## 之前的请求
 
-- #44 — "Codex just asked me 200 questions"
+- #44 — “Codex 刚刚问了我 200 个问题”

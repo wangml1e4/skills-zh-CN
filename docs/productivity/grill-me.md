@@ -1,33 +1,32 @@
-Quickstart:
+快速入门：
 
 ```bash
-npx skills add mattpocock/skills --skill=grill-me
+npx skills add wangml1e4/skills-zh-CN --skill=grill-me
 ```
 
 ```bash
 npx skills update grill-me
 ```
 
-[Source](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me)
+[来源](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me)
 
-## What it does
+## 它的作用
 
-`grill-me` runs a relentless interview about a plan or design, walking every branch of the decision tree until you and the agent reach a **shared understanding**.
+`grill-me` 对计划或设计进行不间断的采访，遍历决策树的每个分支，直到您和代理达成**共同的理解**。
 
-It asks **one question at a time** and waits. It never dumps a batch of questions at you — that is bewildering — and where a question can be answered by reading the codebase, it goes and reads rather than asking. Each question comes with the agent's own recommended answer, so you are reacting to a proposal, not staring at a blank prompt.
+它**一次提出一个问题**并等待。它永远不会向你抛出一堆问题——这令人困惑——而且如果可以通过阅读代码库来回答问题，它就会去阅读而不是询问。每个问题都带有代理自己推荐的答案，因此您是对建议做出反应，而不是盯着空白提示。
 
-## When to reach for it
+## 何时伸手去拿它
 
-You invoke this by typing `/grill-me` — the agent won't reach for it on its own.
+您可以通过输入 `/grill-me` 来调用它 - 代理不会自行获取它。
 
-Reach for it before you build, when a plan feels roughly right but you can sense unresolved decisions hiding in it — the moment you want the soft spots found and forced into the open. If you want that same interrogation to also leave a paper trail of ADRs and a glossary behind, use [grill-with-docs](https://aihero.dev/skills-grill-with-docs) instead. And if the effort is too big to hold in one session and the route to the goal is still foggy — a greenfield project, a huge feature build — start further upstream with [wayfinder](https://aihero.dev/skills-wayfinder), which charts it as a map of decisions first and then merges back into this flow.
+在开始构建之前，当一个计划感觉大致正确，但你可以感觉到隐藏在其中的未解决的决定时，就需要找到它——此时你希望找到弱点并迫使其公开。如果您希望同样的询问也留下 ADR 的书面记录和术语表，请改用 [grill-with-docs](https://aihero.dev/skills-grill-with-docs)。如果工作量太大而无法在一次会议中完成，并且实现目标的路线仍然模糊（一个未开发的项目，一个巨大的功能构建），请使用 [wayfinder](https://aihero.dev/skills-wayfinder) 进一步上游，它首先将其绘制为决策图，然后合并回此流程。
 
-## The decision tree
+## 决策树
 
-The session walks the plan as a tree of decisions, resolving dependencies between them one by one — a parent decision settled before the choices that hang off it. The point is not to reach agreement quickly; it is to make every implicit call explicit, so nothing important is left silently assumed. You come out the other side with a plan whose branches have all been visited.
+会议将计划视为决策树，逐一解决它们之间的依赖关系——父级决策在悬挂它的选择之前解决。关键不是要迅速达成协议；而是要达成一致。它是为了使每个隐式调用都显式化，因此没有什么重要的事情会被默默地假设。你从另一边出来，带着一个计划，其所有分支都已被访问过。
 
-`grill-me` is **stateless**: it writes nothing and leaves no workspace behind. It runs anywhere, and the only artifact is the sharpened understanding in the conversation itself. That is the deliberate contrast with [grill-with-docs](https://aihero.dev/skills-grill-with-docs), which captures the same interview as durable ADRs and a glossary.
+`grill-me` 是**无状态**：它不写入任何内容，也不会留下任何工作空间。它可以在任何地方运行，唯一的工件是对话本身的加深理解。这是与 [grill-with-docs](https://aihero.dev/skills-grill-with-docs) 的故意对比，后者捕捉了与持久 ADR 和术语表相同的采访内容。
 
-## Where it fits
-
-`grill-me` is a reach-for-it-anytime standalone — the pre-build stress test you run whenever a plan needs hardening. It is the stateless, user-invoked front door to the [grilling](https://aihero.dev/skills-grilling) primitive; its closest neighbour is [grill-with-docs](https://aihero.dev/skills-grill-with-docs), the stateful sibling that runs the same interview but additionally records the decisions as ADRs and a glossary. If the outcome is a spec you want written down, hand off to [to-spec](https://aihero.dev/skills-to-spec), which synthesises the settled understanding into a spec without re-interviewing you. When you're unsure which flow fits, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.
+## 适合的地方
+`grill-me` 是一个随时可用的独立工具——每当计划需要强化时就运行预构建压力测试。它是 [grilling](https://aihero.dev/skills-grilling) 原语的无状态、用户调用的前门；它最近的邻居是 [grill-with-docs](https://aihero.dev/skills-grill-with-docs)，它是有状态的兄弟，运行相同的采访，但另外将决策记录为 ADR 和术语表。如果结果是您想要写下来的规范，请交给 [to-spec](https://aihero.dev/skills-to-spec)，它会将既定的理解综合到规范中，而无需重新采访您。当您不确定哪个流程适合时，[ask-matt](https://aihero.dev/skills-ask-matt) 会为您提供路线。

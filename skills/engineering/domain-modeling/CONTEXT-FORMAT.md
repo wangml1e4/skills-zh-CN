@@ -1,60 +1,60 @@
-# CONTEXT.md Format
+# CONTEXT.md 格式
 
-## Structure
-
-```md
-# {Context Name}
-
-{One or two sentence description of what this context is and why it exists.}
-
-## Language
-
-**Order**:
-{A one or two sentence description of the term}
-_Avoid_: Purchase, transaction
-
-**Invoice**:
-A request for payment sent to a customer after delivery.
-_Avoid_: Bill, payment request
-
-**Customer**:
-A person or organization that places orders.
-_Avoid_: Client, buyer, account
-```
-
-## Rules
-
-- **Be opinionated.** When multiple words exist for the same concept, pick the best one and list the others under `_Avoid_`.
-- **Keep definitions tight.** One or two sentences max. Define what it IS, not what it does.
-- **Only include terms specific to this project's context.** General programming concepts (timeouts, error types, utility patterns) don't belong even if the project uses them extensively. Before adding a term, ask: is this a concept unique to this context, or a general programming concept? Only the former belongs.
-- **Group terms under subheadings** when natural clusters emerge. If all terms belong to a single cohesive area, a flat list is fine.
-
-## Single vs multi-context repos
-
-**Single context (most repos):** One `CONTEXT.md` at the repo root.
-
-**Multiple contexts:** A `CONTEXT-MAP.md` at the repo root lists the contexts, where they live, and how they relate to each other:
+## 结构
 
 ```md
-# Context Map
+# {上下文名称}
 
-## Contexts
+{用一两句话说明此上下文是什么，以及它为何存在。}
 
-- [Ordering](./src/ordering/CONTEXT.md) — receives and tracks customer orders
-- [Billing](./src/billing/CONTEXT.md) — generates invoices and processes payments
-- [Fulfillment](./src/fulfillment/CONTEXT.md) — manages warehouse picking and shipping
+## 语言
 
-## Relationships
+**订单**：
+{用一两句话说明该术语。}
+_避免使用：采购、交易_
 
-- **Ordering → Fulfillment**: Ordering emits `OrderPlaced` events; Fulfillment consumes them to start picking
-- **Fulfillment → Billing**: Fulfillment emits `ShipmentDispatched` events; Billing consumes them to generate invoices
-- **Ordering ↔ Billing**: Shared types for `CustomerId` and `Money`
+**发票**：
+交付后向客户发出的付款请求。
+_避免使用：账单、付款单_
+
+**客户**：
+下订单的个人或组织。
+_避免使用：委托方、买方、账户_
 ```
 
-The skill infers which structure applies:
+## 规则
 
-- If `CONTEXT-MAP.md` exists, read it to find contexts
-- If only a root `CONTEXT.md` exists, single context
-- If neither exists, create a root `CONTEXT.md` lazily when the first term is resolved
+- **固执己见。** 当同一概念存在多个单词时，选择最好的一个并将其他单词列在 `_Avoid_` 下。
+- **保持定义严格。** 最多一到两句话。定义它是什么，而不是它做什么。
+- **仅包含特定于该项目上下文的术语。** 一般编程概念（超时、错误类型、实用程序模式）不属于其中，即使项目广泛使用它们也是如此。在添加术语之前，先问一下：这是该上下文特有的概念，还是通用的编程概念？只有前者属于。
+- **当自然集群出现时，将术语分组在副标题**下。如果所有术语都属于一个单一的内聚区域，那么平面列表就可以了。
 
-When multiple contexts exist, infer which one the current topic relates to. If unclear, ask.
+## 单上下文仓库与多上下文仓库
+
+**单一上下文（大多数存储库）：** 存储库根目录中有一个 `CONTEXT.md`。
+
+**多个上下文：** 存储库根目录中的 `CONTEXT-MAP.md` 列出了上下文、它们所在的位置以及它们彼此之间的关系：
+
+```md
+# 上下文地图
+
+## 上下文
+
+- [订单处理](./src/ordering/CONTEXT.md) — 接收并跟踪客户订单
+- [计费](./src/billing/CONTEXT.md) — 生成发票并处理付款
+- [履约](./src/fulfillment/CONTEXT.md) — 管理仓库拣货和发货
+
+## 关系
+
+- **订单处理 → 履约**：订单处理发出 `OrderPlaced` 事件；履约消费该事件以开始拣货
+- **履约 → 计费**：履约发出 `ShipmentDispatched` 事件；计费消费该事件以生成发票
+- **订单处理 ↔ 计费**：共享 `CustomerId` 与 `Money` 类型
+```
+
+该技能推断出应用哪种结构：
+
+- 如果 `CONTEXT-MAP.md` 存在，则读取它以查找上下文
+- 如果仅存在根 `CONTEXT.md`，则单个上下文
+- 如果两者都不存在，则在第一项解析时懒惰地创建根 `CONTEXT.md`
+
+当存在多个上下文时，推断当前主题与哪一个相关。如果不清楚，请询问。

@@ -1,22 +1,20 @@
 {
-  "name": "mattpocock-skills",
+  "name": "skills-zh-cn",
   "version": "1.2.0",
-  "description": "Matt Pocock's agent skills for real engineering — grilling, spec/ticket flows, TDD, code review, domain modelling and more. Plug-and-play, not vibe coding.",
+  "description": "面向中文用户的 Agent Skills 技能库：写 Skill、工程实践、学习与日常工作流。",
   "author": {
-    "name": "Matt Pocock",
-    "url": "https://www.aihero.dev"
+    "name": "Skills 中文社区",
+    "url": "https://github.com/wangml1e4"
   },
-  "homepage": "https://www.aihero.dev/s/skills-newsletter",
-  "repository": "https://github.com/mattpocock/skills",
+  "homepage": "https://github.com/wangml1e4/skills-zh-CN",
   "license": "MIT",
   "keywords": [
-    "engineering",
+    "中文",
     "skills",
-    "tdd",
-    "code-review",
-    "grilling",
-    "domain-modeling",
-    "productivity"
+    "智能体",
+    "工程",
+    "写作",
+    "学习"
   ],
   "skills": [
     "./skills/engineering/ask-matt",

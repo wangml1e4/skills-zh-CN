@@ -1,39 +1,39 @@
-Quickstart:
+快速入门：
 
 ```bash
-npx skills add mattpocock/skills --skill=implement
+npx skills add wangml1e4/skills-zh-CN --skill=implement
 ```
 
 ```bash
 npx skills update implement
 ```
 
-[Source](https://github.com/mattpocock/skills/tree/main/skills/engineering/implement)
+[来源](https://github.com/mattpocock/skills/tree/main/skills/engineering/implement)
 
-## What it does
+## 它的作用
 
-`implement` builds the work described in a spec or a set of tickets — driving it through test-driven development, typechecking, and the full test suite, then handing off to review and committing to the current branch.
+`implement` 构建规范或一组票据中描述的工作 - 通过测试驱动开发、类型检查和完整的测试套件来驱动它，然后移交审查并提交到当前分支。
 
-It does **not** decide what to build. The spec is already settled and the seams are already agreed; `implement` executes that plan rather than reopening it. It is the hands, not the head — the thinking happened upstream.
+它**不**决定构建什么。规格已经确定，接缝也已经商定； `implement` 执行该计划而不是重新启动它。是双手，而不是头脑——思维发生在上游。
 
-## When to reach for it
+## 何时伸手去拿它
 
-You invoke this by typing `/implement` — the agent won't reach for it on its own.
+您可以通过输入 `/implement` 来调用它 - 代理不会自行获取它。
 
-Reach for it once the work is written down as a spec or split into tickets and you're ready to turn that into code. If the spec doesn't exist yet, write it first — for that, use [to-spec](https://aihero.dev/skills-to-spec), or [to-tickets](https://aihero.dev/skills-to-tickets) to break a spec into tickets. If you just want to build something test-first without a full spec, drop to [tdd](https://aihero.dev/skills-tdd) directly.
+一旦工作被写成规范或分成票据，您就可以将其转换为代码。如果规范尚不存在，请先编写它 - 为此，请使用 [to-spec](https://aihero.dev/skills-to-spec) 或 [to-tickets](https://aihero.dev/skills-to-tickets) 将规范分解为票据。如果您只想在没有完整规范的情况下构建测试优先的东西，请直接转到 [tdd](https://aihero.dev/skills-tdd)。
 
-## Pre-agreed seams
+## 预先约定的接缝
 
-The idea `implement` runs on is the **seam** — the stable interface a feature is tested at, chosen before any code is written. It doesn't invent seams mid-build; it uses the ones already picked (during [to-spec](https://aihero.dev/skills-to-spec)) and writes tests against them via [tdd](https://aihero.dev/skills-tdd). Working at pre-agreed seams is what keeps the implementation honest: the tests target something durable, so the code underneath can move without the tests moving.
+`implement` 依赖的理念是 **seam**：在编写任何代码之前选定、功能在其上接受测试的稳定接口。它不会在构建过程中临时发明接缝；而是使用已经选定的接缝（在 [to-spec](https://aihero.dev/skills-to-spec) 期间），并通过 [tdd](https://aihero.dev/skills-tdd) 对它们编写测试。在预先约定的接缝处工作能保持实现的可靠性：测试面向持久的目标，所以下层代码可以变化而无需改动测试。
 
-Around that core it keeps the loop tight — typecheck often, run single test files as it goes, run the whole suite once at the end — then closes out with a review pass and a commit to the current branch.
+围绕该核心，它保持循环紧密——经常进行类型检查，运行单个测试文件，最后运行整个套件一次——然后以审查通过和提交到当前分支结束。
 
-## Where it fits
+## 适合的地方
 
-`implement` is the build step near the end of the main chain, just before the review:
+`implement` 是主链末端附近的构建步骤，就在审查之前：
 
 ```txt
 grill-with-docs → to-spec → to-tickets → implement → code-review
 ```
 
-Reach for it after the work has been specced and sequenced, not before. Its key neighbours are [to-tickets](https://aihero.dev/skills-to-tickets), which produces the tickets — each declaring its blocking edges — that it works through, and [tdd](https://aihero.dev/skills-tdd), which it drives internally to write the tests at each seam before running its own [code-review](https://aihero.dev/skills-code-review) pass and committing. When you're unsure which skill or flow fits, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.
+在工作被指定和排序之后再去获取它，而不是之前。它的关键邻居是 [to-tickets](https://aihero.dev/skills-to-tickets) 和 [tdd](https://aihero.dev/skills-tdd)，它生成票证（每个票证都声明了它的阻塞边缘），它在运行自己的 [code-review](https://aihero.dev/skills-code-review) 通过和提交之前在内部驱动在每个接缝处编写测试。当您不确定哪种技能或流程适合时，[ask-matt](https://aihero.dev/skills-ask-matt) 会为您提供路线。

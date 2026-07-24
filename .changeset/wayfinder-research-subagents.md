@@ -1,7 +1,7 @@
 ---
-"mattpocock-skills": minor
+“mattpocock-技能”：次要
 ---
 
-Wayfinder now burns research tickets down with subagents instead of leaving them parked for a separately-launched session.
+Wayfinder 现在会与子代理一起销毁研究票，而不是让它们停放在单独启动的会话中。
 
-Research stays a real ticket type — it's a genuine shared blocker that downstream decisions hang on, and that dependency is exactly what the frontier's blocking edges exist to render. What changes is how it's resolved: because research is AFK, charting doesn't stop and read it. After creating the tickets, the charting session fires a `/research` subagent for each research ticket to burn it down in parallel, capturing the findings on a throwaway `research/<name>` branch with a context pointer. Research tickets are the one exception to *one ticket per session*.
+研究仍然是一种真正的票证类型——它是下游决策所依赖的真正的共享阻碍因素，而这种依赖性正是边界的阻碍边缘所存在的。改变的是它的解决方式：因为研究是AFK，所以制图不会停下来阅读它。创建票证后，图表会话会为每个研究票证触发一个 `/research` 子代理以并行烧毁它，并使用上下文指针捕获一次性 `research/<name>` 分支上的发现。研究门票是*每次会议一张门票*的一个例外。

@@ -1,5 +1,5 @@
 ---
-"mattpocock-skills": minor
+“mattpocock-技能”：次要
 ---
 
-Add a YAGNI scoping filter to the **`improve-codebase-architecture`** skill's Explore step. Instead of scanning the whole repo evenly, it now scopes to where change is actually landing: if you name a direction it takes it, otherwise it reads the last ~20 commit messages to bias exploration toward actively-developed paths. A deepening opportunity in code nobody touches is a refactor you'll never cash in — the leverage only pays off where you keep editing — so the report stops tidying dormant corners of the repo.
+将 YAGNI 范围过滤器添加到 **`improve-codebase-architecture`** 技能的探索步骤。现在，它不再均匀地扫描整个存储库，而是将范围锁定到更改实际落地的位置：如果您指定一个方向，它就会采取该方向，否则它会读取最后约 20 条提交消息，以将探索偏向于主动开发的路径。无人触及的代码中的深化机会是您永远无法兑现的重构 - 杠杆只会在您不断编辑的地方获得回报 - 因此报告停止整理存储库的休眠角落。

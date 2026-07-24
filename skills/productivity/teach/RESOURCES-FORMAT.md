@@ -1,32 +1,32 @@
-# RESOURCES.md Format
+# RESOURCES.md 格式
 
-`RESOURCES.md` is the curated set of trusted sources for this topic. Knowledge for explainers should be drawn from here, not from parametric guesses. Wisdom comes from the communities listed here.
+`RESOURCES.md` 是本主题精选的一组可信来源。解释者的知识应该从这里获取，而不是从参数猜测中获取。智慧来自此处列出的社区。
 
-## Structure
+## 结构
 
 ```md
-# {Topic} Resources
+# {主题}资源
 
-## Knowledge
+## 知识
 
-- [Book: _The Science and Practice of Strength Training_ — Zatsiorsky & Kraemer](https://example.com)
-  Foundational text on programming and adaptation. Use for: anything to do with periodisation, recovery, intensity zones.
-- [Article: "How Much Should I Train?" — Greg Nuckols (Stronger By Science)](https://example.com)
-  Evidence-based review of volume landmarks. Use for: weekly set targets per muscle group.
+- [图书：_力量训练的科学与实践_ — Zatsiorsky 与 Kraemer](https://example.com)
+  关于训练规划和适应的基础读物。适用于：周期化、恢复、强度区间等问题。
+- [文章：“我该训练多少？” — Greg Nuckols（Stronger By Science）](https://example.com)
+  基于证据回顾训练量的关键指标。适用于：每个肌群每周的训练组数目标。
 
-## Wisdom (Communities)
+## 智慧（社群）
 
 - [r/weightroom](https://reddit.com/r/weightroom)
-  High-signal subreddit, moderated against bro-science. Use for: programme critique, plateau troubleshooting.
-- Local: Tuesday strength class at {gym name}
-  Use for: real-time coaching feedback on lifts.
+  高信噪比社区，会审核并排除缺乏依据的健身建议。适用于：训练计划点评、平台期排查。
+- 本地：{健身房名称}的周二力量课
+  适用于：获得动作的实时教练反馈。
 ```
 
-## Rules
+## 规则
 
-- **High-trust only.** Prefer primary sources, recognised experts, peer-reviewed work, and communities with strong moderation. If a resource is marketing dressed as education, leave it out.
-- **Annotate every entry.** A bare link is useless in three months. Add one line: what it covers and when to reach for it.
-- **Group by Knowledge / Wisdom.** Mirrors the philosophy in [SKILL.md](./SKILL.md). It is fine for a resource to appear in only one group.
-- **Surface gaps explicitly.** If no good resource exists for an area the mission needs, write a `## Gaps` section listing what is missing. This drives future search.
-- **Prune ruthlessly.** A resource that turned out to be wrong, shallow, or off-mission should be removed, not buried. Better five sharp sources than thirty mediocre ones.
-- **Record community preferences.** If the user has opted out of joining communities, note it here so future sessions don't keep proposing them.
+- **仅限高信任度。** 更喜欢主要来源、公认的专家、经过同行评审的工作以及具有严格审核的社区。如果某个资源以教育的形式进行营销，请将其排除在外。
+- **对每个条目进行注释。** 裸露的链接在三个月内毫无用处。添加一行：它涵盖的内容以及何时获取它。
+- **按知识/智慧分组。** 反映了 [SKILL.md](./SKILL.md) 中的哲学。资源只出现在一个组中是可以的。
+- **明确表面间隙。** 如果任务所需的区域没有良好的资源，请编写 `## Gaps` 部分，列出缺少的内容。这推动了未来的搜索。
+- **无情地修剪。** 被证明是错误的、浅薄的或偏离任务的资源应该被移除，而不是掩埋。五个尖锐的来源比三十个平庸的来源要好。
+- **记录社区偏好。** 如果用户选择不加入社区，请在此处注明，以便将来的会议不会继续提出建议。

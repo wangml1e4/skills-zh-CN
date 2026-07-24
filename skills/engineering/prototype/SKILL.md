@@ -1,26 +1,25 @@
 ---
 name: prototype
-description: Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.
+description: 构建一个一次性原型来回答设计问题。当用户想要健全性检查状态模型或逻辑是否正确，或者探索 UI 应该是什么样子时使用。
 ---
+# 原型
 
-# Prototype
+原型是**回答问题的一次性代码**。问题决定形状。
 
-A prototype is **throwaway code that answers a question**. The question decides the shape.
+## 选择一个分支
 
-## Pick a branch
+确定正在回答哪个问题 - 根据用户的提示、周围的代码，或者通过询问用户是否在附近：
 
-Identify which question is being answered — from the user's prompt, the surrounding code, or by asking if the user is around:
+- **“这个逻辑/状态模型感觉正确吗？”** → [LOGIC.md](LOGIC.md)。构建一个小型交互式终端应用程序，推动状态机完成纸面上难以推理的情况。
+- **“这应该是什么样子？”** → [UI.md](UI.md)。在单个路由上生成几个完全不同的 UI 变体，可通过 URL 搜索参数和浮动底部栏进行切换。
 
-- **"Does this logic / state model feel right?"** → [LOGIC.md](LOGIC.md). Build a tiny interactive terminal app that pushes the state machine through cases that are hard to reason about on paper.
-- **"What should this look like?"** → [UI.md](UI.md). Generate several radically different UI variations on a single route, switchable via a URL search param and a floating bottom bar.
+这两个分支产生非常不同的工件——犯这个错误会浪费整个原型。如果问题确实不明确并且用户无法访问，则默认选择与周围代码更匹配的分支（后端模块 → 逻辑；页面或组件 → UI），并在原型顶部陈述假设。
 
-The two branches produce very different artifacts — getting this wrong wastes the whole prototype. If the question is genuinely ambiguous and the user isn't reachable, default to whichever branch better matches the surrounding code (a backend module → logic; a page or component → UI) and state the assumption at the top of the prototype.
+## 适用于两者的规则
 
-## Rules that apply to both
-
-1. **Throwaway from day one, and clearly marked as such.** Locate the prototype code close to where it will actually be used (next to the module or page it's prototyping for) so context is obvious — but name it so a casual reader can see it's a prototype, not production. For throwaway UI routes, obey whatever routing convention the project already uses; don't invent a new top-level structure.
-2. **One command to run.** Whatever the project's existing task runner supports — `pnpm <name>`, `python <path>`, `bun <path>`, etc. The user must be able to start it without thinking.
-3. **No persistence by default.** State lives in memory. Persistence is the thing the prototype is _checking_, not something it should depend on. If the question explicitly involves a database, hit a scratch DB or a local file with a clear "PROTOTYPE — wipe me" name.
-4. **Skip the polish.** No tests, no error handling beyond what makes the prototype _runnable_, no abstractions. The point is to learn something fast.
-5. **Surface the state.** After every action (logic) or on every variant switch (UI), print or render the full relevant state so the user can see what changed.
-6. **Capture it when done.** Fold any validated decision into the real code, then capture the prototype itself as a **primary source**: commit it to a throwaway branch, out of main, and leave a context pointer to that branch on the implementation issue. Capture the answer too — the verdict and the question it settled — in the issue or a commit. The main branch keeps only the validated decision.
+1. **从第一天开始就扔掉，并明确标记为这样。** 将原型代码放置在靠近实际使用位置的地方（在其原型设计的模块或页面旁边），这样上下文就很明显 - 但命名它以便普通读者可以看到它是原型，而不是生产。对于一次性 UI 路由，请遵守项目已使用的任何路由约定；不要发明新的顶层结构。
+2. **一个命令即可运行。** 无论项目现有的任务运行程序支持什么——`pnpm <name>`、`python <path>`、`bun <path>` 等。用户必须能够不假思索地启动它。
+3. **默认情况下没有持久性。** 状态存在于内存中。持久性是原型要_检查_的东西，而不是它应该依赖的东西。如果问题明确涉及数据库，请点击临时数据库或带有明确“PROTOTYPE —擦除我”名称的本地文件。
+4. **跳过修饰。** 除了使原型_可运行_之外，没有测试，没有错误处理，没有抽象。重点是快速学习一些东西。
+5. **显示状态。** 在每个操作（逻辑）或每个变体开关（UI）之后，打印或渲染完整的相关状态，以便用户可以看到发生了什么变化。
+6. **完成后捕获它。** 将任何经过验证的决策折叠到实际代码中，然后捕获原型本身作为 **主要源**：将其提交到主干之外的一次性分支，并在实现问题上留下指向该分支的上下文指针。在问题或提交中也捕获答案 - 判决及其解决的问题。主分支仅保留经过验证的决策。

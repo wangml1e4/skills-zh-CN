@@ -1,15 +1,15 @@
-# Verify/Check Mode for `setup-matt-pocock-skills`
+# 验证/检查 `setup-matt-pocock-skills` 的模式
 
-This project will not add a dedicated verify/check mode (or a separate verify skill) for `setup-matt-pocock-skills`.
+该项目不会为`setup-matt-pocock-skills`添加专用的验证/检查模式（或单独的验证技能）。
 
-## Why this is out of scope
+## 为什么这超出了范围
 
-A second skill — or a `--verify` flag — for checking whether `docs/agents/*.md` artifacts still match the seed-template schema would duplicate work the existing setup skill already handles in conversation.
+第二个技能 - 或 `--verify` 标志 - 用于检查 `docs/agents/*.md` 工件是否仍然与种子模板模式匹配，这将重复现有设置技能在对话中已经处理的工作。
 
-The intended workflow is: **run `/setup-matt-pocock-skills` and tell it to verify your current setup.** The skill is prompt-driven, so the maintainer can scope it to a verification pass ("don't rewrite anything, just check my existing files against the current seed templates and report drift") without needing a separate code path. Adding a flag or a sibling skill would split the surface area of a feature that's already expressible through the natural-language entry point.
+预期的工作流程是： **运行 `/setup-matt-pocock-skills` 并告诉它验证您当前的设置。 ** 该技能是提示驱动的，因此维护人员可以将其范围限定为验证通过（“不要重写任何内容，只需根据当前种子模板检查我的现有文件并报告偏差”），而不需要单独的代码路径。添加标志或同级技能会分割已经可以通过自然语言入口点表达的功能的表面区域。
 
-Keeping configuration management to a single skill also avoids the maintenance cost of two skills drifting from each other when seed templates evolve.
+将配置管理保持在单一技能上还可以避免种子模板发展时两种技能相互漂移的维护成本。
 
-## Prior requests
+## 之前的请求
 
-- #106 — Feature request: verify/check mode for setup-matt-pocock-skills
+- #106 — 功能请求：验证/检查 setup-matt-pocock-skills 的模式

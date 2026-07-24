@@ -1,35 +1,35 @@
-# GLOSSARY.md Format
+# GLOSSARY.md 格式
 
-`GLOSSARY.md` is the canonical language for this teaching workspace. All explainers, exercises, and learning records should adhere to its terminology. Building it is itself part of learning: compressing a concept into a tight definition is evidence the user understands it.
+`GLOSSARY.md` 是该教学工作区的规范语言。所有解释、练习和学习记录都应遵循其术语。构建它本身就是学习的一部分：将概念压缩为严格的定义是用户理解它的证据。
 
-## Structure
+## 结构
 
 ```md
-# {Topic} Glossary
+# {主题}术语表
 
-{One or two sentence description of the topic this glossary covers.}
+{用一两句话说明此术语表覆盖的主题。}
 
-## Terms
+## 术语
 
-**Hypertrophy**:
-Muscle growth driven by mechanical tension and metabolic stress over repeated training sessions.
-_Avoid_: Bulking, getting big
+**肌肥大**：
+在多次训练中，机械张力和代谢压力驱动的肌肉增长。
+_避免使用：增肌期、练大块头_
 
-**Progressive overload**:
-Systematically increasing the demand on a muscle over time — via load, volume, or intensity.
-_Avoid_: Pushing harder, levelling up
+**渐进超负荷**：
+随时间通过负重、训练量或强度，系统性提高肌肉承受的需求。
+_避免使用：更用力、升级_
 
-**RPE (Rate of Perceived Exertion)**:
-A 1–10 self-rating of how hard a set felt, where 10 is failure and 8 means two reps left in the tank.
-_Avoid_: Effort score, intensity rating
+**RPE（主观用力程度）**：
+用 1–10 分评价一组训练有多吃力；10 表示力竭，8 表示还能完成两次。
+_避免使用：努力分数、强度评分_
 ```
 
-## Rules
+## 规则
 
-- **Add a term only when the user understands it.** The glossary is a record of compressed knowledge, not a dictionary the user reads to learn. If the user has just been introduced to a concept, wait until they can use it correctly before promoting it here.
-- **Be opinionated.** When several words exist for the same concept, pick the best one and list the rest as aliases to avoid. This is how language compresses.
-- **Keep definitions tight.** One or two sentences. Define what the term IS, not what it does or how to do it.
-- **Use the glossary's own terms inside definitions.** Once a term is in the glossary, prefer it everywhere — including inside other definitions. This is what makes complex terms easier to grasp later.
-- **Group under subheadings** when natural clusters emerge (e.g. `## Anatomy`, `## Programming`). A flat list is fine when terms cohere.
-- **Flag ambiguities explicitly.** If a term is used loosely in the wider field, note the resolution: "In this workspace, 'set' always means a working set — warm-ups are tracked separately."
-- **Revise as understanding deepens.** A definition the user wrote in week one may be wrong by week six. Update in place; do not leave stale entries.
+- **仅在用户理解时添加术语。** 词汇表是压缩知识的记录，而不是用户阅读学习的字典。如果用户刚刚了解一个概念，请等到他们可以正确使用它后再在这里推广。
+- **固执己见。** 当同一概念存在多个单词时，选择最好的一个，并将其余的列为要避免的别名。这就是语言的压缩方式。
+- **保持定义严格。** 一两个句子。定义术语是什么，而不是它做什么或如何做。
+- **在定义中使用术语表自己的术语。** 一旦术语出现在术语表中，请在任何地方都喜欢它 - 包括在其他定义中。这使得复杂的术语以后更容易掌握。
+- **当自然集群出现时（例如 `## Anatomy`、`## Programming`），在副标题下分组**。当术语一致时，简单的列表就很好。
+- **明确标记歧义。** 如果某个术语在更广泛的领域中松散使用，请注意解决方案：“在此工作区中，‘设置’始终表示工作组 - 单独跟踪热身。”
+- **随着理解的加深进行修改。** 用户在第一周编写的定义到第六周可能是错误的。更新到位；不要留下过时的条目。

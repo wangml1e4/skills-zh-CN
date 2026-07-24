@@ -1,10 +1,10 @@
-# Explicit `/setup-matt-pocock-skills` pointer only for hard dependencies
+# 显着式 `/setup-matt-pocock-skills` 指导仅用于硬依赖
 
-Engineering skills depend on per-repo config (issue tracker, triage label vocabulary, domain doc layout) seeded by `/setup-matt-pocock-skills`. Some skills cannot meaningfully function without that config — they have to publish to a specific issue tracker or apply a specific label string. Others only use it to sharpen output (vocabulary, ADR awareness) and degrade gracefully without it.
+工程技能依赖于`/setup-matt-pocock-skills`种子的每个存储库配置（问题跟踪器、分类标签、域文档布局）。如果没有该配置，某些技能就无法有意义地发挥作用——它们必须发布到特定的问题跟踪器或应用特定的标签字符串。其他人仅使用来提高输出（词汇量、ADR意识），并在没有它的情况下顺利降级。
 
-We split these into **hard-dependency** and **soft-dependency** skills:
+我们将它们分为**硬依赖**和**软依赖**技能：
 
-- **Hard dependency** (`to-tickets`, `to-spec`, `triage`) — include an explicit one-liner: _"… should have been provided to you — run `/setup-matt-pocock-skills` if not."_ Without the mapping, output is wrong, not just fuzzy.
-- **Soft dependency** (`diagnose`, `tdd`, `improve-codebase-architecture`) — reference "the project's domain glossary" and "ADRs in the area you're touching" in vague prose only. If the docs aren't there, the skill still works; output is just less sharp.
+- **硬依赖** (`to-tickets`、`to-spec`、`triage`) — 包括一个明确的单行：_"…应该已经为您提供 — 没有，请运行 `/setup-matt-pocock-skills`。"_没有如果映射，输出将是错误的，而不是模糊。
+- **软依赖**（`diagnose`、`tdd`、`improve-codebase-architecture`）-仅在模糊的散文中引用“项目的术语域表”和“您正在接触的区域中的ADR”。如果没有文档，该技能仍然有效；只是输出不太锐利。
 
-The split keeps soft-dependency skills token-light and avoids cargo-culting the setup pointer into places where it isn't load-bearing.
+分割使软依赖能力保持象征性的轻量，并避免将设置支架支架到不承载的位置。

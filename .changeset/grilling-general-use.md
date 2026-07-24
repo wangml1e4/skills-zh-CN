@@ -1,5 +1,5 @@
 ---
-"mattpocock-skills": patch
+“mattpocock-skills”：补丁
 ---
 
-Reword **`grilling`** for general use. Its description and body no longer scope the interview to a software plan: "this plan" → "this", "enact the plan" → "act on it", and "exploring the codebase" → "exploring the environment". The technique is unchanged; it now reads as a stress-test of any plan, decision, or idea.
+将 **`grilling`** 改写为一般用途。它的描述和正文不再将面试范围限定为软件计划：“这个计划”→“这个”，“制定计划”→“对其采取行动”，以及“探索代码库”→“探索环境”。技术不变；现在它被解读为对任何计划、决定或想法的压力测试。

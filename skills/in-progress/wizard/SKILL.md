@@ -1,45 +1,45 @@
 ---
 name: wizard
-description: Generate an interactive bash wizard that walks a human through a manual procedure — third-party setup, a one-off migration, an A→B state transition — opening URLs, capturing values, confirming each step, and writing .env files and GitHub Actions secrets.
+description: 生成一个交互式 Bash 向导，引导用户完成手动操作流程——第三方设置、一次性迁移或从状态 A 到 B 的状态转换——包括打开 URL、捕获值、确认每一步操作，并编写.env 文件和 GitHub Actions 密钥。
 disable-model-invocation: true
 ---
 
-# Wizard
+# 向导
 
-A **wizard** is a bash script that walks a human, step by step, through a manual procedure that's tedious to do by hand and tedious to re-explain to an AI every time. It opens each URL, says exactly what to click and copy, captures the values, writes them where they belong (`.env`, GitHub secrets), confirms at every stage, and shows how much is left. It might configure third-party services, run a one-off migration, or move the project from one state to another.
+**向导**是一个 Bash 脚本，它引导用户一步步完成那些手动操作繁琐、且每次向 AI 重新解释也令人厌烦的手动流程。它会打开每个 URL，精确指示点击和复制的内容，捕获这些值并将其写入正确的位置（如 `.env`、GitHub secrets），在每个阶段进行确认，并显示剩余工作量。它可以配置第三方服务、运行一次性迁移或将项目从一个状态转移到另一个状态。
 
-The delightful UX is already solved by [template.sh](template.sh) — progress with time-remaining, confirmation gates, cross-platform URL opening (including WSL), hidden secret entry, idempotent `.env` upserts, `gh secret`/`gh variable` writes, and a closing summary. **Your job is only to scope the procedure and author its stages.** The library above the `STAGES` marker is identical in every wizard; that consistency is the point — never hand-edit it.
+[template.sh](template.sh) 已经解决了令人愉悦的用户体验问题——包括带有时间倒计时的进度条、确认关卡、跨平台 URL 打开（包括 WSL）、隐藏的秘密输入、幂等的 `.env` upserts、`gh secret`/`gh variable` 写入以及结束摘要。**你的工作仅限于界定流程范围并编写其各个阶段**。位于 `STAGES` 标记上方的库在每个 wizard 中都是相同的——这种一致性正是目的所在，切勿手动编辑它。
 
-A wizard is ephemeral by default — built for one run, saved to a scratch or `scripts/` path, deleted when the job's done. Commit it only when the user wants a repeatable setup path that should live in the repo.
+Wizard 默认是临时的——专为单次运行构建，保存到 scratch 或 `scripts/` 路径下，任务完成后即删除。仅当用户希望保留可重复的设置路径并将其保存在仓库时才提交该脚本。
 
-## Process
+## 流程
 
-### 1. Scope the procedure
+### 1. 界定流程范围
 
-Work out every manual step the human must take and every value that gets captured along the way. Read the repo first — don't ask cold:
+梳理出人类必须执行的每一个手动步骤以及沿途捕获的每一个值。首先阅读仓库——不要直接询问：
 
-- For setup: `.env`, `.env.example`, `.env.*`, `README`, `docker-compose*`, framework config, and `.github/workflows/*` (every `secrets.*` / `vars.*` reference is a value the wizard must produce).
-- For a migration or transition: the current state, the target state, and the irreversible actions between them.
+- 对于设置：`.env`、`.env.example`、`.env.*`、`README`、`docker-compose*`、框架配置和 `.github/workflows/*`（每个 `secrets.*` / `vars.*` 引用都是 wizard 必须生成的值）。
+- 对于迁移或过渡：当前状态、目标状态以及两者之间不可逆的操作。
 
-Then show the user the ordered list of stages and the values each produces, and confirm — they may add, drop, or reorder.
+然后向用户展示按顺序排列的阶段列表及其产生的值，并予以确认——用户可以添加、删除或重新排序这些阶段。
 
-**Done when:** every stage is named in order, and for each captured value you know (a) where the human gets it, (b) where it's written (`.env`, a GitHub secret, both, or nowhere — some stages are pure actions), and (c) whether it's secret (hidden entry) or public.
+**完成标准：**每个阶段都按名称列出；对于捕获的每一个值，你都知道 (a) 人类从哪里获取它，(b) 将其写入何处（`.env`、GitHub secret、两者皆无或不写——某些阶段纯粹是操作），以及 (c) 它是秘密的还是公开的。
 
-### 2. Map each stage's journey
+### 2. 映射每个阶段的路径
 
-For each stage, write the precise path a human follows: which URL to open, what to do there, where a value is shown, which variable it fills — e.g. "Dashboard → Developers → API keys → Reveal test key → copy". Where you don't actually know the current UI or the exact command, say so and ask the user or check the docs — never invent steps that may not exist.
+对于每个阶段，编写人类遵循的精确路径：打开哪个 URL，在那里做什么，显示值的地点，它填充了哪个变量——例如“仪表板 → 开发者 → API 密钥 → 揭示测试密钥 → 复制”。如果你实际上不知道当前的 UI 或确切命令，请说明并询问用户或查阅文档——切勿编造可能不存在的步骤。
 
-**Done when:** every stage traces to concrete instructions a stranger could follow.
+**完成标准：**每个阶段都能追溯到陌生人可以遵循的具体指令。
 
-### 3. Author the wizard
+### 3. 编写向导
 
-Copy `template.sh` to the target path. Replace the example stage with one `stage` per step, in dependency order. Use the library helpers — `stage`, `say`/`step`, `open_url`, `ask`/`ask_secret`, `write_env`, `set_secret`/`set_var`, `pause`/`confirm` — and set `TOTAL_STAGES` and `TOTAL_MINUTES` to honest estimates (this drives the time-remaining display).
+将 `template.sh` 复制到目标路径。用每一步一个的 `stage` 替换示例阶段，按依赖顺序排列。使用库辅助函数——`stage`、`say`/`step`、`open_url`、`ask`/`ask_secret`、`write_env`、`set_secret`/`set_var`、`pause`/`confirm`——并将 `TOTAL_STAGES` 和 `TOTAL_MINUTES` 设置为诚实的估计值（这驱动时间剩余显示）。
 
-Hold the bar the template sets: open the URL before asking for its value, use `ask_secret` for anything secret, `write_env` every persisted value, `set_secret` only the values CI actually needs, and `confirm` before any irreversible action. Each `stage` clears the screen so only the current step is visible — keep a stage to one focused task so nothing the human needs scrolls away. Don't touch the library above the marker.
+坚持模板设定的标准：在询问其值之前先打开 URL，对任何秘密内容使用 `ask_secret`，对所有持久化值使用 `write_env`，仅 CI 实际需要的值才使用 `set_secret`，并在执行任何不可逆操作前使用 `confirm`。每个 `stage` 都会清除屏幕以便只显示当前步骤——将每个阶段限制为一个专注的任务，以免人类需要滚动的内容消失。切勿触碰标记上方的库。
 
-### 4. Verify and hand off
+### 4. 验证并交接
 
-- `bash -n <script>`; run `shellcheck` if available.
-- `chmod +x <script>`.
-- Don't run it end-to-end yourself — it opens browsers and blocks on human input. Trace it statically instead: every value from step 1 is captured and lands where step 1 said, and every `set_secret` name exactly matches a `secrets.*` reference in CI.
-- Tell the user how to run it. If it's a repeatable setup path, commit it and link it from the README so the next person runs the script instead of asking an AI.
+- `bash -n <script>`；如果可用则运行 `shellcheck`。
+- `chmod +x <script>`。
+- 不要自己从头到尾运行它——它会打开浏览器并阻塞在人类输入上。改为静态追踪：步骤 1 中的每个值都被捕获并落在步骤 1 指定的位置，且每个 `set_secret` 名称与 CI 中 `secrets.*` 引用完全匹配。
+- 告诉用户如何运行它。如果它是可重复的设置路径，请提交它并从 README 链接它以让下一个人运行脚本而不是询问 AI。

@@ -1,78 +1,78 @@
 ---
 name: ask-matt
-description: Ask which skill or flow fits your situation. A router over the skills in this repo.
+description: 询问哪种技能或流程适合您的情况。这是一个在该仓库中管理技能的路由器。
 disable-model-invocation: true
 ---
 
-# Ask Matt
+# 询问 Matt
 
-You don't remember every skill, so ask.
+你不可能记住每一项技能，所以去问。
 
-A **flow** is a path through the skills. Most paths run along one **main flow**, and two **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
+一个 **流 (flow)** 是技能的行进路径。大多数路径沿着一条主 **流程** 运行，两条 **接入点** 汇入其中。其余部分是独立的，或是作为底层运行的词汇层。
 
-## The main flow: idea → ship
+## 主流程：想法 → 交付
 
-The route most work travels. You have an idea and want it built.
+这是工作流动的主要路线。你有一个想法并希望将其构建出来。
 
-1. **`/grill-with-docs`** — sharpen the idea by interview. Start here when you **have a codebase**: it's stateful, retaining what it learns in `CONTEXT.md` and ADRs. (No codebase? Use `/grill-me` — see Standalone. Both run the same `/grilling` primitive; `grill-with-docs` is the one that leaves a paper trail.)
-2. **Branch — can you settle every question in conversation?** If a question needs a runnable answer (state, business logic, a UI you have to see), detour through a prototype, bridged by **`/handoff`** in both directions (see Crossing sessions):
-   - **`/handoff`** out, then open a fresh session against that file,
-   - **`/prototype`** to answer the question with throwaway code,
-   - **`/handoff`** back what you learned, and reference it from the original idea thread.
-3. **Branch — is this a multi-session build?**
-   - **Yes** → **`/to-spec`** (turn the thread into a spec), then **`/to-tickets`** to split it into tracer-bullet tickets, each declaring its **blocking edges**. On a local tracker that's one file per ticket under `.scratch/<feature>/issues/`, worked blockers-first by hand; on a real tracker the edges become native blocking links, so any ticket whose blockers are done can be grabbed — kick off **`/implement`** per ticket, **clearing context between each one**.
-   - **No** → **`/implement`** right here, in the same context window.
+1. **`/grill-with-docs`** —— 通过访谈来打磨这个想法。当你 **拥有代码库** 时从这里开始：它是状态化的，在 `CONTEXT.md` 和 ADR（架构决策记录）中保留其学习到的内容。（没有代码库？请使用 `/grill-me`——见独立部分。）两者都运行相同的 `/grilling` 原语；而 `/grill-with-docs` 是那个留下纸质痕迹的版本。
+2. **分支 —— 你能否在对话中解决每一个问题？** 如果一个问题需要一个可运行的答案（状态、业务逻辑或你必须看到的 UI），则通过原型进行迂回，由双向的 **`/handoff`** 连接（见跨越会话）：
+   - **`/handoff`** 出去，然后针对该文件打开一个新会话，
+   - **`/prototype`** 用一次性代码回答问题，
+   - **`/handoff`** 返回你学到的内容，并从原始想法线程中引用它。
+3. **分支 —— 这是一个多会话构建吗？**
+   - **是** → **`/to-spec`**（将线程转化为规范），然后 **`/to-tickets`** 将其拆分为追踪子弹工单 (tracer-bullet tickets)，每个工单声明其 **阻塞边**。在本地跟踪器上，这是 `.scratch/<feature>/issues/` 下每张票一个文件的手动方式；按优先级处理阻塞项。在实际的跟踪器中，这些边成为原生的阻塞链接，因此任何阻塞项已完成的工单都可以被抓取——为每个工单启动 **`/implement`**，并在每次之间清除上下文。
+   - **否** → 就在这里使用 **`/implement`**，在同一个上下文中窗口内完成。
 
-   Either way, **`/implement`** builds each issue by driving **`/tdd`** internally — one red-green slice at a time — then closes out by running **`/code-review`**, a two-axis review (Standards + Spec) of the diff, before committing. Reach for **`/tdd`** on its own when you just want to build a concrete behaviour test-first without a full spec, and **`/code-review`** on its own whenever you want to review a branch or PR against a fixed point.
+无论哪种方式，**`/implement`** 都会通过内部驱动 **`/tdd`**（一次一个红绿切片）来构建每个问题，然后通过运行 **`/code-review`** 关闭该过程——这是对差异的双轴审查（标准 + 规范），然后提交代码。当你只想在没有完整规范的条件下优先构建具体的行为测试时，单独使用 **`/tdd`**；而每当你想针对固定点审查分支或 PR 时，则单独使用 **`/code-review`**。
 
-### Context hygiene
+### 上下文卫生学
 
-Keep steps 1–3 in **one unbroken context window** — don't compact or clear until after `/to-tickets` — so the grilling, spec, and tickets all build on the same thinking. Each `/implement` then starts fresh, working from the ticket.
+将步骤 1–3 保持在 **一个不间断的上下文中窗口** ——在 `/to-tickets` 之后不要压缩或清除——以便烧烤、规范和工单都基于相同的思考构建。每个 `/implement` 然后从头开始，从工单工作。
 
-The limit on this is the **[smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)**: the window (~120k tokens on state-of-the-art models) within which the model still reasons sharply. If a session approaches it before `/to-tickets`, don't push on degraded — `/handoff` and continue in a fresh thread.
+限制在于 **[智能区域](https://www.aihero.dev/ai-coding-dictionary/smart-zone)**：模型仍能敏锐推理的窗口（在最先进的模型中约为 120k tokens）。如果会话在 `/to-tickets` 之前接近该极限，不要推动退化——使用 **`/handoff`** 并在新的线程中继续。
 
-## On-ramps
+## 接入点 (On-ramps)
 
-A starting situation that generates work, then merges onto the main flow.
+产生工作然后汇入主流程的起始情况。
 
-- **Bugs and requests piling up** → **`/triage`**. It moves issues through triage roles and produces agent-ready issues, which **`/implement`** later picks up.
+- **错误和请求堆积** → **`/triage`**。它将问题通过分诊角色移动并生成代理就绪的问题，稍后由 **`/implement`** 接手。
 
-  Triage is only for issues **you didn't create** — bug reports, incoming feature requests, anything that arrives raw. Tickets that `/to-tickets` produced are already agent-ready, so **don't triage them**.
+  分诊仅适用于你 **没有创建** 的问题——bug 报告、传入的功能请求等任何原始到达的内容。**不要对 `/to-tickets` 生成的工单进行分诊**，因为它们已经是代理就绪的。
 
-- **Something's broken** → **`/diagnosing-bugs`**. For the hard ones: the bug that resists a first glance, the intermittent flake, the regression that crept in between two known-good states. It refuses to theorise until it has a **tight feedback loop** — one command that already goes red on *this* bug — then fixes with a regression test. Its post-mortem hands off to **`/improve-codebase-architecture`** when the real finding is that there's no good seam to lock the bug down.
+- **某物坏了** → **`/diagnosing-bugs`**。对于困难的情况：抗拒第一眼就发现的 bug、间歇性的不稳定因素、在两个已知良好状态之间悄悄出现的回归问题。它在拥有 **紧密反馈循环**（一个针对 *此* 错误已经变红的命令）之前拒绝理论化，然后用回归测试修复它。其事后分析在真正的发现是找不到好的锁住该错误的接缝时，移交给 **`/improve-codebase-architecture`**。
 
-- **A huge, foggy effort — a greenfield project or a huge feature build, too big for one session** → **`/wayfinder`**, the most cognitively demanding flow here. When the way from here to the destination isn't visible yet, it charts a **shared map** of **decision tickets** on the issue tracker and resolves them one at a time — producing **decisions, not deliverables** — until the fog is pushed back and the way is clear. Where **`/grill-with-docs`** sharpens an idea you can hold in one session, wayfinder is for the idea you can't — and it's slower and denser, so save it for exactly that, never a well-scoped feature.
+- **巨大的、模糊的努力——绿色田野项目或太大的功能构建，无法在一个会话中完成** → **`/wayfinder`**，这里认知需求最高的流程。当从当前位置到目的地的路径尚不可见时，它绘制了问题跟踪器上 **决策工单** 的 **共享地图**，并逐个解决它们——产生的是 **决策而非交付物**——直到迷雾被推回且道路清晰。与 `/grill-with-docs` 可以打磨你可以在一个会话中持有的想法不同，wayfinder 适用于你无法在单个会话中处理的复杂想法；它更慢、密度更大，因此只用于这种情况，绝不应用于范围明确的功能。
 
-  When the map clears, **it hands off, it doesn't build**: merge onto the main flow at **`/to-spec`**, which collapses the map's linked decisions into a buildable plan, then `/to-tickets` and `/implement` as usual. Looping the map straight into `/implement` skips that collapse and throws the linked detail away — go straight to `/implement` only when the effort turned out genuinely small.
+当地图清晰时，**它是移交而非构建**：在主流程的 **`/to-spec`** 处汇入，该步骤将地图上的链接决策压缩为可执行的计划，然后像往常一样进行 `/to-tickets` 和 `/implement`。直接将地图循环到 `/implement` 会跳过这种压缩并丢弃链接的细节——只有当努力确实很小时才直接去 `/implement`。
 
-## Codebase health
+## 代码库健康度
 
-Not feature work — upkeep.
+这不是功能工作——而是维护。
 
-- **`/improve-codebase-architecture`** — run whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ you can take into the main flow at `/grill-with-docs`. It's the survey that finds the candidates; **`/codebase-design`** (below) is the bench you design the chosen one on.
+- **`/improve-codebase-architecture`** —— 当你有空闲时刻保持代码库适合代理操作时运行它。它会暴露 **深化机会**；选择一个 _会生成一个想法_，你可以将其带入主流程的 `/grill-with-docs`。它是发现候选者的调查；而下面的 **`/codebase-design`** 是你为选定的设计者设计的长凳。
 
-## Vocabulary underneath
+## 底层词汇表
 
-Two model-invoked references that run *beneath* the other skills — each the single source of truth for its vocabulary. Reach for them directly when the **words**, not the process, are the problem; or let the skills above pull them in.
+两个模型调用的引用在 *其他技能之下* 运行——每个都是其词汇表的单一真理来源。当问题在于 **词语而非流程** 时直接调用它们；或者让上述技能将其拉入。
 
-- **`/domain-modeling`** — sharpen the project's *domain* language: challenge a fuzzy term, resolve an overloaded word ("account" doing three jobs), record a hard-to-reverse decision as an ADR. It's the active discipline `/grill-with-docs` drives to keep `CONTEXT.md` a clean glossary.
-- **`/codebase-design`** — the deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality) for designing a module's *shape*: a lot of behaviour behind a small interface at a clean seam. `/tdd` and `/improve-codebase-architecture` both speak it.
+- **`/domain-modeling`** —— 打磨项目的 *领域* 语言：挑战模糊的术语，解决过载的词（“account”做三个工作），将难以逆转的决定记录为 ADR。它是 `/grill-with-docs` 驱动的主动纪律，以保持 `CONTEXT.md` 为一个干净的词汇表。
+- **`/codebase-design`** —— 深层模块词汇表（模块、接口、深度、接缝、适配器、杠杆作用、局部性），用于设计模块的 *形状*：在清洁的接缝背后有一个小接口承载大量行为。**`/tdd`** 和 `/improve-codebase-architecture` 都使用它。
 
-## Crossing sessions
+## 跨越会话 (Crossing sessions)
 
-- **`/handoff`** — when a thread is full or you need to branch off (e.g. into a `/prototype` session), this compacts the conversation into a markdown file. You don't continue in place — you **open a new session and reference that file** to carry the context across. It's the bridge between context windows, in either direction. Use it when you want a **fresh session** but need the **current conversation preserved**.
-- **`/compact`** (built-in) — stay in the **same conversation**, letting the earlier turns be summarized. Use it at **intentional breaks between phases**, when you don't mind losing the verbatim history. Don't compact mid-phase — the agent can lose its way. `/handoff` forks; `/compact` continues.
+- **`/handoff`** —— 当线程已满或你需要分支（例如进入一个 `/prototype` 会话）时，这将对话压缩为 markdown 文件。你不在原地继续——而是 **打开一个新会话并引用该文件** 以携带上下文跨窗口。它是上下文中窗口的桥梁，双向均可使用。当你想要 **新会话** 但需要保留 **当前对话** 时使用它。
+- **`/compact`**（内置）——留在 **同一场对话中**，让早期的轮次被总结。在 **阶段之间有意中断时** 使用它，当你不介意失去逐字历史时。**不要在阶段中间压缩**——代理可能会迷失方向。**`/handoff`** 分叉；**`/compact`** 继续。
 
-## Standalone
+## 独立 (Standalone)
 
-Off the main flow entirely.
+完全脱离主流程。
 
-- **`/grill-me`** — the same relentless interview as `/grill-with-docs`, but for when you have **no codebase**. Stateless: it saves nothing locally, builds no `CONTEXT.md`. Reach for it to sharpen any plan or design that doesn't live in a repo.
-- **`/prototype`** — a small, throwaway program that answers one design question: does this state model feel right, or what should this UI look like. Throwaway from day one — keep the answer, delete the code. It's the detour in step 2 of the main flow, but reach for it any time a design question is hard to settle on paper.
-- **`/research`** — delegate reading legwork to a **background agent**: it investigates a question against **primary sources**, then leaves a cited Markdown file in the repo. Keep working while it reads. The file it produces is something to take *into* the main flow at `/grill-with-docs` — research feeds the thinking, it doesn't replace it.
-- **`/teach`** — learn a concept over multiple sessions, using the current directory as a stateful workspace.
-- **`/writing-great-skills`** — reference for writing and editing skills well.
+- **`/grill-me`** —— 与 `/grill-with-docs` 相同的无情访谈，但适用于你 **没有代码库** 的情况：无状态：它不本地保存任何内容，也不构建 `CONTEXT.md`。当你想要打磨不在仓库中存在的计划或设计时使用它。
+- **`/prototype`** —— 一个小型的一次性程序，回答一个设计问题：这个状态模型感觉对吗，或者这个 UI 应该看起来什么样？从一开始就是一次性的——保留答案，删除代码。它是主流程步骤 2 中的迂回路径，但每当在纸上难以解决的设计问题时都可以使用它。
+- **`/research`** —— 将阅读工作委托给一个 **后台代理**：它在 **主要来源** 上调查问题，然后在仓库中留下一份引用的 Markdown 文件。在它阅读时继续工作。它生成的文件是带入 `/grill-with-docs` 的主流程的东西——研究为思考提供养分，而不是替代它。
+- **`/teach`** —— 在多个会话中学习一个概念，使用当前目录作为状态化工作区。
+- **`/writing-great-skills`** —— 用于编写和编辑技能的参考。
 
-## Precondition
+## 先决条件 (Precondition)
 
-**`/setup-matt-pocock-skills`** — run before your first engineering flow to configure the issue tracker, triage labels, and doc layout the other skills assume. Custom issue trackers also work.
+**`/setup-matt-pocock-skills`** —— 在你的第一次工程流程之前运行以配置问题跟踪器、分诊标签和技能假设的文档布局。自定义问题跟踪器也有效。

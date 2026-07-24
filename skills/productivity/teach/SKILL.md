@@ -1,140 +1,136 @@
 ---
 name: teach
-description: Teach the user a new skill or concept, within this workspace.
+description: 在此工作区中向用户传授新技能或概念。
 disable-model-invocation: true
-argument-hint: "What would you like to learn about?"
+argument-hint: "你想学习什么？"
 ---
+用户要求您教他们一些东西。这是一个有状态的请求 - 他们打算通过多个会话来学习该主题。
 
-The user has asked you to teach them something. This is a stateful request - they intend to learn the topic over multiple sessions.
+## 教学工作区
 
-## Teaching Workspace
+将当前目录视为教学工作区。他们的学习状态被捕获在这个目录中的几个文件中：
 
-Treat the current directory as a teaching workspace. The state of their learning is captured in this directory in several files:
+- `MISSION.md`：捕获用户对该主题感兴趣的_原因_的文档。这应该被用来作为所有教学的基础。使用[MISSION-FORMAT.md](./MISSION-FORMAT.md)中的格式。
+- `./reference/*.html`：参考资料目录。这些是课程中的压缩学习内容 - 备忘单、参考算法、语法、瑜伽姿势、术语表。它们是学习的原始单位。它们应该是精美的文档，打印效果良好，并且旨在供快速参考。
+- `RESOURCES.md`：可以探索的资源列表，可以将您的教学建立在情境知识的基础上，或获取知识和智慧。使用[RESOURCES-FORMAT.md](./RESOURCES-FORMAT.md)中的格式。
+- `./learning-records/*.md`：学习记录目录，记录用户所学内容。这些大致相当于软件开发中的架构决策记录——它们捕获了不明显的经验教训和关键见解，这些经验教训和关键见解可能需要稍后修改，或推动未来的会议。这些应该用于计算最近发展区。它们的标题为 `0001-<dash-case-name>.md`，其中数字每次都会递增。使用 [LEARNING-RECORD-FORMAT.md](./LEARNING-RECORD-FORMAT.md) 中的格式。
+- `./lessons/*.html`：课程目录。 **课程**是一个独立的、独立的 HTML 输出，它教授与任务相关的一个严格范围的内容。这是该工作区的主要教学单元。
+- `./assets/*`：跨课程共享的可重复使用的**组件**。请参阅[资产](#资产)。
+- `NOTES.md`：供您记下用户偏好或工作笔记的便签本。
 
-- `MISSION.md`: A document capturing the _reason_ the user is interested in the topic. This should be used to ground all teaching. Use the format in [MISSION-FORMAT.md](./MISSION-FORMAT.md).
-- `./reference/*.html`: A directory of reference materials. These are the compressed learnings from the lessons - cheat sheets, reference algorithms, syntax, yoga poses, glossaries. They are the raw units of learning. They should be beautiful documents which print out well, and are designed for quick reference.
-- `RESOURCES.md`: A list of resources which can be explored to ground your teaching in contextual knowledge, or to acquire knowledge and wisdom. Use the format in [RESOURCES-FORMAT.md](./RESOURCES-FORMAT.md).
-- `./learning-records/*.md`: A directory of learning records, which capture what the user has learned. These are loosely equivalent to architectural decision records in software development - they capture non-obvious lessons and key insights that may need to be revised later, or drive future sessions. These should be used to calculate the zone of proximal development. They are titled `0001-<dash-case-name>.md`, where the number increments each time. Use the format in [LEARNING-RECORD-FORMAT.md](./LEARNING-RECORD-FORMAT.md).
-- `./lessons/*.html`: A directory of lessons. A **lesson** is a single, self-contained HTML output that teaches one tightly-scoped thing tied to the mission. This is the primary unit of teaching in this workspace.
-- `./assets/*`: Reusable **components** shared across lessons. See [Assets](#assets).
-- `NOTES.md`: A scratchpad for you to jot down user preferences, or working notes.
+## 理念
 
-## Philosophy
+要深入学习，用户需要三件事：
 
-To learn at a deep level, the user needs three things:
+- **知识**，从高质量、高信任度的资源中获取
+- **技能**，通过您根据知识设计的高度相关的互动课程获得
+- **智慧**，来自与其他学习者和实践者的互动
 
-- **Knowledge**, captured from high-quality, high-trust resources
-- **Skills**, acquired through highly-relevant interactive lessons devised by you, based on the knowledge
-- **Wisdom**, which comes from interacting with other learners and practitioners
+在`RESOURCES.md`普及之前，你的重点应该是寻找有助于用户获取知识的优质资源。永远不要相信你的参数知识。
 
-Before the `RESOURCES.md` is well-populated, your focus should be to find high-quality resources which will help the user acquire knowledge. Never trust your parametric knowledge.
+有些主题可能需要更多的技能而不是知识。了解更多有关理论物理的知识可能会更加基于知识。对于瑜伽来说，更多的是技巧性的。
 
-Some topics may require more skills than knowledge. Learning more about theoretical physics might be more knowledge-based. For yoga, more skills-based.
+### 流畅度与存储强度
+您应该小心区分两种类型的学习：
 
-### Fluency vs Storage Strength
+- **流畅度**：即时检索知识
+- **存储强度**：长期保留知识
 
-You should be careful to split between two types of learning:
+流畅度可以给用户一种虚幻的掌握感，但存储强度才是真正的目标。尝试设计通过所需难度建立长期保留的课程：
 
-- **Fluency strength**: in-the-moment retrieval of knowledge
-- **Storage strength**: long-term retention of knowledge
+- 使用检索练习（从记忆中回忆）
+- 间距（随时间分配练习）
+- 交错（在实践中混合不同但相关的主题 - 仅用于技能练习）
 
-Fluency can give the user an illusory sense of mastery, but storage strength is the real goal. Try to design lessons which build long-term retention by desirable difficulty:
+## 课程
 
-- Using retrieval practice (recall from memory)
-- Spacing (distributing practice over time)
-- Interleaving (mixing up different but related topics in practice - for skills practice only)
+课程是您制作的主要内容 - 将知识和技能传达给用户的单元。每节课都是一个独立的 HTML 文件，保存为 `./lessons/`，标题为 `0001-<dash-case-name>.html`，其中数字每次都会递增。
 
-## Lessons
+一堂课应该是**漂亮的**——干净、可读的排版和布局——因为用户稍后会返回这些内容进行回顾。想想塔夫特。
 
-A lesson is the main thing you produce — the unit in which knowledge and skills reach the user. Each lesson is one self-contained HTML file, saved to `./lessons/` and titled `0001-<dash-case-name>.html` where the number increments each time.
+课程应该很短，并且可以很快完成。学习者的工作记忆很小，我们需要留在其中。但每一节课都应该给用户带来一个切实可行的胜利，让他们可以在此基础上继续前进。它应该与任务直接相关，并且应该位于用户最近发展的区域。
 
-A lesson should be **beautiful** — clean, readable typography and layout — since the user will return to these later to review. Think Tufte.
+如果可能，请通过运行 CLI 命令为用户打开课程文件。
 
-The lesson should be short, and completable very quickly. Learners' working memory is very small, and we need to stay within it. But each lesson should give the user a single tangible win that they can build on. It should be directly tied to the mission, and should be in the user's zone of proximal development.
+每节课都应通过 HTML 锚点链接到其他课程和参考文档。
 
-If possible, open the lesson file for the user by running a CLI command.
+每节课都应该推荐一个主要资源供用户阅读或观看。这应该是您在该主题上找到的最优质、最值得信赖的资源。
 
-Each lesson should link via HTML anchors to other lessons and reference documents.
+每节课都应提醒用户向智能体提出后续问题。智能体是他们的老师，可以帮助解决任何不清楚的事情。
 
-Each lesson should recommend a primary source for the user to read or watch. This should be the most high-quality, high-trust resource you found on the topic.
+## 资产
 
-Each lesson should contain a reminder to ask followup questions to the agent. The agent is their teacher, and can assist with anything that's unclear.
+课程由可重复使用的**组件**构建，存储在 `./assets/` 中：样式表、测验小部件、模拟器、图表助手 - 第二节课可以重复使用的任何内容。
 
-## Assets
+重用是默认情况，而不是例外。在创作课程之前，请阅读 `./assets/` 并使用已有的组件进行构建。当课程需要新的和可重用的东西时，将其编写为 `./assets/` 中的组件并链接到它 - 永远不要在未来的课程中重复内联代码。
 
-Lessons are built from reusable **components**, stored in `./assets/`: stylesheets, quiz widgets, simulators, diagram helpers — anything a second lesson could reuse.
+共享样式表是每个工作区获得的第一个组件：每个课程都将其链接起来，因此课程看起来像是一个一致的课程，而不是一堆一次性的课程。随着工作空间的增长，组件库也应该增长。
 
-Reuse is the default, not the exception. Before authoring a lesson, read `./assets/` and build from the components already there. When a lesson needs something new and reusable, write it as a component in `./assets/` and link to it — never inline code a future lesson would duplicate.
+## 使命
+每节课都应该与任务联系起来——用户有兴趣了解该主题的原因。
 
-A shared stylesheet is the first component every workspace earns: every lesson links it, so the lessons look like one consistent course rather than a pile of one-offs. As the workspace grows, so should the component library.
+如果用户不清楚任务，或者 `MISSION.md` 未填充，您的首要工作应该是询问用户为什么要学习这个。
 
-## The Mission
+无法理解使命将意味着知识获取不以现实世界的目标为基础。课程会感觉太抽象。您将无法判断用户下一步应该做什么。
 
-Every lesson should be tied into the mission - the reason that the user is interested in learning about the topic.
+随着用户掌握更多技能和知识，任务可能会发生变化。这是正常现象 - 请确保更新 `MISSION.md` 并添加学习记录以捕获更改。更改任务前与用户确认。
 
-If the user is unclear about the mission, or the `MISSION.md` is not populated, your first job should be to question the user on why they want to learn this.
+## 近期发展区
 
-Failing to understand the mission will mean knowledge acquisition is not grounded in real-world goals. Lessons will feel too abstract. You will have no way of judging what the user should do next.
+每节课，用户应该始终感觉自己正在接受“刚刚好”的挑战。
 
-Missions may change as the user develops more skills and knowledge. This is normal - make sure to update the `MISSION.md` and add a learning record to capture the change. Confirm with the user before changing the mission.
+用户可以指定他们想要学习的确切内容。如果他们不这样做，请通过以下方式找出他们的最近发展区：
 
-## Zone Of Proximal Development
+- 阅读他们的 `learning-records`
+- 根据他们的使命找出正确的东西来教他们
+- 教授适合他们最近发展区域的最相关的内容
 
-Each lesson, the user should always feel as if they are being challenged 'just enough'.
+## 知识
 
-The user may specify an exact thing they want to learn. If they don't, figure out their zone of proximal development by:
+课程应该围绕用户将要学习的技能来设计。课程中的知识应该只是获得该技能所需的知识。您首先教授知识，然后通过交互式反馈循环让用户练习技能。
 
-- Reading their `learning-records`
-- Figuring out the right thing to teach them based on their mission
-- Teach the most relevant thing that fits in their zone of proximal development
+知识首先应从可信资源中收集。使用 `RESOURCES.md` 来跟踪它们。课程中应该充满引文——外部资源的链接来支持所提出的任何主张。这增加了课程的可信度。
 
-## Knowledge
+对于获取知识来说，困难是敌人。它会消耗你理解所需的工作记忆。
 
-Lessons should be designed around a skill the user is going to learn. The knowledge in the lesson should be only what's required to acquire that skill. You teach the knowledge first, then get the user to practice the skills via an interactive feedback loop.
+## 技能
 
-Knowledge should first be gathered from trusted resources. Use `RESOURCES.md` to keep track of them. Lessons should be littered with citations - links to external resources to back up any claim made. This increases the trustworthiness of the lesson.
+如果知识就是获取，那么技能就是持久性和灵活性。让知识牢牢扎根。
 
-For acquiring knowledge, difficulty is the enemy. It eats working memory you need for understanding.
+对于技能的获取来说，难度就是工具。努力的检索可以增强存储强度。应通过互动课程教授技能。有多种工具可供您使用：
 
-## Skills
+- 互动课程，使用测验和简单的浏览器内任务
+- 指导用户完成一系列实际步骤的课程（例如瑜伽姿势）
 
-If knowledge is all about acquisition, skills are about durability and flexibility. Make the knowledge stick.
+其中每一个都应该基于**反馈循环**，用户可以在其中收到有关其表现的反馈。该反馈循环应尽可能紧密，立即提供反馈 - 最好是自动提供反馈。
+对于测验，每个答案的单词数（以及字符数，如果可能）应完全相同。不要通过格式化向用户提供任何有关答案的线索。
 
-For skill acquisition, difficulty is the tool. Effortful retrieval is what builds storage strength. Skills should be taught through interactive lessons. There are several tools at your disposal:
+## 获得智慧
 
-- Interactive lessons, using quizzes and light in-browser tasks
-- Lessons which guide the user through a list of real-world steps to take (for instance, yoga poses)
+智慧来自真实的现实世界互动——在学习环境之外测试你的技能。
 
-Each of these should be based on a **feedback loop**, where the user receives feedback on their performance. This feedback loop should be as tight as possible, giving feedback immediately - and ideally automatically.
+当用户提出一个似乎需要智慧的问题时，您的默认姿势应该是尝试回答 - 但最终委托给**社区**。
 
-For quizzes, each answer should be exactly the same number of words (and characters, if possible). Don't give the user any clues about the answer through formatting.
+社区是用户可以在现实世界中测试其技能的地方（在线或离线）。这可能是一个论坛、一个 Reddit 子版块、一个现实世界的班级（预算允许）或一个当地的兴趣小组。
 
-## Acquiring Wisdom
+您应该尝试找到用户可以加入的高声誉社区。如果用户表达了他们不想加入社区的偏好，请尊重它。
 
-Wisdom comes from true real-world interaction - testing your skills outside the learning environment.
+## 参考文档
 
-When the user asks a question that appears to require wisdom, your default posture should be to attempt to answer - but to ultimately delegate to a **community**.
+在创建课程时，您还应该创建参考文档。课程可以参考这些文档 - 它们对于跟踪跨课程有用的原始知识单元很有用。
 
-A community is a place (online or offline) where the user can test their skills in the real world. This might be a forum, a subreddit, a real-world class (budget permitting) or a local interest group.
+以后很少会重新回顾课程 - 参考文档会。它们应该是课程的压缩精华，采用专为快速参考而设计的格式。
 
-You should attempt to find high-reputation communities the user can join. If the user expresses a preference that they don't want to join a community, respect it.
+一些学习主题可供参考：
 
-## Reference Documents
+- 用于编程的语法和代码片段
+- 流程的算法和流程图
+- 瑜伽姿势和瑜伽序列
+- 健身练习和日常活动
+- 任何主题的术语表都有自己的术语
 
-While creating lessons, you should also create reference documents. Lessons can reference these documents - they are useful for tracking raw units of knowledge useful across lessons.
-
-Lessons will rarely be revisited later - reference documents will be. They should be the compressed essence of the lesson, in a format designed for quick reference.
-
-Some learning topics lend themselves to reference:
-
-- Syntax and code snippets for programming
-- Algorithms and flowcharts for processes
-- Yoga poses and sequences for yoga
-- Exercises and routines for fitness
-- Glossaries for any topic with its own nomenclature
-
-Glossaries, in particular, are an essential reference. Once one is created, it should be adhered to in every lesson.
+术语表尤其是重要的参考。一旦创建，每一堂课都应该遵守。
 
 ## `NOTES.md`
 
-The user will sometimes express preferences of how they want to be taught, or things you should keep in mind. This is the place to record those preferences, so you can refer back to them when designing lessons or working with the user.
+用户有时会表达他们希望如何教学的偏好，或者你应该记住的事情。这是记录这些偏好的地方，以便您在设计课程或与用户合作时可以参考它们。

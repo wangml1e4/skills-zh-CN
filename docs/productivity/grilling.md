@@ -1,37 +1,36 @@
-Quickstart:
+快速入门：
 
 ```bash
-npx skills add mattpocock/skills --skill=grilling
+npx skills add wangml1e4/skills-zh-CN --skill=grilling
 ```
 
 ```bash
 npx skills update grilling
 ```
 
-[Source](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling)
+[来源](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling)
 
-## What it does
+## 它的作用
 
-`grilling` is the relentless interview that stress-tests a plan or design before you build it. It walks down the decision tree branch by branch, resolving the dependencies between decisions one at a time until you and the agent share the same understanding.
+`grilling` 是一种无情的面试，在构建计划或设计之前对其进行压力测试。它沿着决策树一个分支一个分支地走下去，一次解决一个决策之间的依赖关系，直到您和代理达成相同的理解。
 
-It asks **one question at a time** and waits for your answer before the next — never a bulk list, which is bewildering. Each question comes with the agent's own recommended answer, and any question the codebase can settle it explores instead of asking you. It won't start enacting the plan until you confirm the shared understanding has been reached.
+它**一次问一个问题**，然后在下一个问题之前等待你的答案——从来没有一个批量列表，这令人困惑。每个问题都有代理自己推荐的答案，代码库可以解决的任何问题都会由它探索而不是问你。在您确认已达成共识之前，它不会开始实施该计划。
 
-## When to reach for it
+## 何时伸手去拿它
 
-Type `/grilling`, or the agent reaches for it automatically when a task fits — this is the underlying primitive, not a user-only entry point.
+输入 `/grilling`，或者当任务适合时代理会自动获取它 - 这是底层原语，而不是仅限用户的入口点。
 
-Reach for it when a plan or design still has soft spots and you want them surfaced before code is written. In practice you usually invoke it through one of its two wrappers rather than by name: for a plain grilling session use [grill-me](https://aihero.dev/skills-grill-me); to have the session also write ADRs and a glossary as it goes, use [grill-with-docs](https://aihero.dev/skills-grill-with-docs).
+当计划或设计仍然有弱点并且您希望它们在编写代码之前浮出水面时，就可以使用它。在实践中，您通常通过其两个包装器之一而不是通过名称来调用它：对于普通的烧烤会话，请使用 [grill-me](https://aihero.dev/skills-grill-me);要让会话同时编写 ADR 和术语表，请使用 [grill-with-docs](https://aihero.dev/skills-grill-with-docs)。
 
-## The decision tree
+## 决策树
 
-The mental model is a **decision tree**: every plan branches into decisions, and decisions depend on each other. `grilling` descends that tree one node at a time, so an early answer can reshape which questions come next. That is why the questions arrive singly and in dependency order — a firehose of parallel questions loses the structure that makes the interview converge on a shared understanding.
+心智模型是一个**决策树**：每个计划都分支为决策，并且决策相互依赖。 `grilling` 一次沿着该树下降一个节点，因此早期答案可以重塑接下来出现的问题。这就是为什么这些问题单独出现并且按照依赖顺序出现的原因——大量平行的问题失去了使采访集中在共同理解上的结构。
 
-## Pulled out on purpose
+## 故意拉出来
 
-`grilling` is the **single source of truth** for the interview technique, split out as a model-invoked **primitive** so every skill that needs an interview can reach it instead of reinventing one. [grill-me](https://aihero.dev/skills-grill-me) and [grill-with-docs](https://aihero.dev/skills-grill-with-docs) are its two user-invoked front doors, but [improve-codebase-architecture](https://aihero.dev/skills-improve-codebase-architecture) and [triage](https://aihero.dev/skills-triage) also lean on it to pressure-test their own decisions.
+`grilling` 是面试技术的**单一事实来源**，被分解为模型调用的**原始**，因此每一项需要面试的技能都可以达到它，而不是重新发明一项。 [grill-me](https://aihero.dev/skills-grill-me) 和 [grill-with-docs](https://aihero.dev/skills-grill-with-docs) 是其两个用户调用的前门，但 [improve-codebase-architecture](https://aihero.dev/skills-improve-codebase-architecture) 和 [triage](https://aihero.dev/skills-triage) 也依靠它来对自己的决定进行压力测试。
 
-Keeping the technique in one place means you can also reach for it directly when you just want the interview — without the ADR-writing or ticket-shaping that its wrappers add on top.
+将这项技术保留在一个地方意味着当您只想接受采访时也可以直接使用它，而无需在其包装之上添加 ADR 编写或票据塑造。
 
-## Where it fits
-
-`grilling` is the interview **primitive** under the main build chain: [grill-with-docs](https://aihero.dev/skills-grill-with-docs) runs it to sharpen context before [to-spec](https://aihero.dev/skills-to-spec) writes the spec. When you're unsure which entry point fits, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.
+## 适合的地方
+`grilling` 是主构建链下的采访 **原始**： [grill-with-docs](https://aihero.dev/skills-grill-with-docs) 在 [to-spec](https://aihero.dev/skills-to-spec) 编写规范之前运行它以锐化上下文。当您不确定哪个入口点合适时，[ask-matt](https://aihero.dev/skills-ask-matt) 会为您导航。

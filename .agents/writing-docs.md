@@ -1,22 +1,22 @@
-# Writing docs pages
+# 编写文档页面
 
-Every skill in `engineering/` and `productivity/` has a human-facing **docs page** at `docs/<bucket>/<skill-name>.md` — the docs tree mirrors those two bucket folders under `skills/`. It is published at `https://aihero.dev/skills-<skill-name>`; the URL is always `skills-<skill-name>` regardless of bucket, so the docs path is repo organisation only. The page is not the skill and not a copy of `SKILL.md`. Only these two buckets are promoted; the rest (`misc/`, `personal/`, `in-progress/`, `deprecated/`) ship no docs page.
+`engineering/` 和 `productivity/` 中的每项技能在 `docs/<bucket>/<skill-name>.md` 处都有一个面向人的 **文档页面** — 文档树镜像 `skills/` 下的这两个存储桶文件夹。它发表于`https://aihero.dev/skills-<skill-name>`；无论存储桶如何，URL 始终为 `skills-<skill-name>`，因此文档路径仅是存储库组织。该页面不是技能，也不是`SKILL.md`的副本。只提升这两个桶；其余的（`misc/`、`personal/`、`in-progress/`、`deprecated/`）不提供文档页面。
 
-Most of these skills are **user-invoked**: the agent will never fire them for you, so *you* are the index that has to remember they exist and when to reach for them. That memory is **cognitive load**. The job of a docs page is to relieve it — to orient one reader around one skill so they can hold it in their head, know when to reach for it, and see where it sits in the system. The pages are collectively a distributed router; each is a node.
+这些技能中的大多数都是**用户调用的**：代理永远不会为您解雇它们，因此*您*是必须记住它们存在以及何时需要它们的索引。该记忆是**认知负荷**。文档页面的作用就是缓解它——引导读者围绕一项技能，这样他们就可以将它牢记在心，知道何时需要它，并查看它在系统中的位置。这些页面统称为分布式路由器；每个都是一个节点。
 
-Act whenever a promoted skill is added, renamed, or has its behaviour changed: create or re-sync its docs page. A rename moves the file too (`docs/<bucket>/<old>.md` → `docs/<bucket>/<new>.md`), because the published URL tracks the name; a skill that moves between `engineering/` and `productivity/` moves its docs file to the matching folder. Skills in `misc/`, `personal/`, `in-progress/`, and `deprecated/` get no page — none of those buckets is promoted. A skill moving *out* of one of them into `engineering/` or `productivity/` gains a page; one moving the other way loses it.
+每当添加、重命名升级的技能或其行为发生更改时，请采取行动：创建或重新同步其文档页面。重命名也会移动文件 (`docs/<bucket>/<old>.md` → `docs/<bucket>/<new>.md`)，因为发布的 URL 会跟踪名称；在 `engineering/` 和 `productivity/` 之间移动的技能会将其文档文件移动到匹配的文件夹。 `misc/`、`personal/`、`in-progress/` 和 `deprecated/` 中的技能没有页面 - 这些存储桶都没有得到提升。将其中一个“移出”到 `engineering/` 或 `productivity/` 的技能将获得一页；一个人以另一种方式移动就会失去它。
 
-Because these pages are published on `aihero.dev`, **every link is absolute** — never a repo-relative path. A link to another skill points at `https://aihero.dev/skills-<name>`; a link into the repo points at its full `https://github.com/mattpocock/skills/...` URL. A relative link that works in the repo breaks once published.
+因为这些页面发布在 `aihero.dev` 上，所以**每个链接都是绝对的** — 绝不是存储库相对路径。另一个技能点的链接位于 `https://aihero.dev/skills-<name>`；存储库的链接指向其完整的 `https://github.com/mattpocock/skills/...` URL。在存储库中有效的相对链接一旦发布就会中断。
 
-There is no H1 — the published page takes its title from the slug.
+没有 H1——发布的页面的标题取自 slug。
 
-## Page structure
+## 页面结构
 
-Fill the template below. The **fixed frame** (Quickstart block, source link, `## What it does`, `## When to reach for it`, `## Where it fits`) appears on every page. The **adaptable middle** — `## Prerequisites` and the free-form substance sections — carries only what this particular skill earns; delete the rest.
+填写下面的模板。 **固定框架**（快速入门块、源链接、`## What it does`、`## When to reach for it`、`## Where it fits`）出现在每个页面上。 **适应性强的中间** - `## Prerequisites` 和自由形式的内容部分 - 仅包含该特定技能所获得的内容；删除其余的。
 
 <page-template>
 
-Quickstart:
+快速入门：
 
 ```bash
 npx skills add mattpocock/skills --skill=<name>
@@ -26,56 +26,54 @@ npx skills add mattpocock/skills --skill=<name>
 npx skills update <name>
 ```
 
-[Source](https://github.com/mattpocock/skills/tree/main/skills/<bucket>/<name>)
+[来源](https://github.com/mattpocock/skills/tree/main/skills/<bucket>/<name>)
 
-## What it does
+## 它的作用
+一两个通俗易懂的段落。以该技能的一句话工作开头，然后陈述**定义约束** - 使该技能的行为与明显的默认值不同的单一事实（对于`to-spec`：它不会再次采访用户，它综合了已知的内容）。把它写成一个简单的陈述句——永远不要像“定义约束：”或“关键事情：”这样的标签；公式读作填充物。这行是页面上最有价值的；切勿遗漏它。
 
-One or two plain-language paragraphs. Lead with the skill's one-sentence job, then state the **defining constraint** — the single fact that makes this skill behave differently from the obvious default (for `to-spec`: it does not interview the user again, it synthesises what is already known). Write it as a plain declarative sentence — never a labelled aside like "The defining constraint:" or "The key thing:"; the formula reads as filler. This line is the most valuable on the page; never omit it.
+## 何时伸手去拿它
 
-## When to reach for it
+如何以及何时达到该技能——两个节拍，两者都有效地始终存在：
 
-How and when you reach for the skill — two beats, both effectively always present:
+- **调用模式。** 说明是您键入它还是代理触发它。用户调用的技能：“您可以通过输入 `/<name>` 来调用此技能 - 代理无法自行获取它。”模型调用的技能：“输入 `/<name>`，或者代理在任务合适时自动伸手去拿它。”
+- **触发边界。** 索引条目：“当……时达到此目的”。如果该技能与兄弟姐妹容易混淆，请添加另一半 - “对于 <X>，请使用 [<兄弟姐妹>](https://aihero.dev/skills-<sibling>)。”
 
-- **Invocation mode.** State whether you type it or the agent fires it. A user-invoked skill: "You invoke this by typing `/<name>` — the agent won't reach for it on its own." A model-invoked skill: "Type `/<name>`, or the agent reaches for it automatically when a task fits."
-- **Trigger boundary.** The index entry: "reach for this when …". Where the skill is confusable with a sibling, add the other half — "for <X> instead, use [<sibling>](https://aihero.dev/skills-<sibling>)."
+## 先决条件
 
-## Prerequisites
+可选——仅当技能需要某些东西才能发挥作用时才包括在内；否则完全省略标题。涵盖：写入的**工作空间**（像 `grill-with-docs` 这样的状态技能写入 `CONTEXT.md` 和 ADR；`teach` 构建整个目录 - 说明它写入的内容和位置），**之前的设置**（`triage`/`to-spec`/`to-tickets` 需要`setup-matt-pocock-skills` 配置了问题跟踪器），或 **特定于存储库的工具**。可以在任何地方运行的无状态技能没有任何先决条件 - 删除该部分。
 
-Optional — include only when the skill needs something in place to be functional; omit the heading entirely otherwise. Covers: a **workspace it writes into** (a stateful skill like `grill-with-docs` writes `CONTEXT.md` and ADRs; `teach` builds a whole directory — say what it writes and where), **prior setup** (`triage`/`to-spec`/`to-tickets` need `setup-matt-pocock-skills` to have configured an issue tracker), or **repo-specific tooling**. A stateless skill that runs anywhere has no prerequisites — drop the section.
+## <自由形式中间>
 
-## <free-form middle>
+在技能的“自己的词汇表”中，一到三个简短的部分，使其点击——选择适合该技能的任何标题：它运行的循环、它产生的工件、它制造的分叉、它杀死的一个反模式。没有规定的标题；技能对于一个人来说太多样化了。
 
-One to three short sections, in the skill's *own vocabulary*, that make it click — choose whatever headings fit the skill: the loop it runs, the artifact it produces, the fork it makes, the one anti-pattern it kills. There is no prescribed heading; the skills are too heterogeneous for one.
+唯一不可协商的：**表面技能的主导词/定义想法** - `tight`反馈循环，`deep module`，一次性代码回答问题，红绿。它会带来双重回报：读者了解该技能“是什么”，并了解他们稍后会想到的词以“达到”它。
 
-The single non-negotiable: **surface the skill's leading word / defining idea** — `tight` feedback loop, `deep module`, throwaway-code-answers-a-question, red-green. It pays off twice: the reader learns what the skill *is*, and learns the word they'll later think with to *reach for* it.
+## 它的工作如果
+选修的。一个简短的、可检查的可观察信号列表，告诉读者该技能实际上正在发挥作用——当它触发时他们应该看到什么，当它没有触发时他们应该缺席。当一项技能有清晰的说明时，将其包括在内（例如，`to-spec` 在不重新采访您的情况下进行写作；在痕迹中重新出现了一个主导词）；当信号模糊时省略标题。几颗子弹，不多了。
 
-## It's working if
+## 适合的地方
 
-Optional. A short, checkable list of the observable signals that tell the reader the skill is actually doing its job — what they should see when it fires, and by absence when it hasn't. Include it when a skill has crisp tells (e.g. `to-spec` writes without re-interviewing you; a leading word reappearing in the trace); omit the heading when the signals are vague. A few bullets, no more.
+始终存在。用一两句话将技能定位在系统中：
 
-## Where it fits
-
-Always present. Situate the skill in the system in a sentence or two:
-
-- **Role.** Name it: a **chain step** (`grill-with-docs → to-spec → to-tickets → implement → code-review`), a **run-once setup** (`setup-matt-pocock-skills`), **periodic maintenance** (`improve-codebase-architecture`, "every few days"), or a **reach-for-it-anytime standalone** (`diagnosing-bugs`, `prototype`, `handoff`). A standalone's map is one honest sentence — far better than omitting the section.
-- **Neighbours.** The one or two siblings that matter, each with a because-clause, linked absolutely.
-- **The map.** Point to [ask-matt](https://aihero.dev/skills-ask-matt), the router over the whole set, so this page stays a node and never has to redraw the graph.
+- **角色。** 将其命名为：**连锁步骤**（`grill-with-docs → to-spec → to-tickets → implement → code-review`）、**运行一次设置**（`setup-matt-pocock-skills`）、**定期维护**（`improve-codebase-architecture`、“每隔几天”）或**随时独立**（`diagnosing-bugs`、`prototype`、 `handoff`）。独立的地图是一个诚实的句子——比省略该部分要好得多。
+- **邻居。** 一两个重要的兄弟姐妹，每个人都有一个因为子句，绝对相连。
+- **地图。** 指向 [ask-matt](https://aihero.dev/skills-ask-matt)，整个集合上的路由器，因此此页面保留一个节点，永远不必重新绘制图形。
 
 </page-template>
 
-## Conventions
+## 惯例
 
-- Explain the **why**, not the process. The page orients and situates the skill; it never reproduces the `SKILL.md` steps or template dumps — a human choosing a tool does not need the runbook.
-- Use the skill's **leading words** (_seam_, _deep module_, _tracer bullet_) so the page and the skill speak one language.
-- Keep the page itself low-load. It is documentation *about* low-cognitive-load skills; furniture (spare headings, restated links) is the thing it is arguing against.
+- 解释**为什么**，而不是过程。页面定位和定位技能；它永远不会重现 `SKILL.md` 步骤或模板转储 - 选择工具的人不需要运行手册。
+- 使用技能的**引导词**（_seam_、_deep module_、_tracerBullet_），以便页面和技能使用一种语言。
+- 保持页面本身低负载。这是*关于*低认知负荷技能的文档；家具（备用标题、重述链接）是它所反对的东西。
 
-## Done when
+## 完成时间
 
-- The page exists at `docs/<bucket>/<name>.md`, and no stale page survives a rename or bucket move.
-- The Quickstart block and source link name the correct bucket and skill; the update line names the skill.
-- `## What it does` states the defining constraint, as plain prose rather than a labelled aside.
-- `## When to reach for it` states invocation mode and the trigger boundary.
-- `## Where it fits` names the role and links to `ask-matt`.
-- A prerequisite (workspace, prior setup, tooling) is stated where one exists, and the section is absent where none does.
-- The middle surfaces the leading word.
-- Every link is absolute, and every one resolves.
+- 该页面存在于 `docs/<bucket>/<name>.md`，并且没有过时页面能够在重命名或存储桶移动后幸存下来。
+- 快速入门块和源链接命名正确的存储桶和技能；更新行命名技能。
+- `## What it does` 陈述定义约束，作为简单的散文而不是标记的旁白。
+- `## When to reach for it` 说明调用模式和触发边界。
+- `## Where it fits` 命名角色并链接到 `ask-matt`。
+- 存在先决条件（工作空间、事先设置、工具）的地方进行说明，而没有的地方则不存在该部分。
+- 中间显示主导词。
+- 每个链接都是绝对的，并且每个链接都可以解决。

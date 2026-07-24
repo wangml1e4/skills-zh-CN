@@ -1,61 +1,60 @@
-# UI Prototype
+# 用户界面原型
 
-Generate **several radically different UI variations** on a single route, switchable from a floating bottom bar. The user flips between variants in the browser, picks one (or steals bits from each), then throws the rest away.
+在单个路线上生成 **几种完全不同的 UI 变体**，可从浮动底部栏进行切换。用户在浏览器中切换变体，选择一个（或从每个变体中窃取一些内容），然后扔掉其余的。
 
-If the question is about logic/state rather than what something looks like — wrong branch. Use [LOGIC.md](LOGIC.md).
+如果问题是关于逻辑/状态而不是某个东西看起来像什么——错误的分支。使用[LOGIC.md](LOGIC.md)。
 
-## When this is the right shape
+## 当这是正确的形状时
 
-- "What should this page look like?"
-- "I want to see a few options for this dashboard before committing."
-- "Try a different layout for the settings screen."
-- Any time the user would otherwise spend a day picking between three vague mockups in their head.
+- “这个页面应该是什么样子？”
+- “我想在提交之前查看此仪表板的一些选项。”
+- “尝试设置屏幕的不同布局。”
+- 任何时候用户都会花一天时间在脑海中的三个模糊模型之间进行选择。
 
-## Two sub-shapes — strongly prefer sub-shape A
+## 两个子形状——强烈推荐子形状 A
 
-A UI prototype is much easier to judge when it's **butting up against the rest of the app** — real header, real sidebar, real data, real density. A throwaway route on its own is a vacuum: every variant looks fine in isolation. Default to sub-shape A whenever there's a plausible existing page to host the variants. Only reach for sub-shape B if the prototype genuinely has no nearby home.
+当 UI 原型与应用程序的其余部分相对应时，它更容易判断——真实的标题、真实的侧边栏、真实的数据、真实的密度。一次性路线本身就是一个真空：每个变体单独看起来都很好。只要存在合理的现有页面来托管变体，就默认为子形状 A。仅当原型附近确实没有家时才使用子形状 B。
 
-### Sub-shape A — adjustment to an existing page (preferred)
+### 子形状 A — 对现有页面的调整（首选）
 
-The route already exists. Variants are rendered **on the same route**, gated by a `?variant=` URL search param. The existing data fetching, params, and auth all stay — only the rendering swaps. This is the default; pick it unless there's a specific reason not to.
+该路线已经存在。变体在**相同的路线**上呈现，由 `?variant=` URL 搜索参数控制。现有的数据获取、参数和身份验证都保留——只有渲染交换。这是默认值；除非有特定原因不选择，否则请选择它。
 
-If the prototype is for something that doesn't yet have a page but *would naturally live inside one* (a new section of the dashboard, a new card on the settings screen, a new step in an existing flow) — that's still sub-shape A. Mount the variants inside the host page.
+如果原型用于尚无页面但“自然会存在于页面内”的内容（仪表板的新部分、设置屏幕上的新卡、现有流程中的新步骤）——这仍然是子形状 A。将变体安装在主页内。
 
-### Sub-shape B — a new page (last resort)
+### 子形状 B — 新页面（最后的手段）
 
-Only use this when the thing being prototyped genuinely has no existing page to live inside — e.g. an entirely new top-level surface, or a flow that can't be embedded anywhere sensible.
+仅当正在原型化的东西确实没有现有页面可容纳时才使用此选项 - 例如一个全新的顶层表面，或者一个无法嵌入到任何合理位置的流。
 
-Create a **throwaway route** following whatever routing convention the project already uses — don't invent a new top-level structure. Name it so it's obviously a prototype (e.g. include the word `prototype` in the path or filename). Same `?variant=` pattern.
+按照项目已使用的任何路由约定创建**一次性路由** - 不要发明新的顶级结构。对其命名，使其显然是一个原型（例如，在路径或文件名中包含单词 `prototype`）。相同的 `?variant=` 图案。
 
-Before committing to sub-shape B, sanity-check: is there really no existing page this could be embedded in? An empty route hides design problems that a populated one would expose.
+在提交子形状 B 之前，请进行健全性检查：是否真的没有可以嵌入的现有页面？一条空的路线隐藏了一些设计问题，而有人居住的路线则会暴露这些问题。
 
-In both sub-shapes the floating bottom bar is identical.
+在两个子形状中，浮动底栏是相同的。
 
-## Process
+## 流程
 
-### 1. State the question and pick N
+### 1. 陈述问题并选择 N
+默认为 **3 个变体**。超过 5 个就不再完全不同，并开始成为噪音——仅限于此。
 
-Default to **3 variants**. More than 5 stops being radically different and starts being noise — cap there.
+在原型位置或文件顶部注释中用一行写下该计划：
 
-Write down the plan in one line, in the prototype's location or a top-of-file comment:
+> “设置页面的三种变体，可在现有的 `/settings` 路线上通过 `?variant=` 进行切换。”
 
-> "Three variants of the settings page, switchable via `?variant=`, on the existing `/settings` route."
+无论用户是否在这里进行反击，这都有效。
 
-This works whether the user is here to push back or not.
+### 2. 生成完全不同的变体
 
-### 2. Generate radically different variants
+起草每个变体。按住每一个以：
 
-Draft each variant. Hold each one to:
+- 页面的用途及其有权访问的数据。
+- 项目的组件库/样式系统（TailwindCSS、shadcn、MUI、纯 CSS 等）。
+- 清晰的导出组件名称，例如`VariantA`、`VariantB`、`VariantC`。
 
-- The page's purpose and the data it has access to.
-- The project's component library / styling system (TailwindCSS, shadcn, MUI, plain CSS, whatever).
-- A clear exported component name, e.g. `VariantA`, `VariantB`, `VariantC`.
+变体必须**结构上不同**——不同的布局、不同的信息层次、不同的主要可供性，而不仅仅是不同的颜色。三个稍微调整过的卡片网格不是 UI 原型，而是壁纸。如果两份草稿太相似，请重做一份并明确“不要使用卡片网格”指导。
 
-Variants must be **structurally different** — different layout, different information hierarchy, different primary affordance, not just different colours. Three slightly-tweaked card grids isn't a UI prototype, it's wallpaper. If two drafts come out too similar, redo one with explicit "do not use a card grid" guidance.
+### 3. 将它们连接在一起
 
-### 3. Wire them together
-
-Create a single switcher component on the route:
+在路由上创建单个切换器组件：
 
 ```tsx
 // pseudo-code — adapt to the project's framework
@@ -70,43 +69,42 @@ return (
 );
 ```
 
-For sub-shape A (existing page): keep all the existing data fetching above the switcher; only the rendered subtree changes per variant.
+对于子形状A（现有页面）：将所有现有数据的获取保留在切换器上方；每个变体仅渲染的子树发生变化。
 
-For sub-shape B (new page): the throwaway route under `/prototype/<name>` mounts the same switcher.
+对于子形状 B（新页面）：`/prototype/<name>` 下的一次性路线安装相同的切换器。
 
-### 4. Build the floating switcher
+### 4. 构建浮动切换器
 
-A small fixed-position bar at the bottom-centre of the screen with three pieces:
+屏幕底部中央有一个固定位置的小栏，由三部分组成：
 
-- **Left arrow** — cycles to the previous variant (wraps around).
-- **Variant label** — shows the current variant key and, if the variant exports a name, that name too. e.g. `B — Sidebar layout`.
-- **Right arrow** — cycles forward (wraps around).
+- **左箭头** — 循环到上一个变体（环绕）。
+- **变体标签** — 显示当前变体键，如果变体导出名称，则也显示该名称。例如`B — Sidebar layout`。
+- **右箭头** — 向前循环（环绕）。
 
-Behaviour:
+行为：
 
-- Clicking an arrow updates the URL search param (use the framework's router — `router.replace` on Next, `navigate` on React Router, etc) so the variant is shareable and reload-stable.
-- Keyboard: `←` and `→` arrow keys also cycle. Don't intercept arrow keys when an `<input>`, `<textarea>`, or `[contenteditable]` is focused.
-- Visually distinct from the page (e.g. high-contrast pill, subtle shadow) so it's obviously not part of the design being evaluated.
-- Hidden in production builds — gate on `process.env.NODE_ENV !== 'production'` or an equivalent check, so a stray prototype merge can't ship the bar to users.
+- 单击箭头更新 URL 搜索参数（在 Next 上使用框架的路由器 - `router.replace`，在 React Router 上使用 `navigate` 等），因此变体是可共享的并且重新加载稳定。
+- 键盘：`←` 和 `→` 箭头键也循环。当 `<input>`、`<textarea>` 或 `[contenteditable]` 聚焦时，不要拦截箭头键。
+- 视觉上与页面不同（例如高对比度药丸、微妙的阴影），因此它显然不属于正在评估的设计的一部分。
+- 隐藏在生产版本中 - `process.env.NODE_ENV !== 'production'` 上的门或等效检查，因此杂散原型合并无法将条形图发送给用户。
 
-Put the switcher in a single shared component so both sub-shapes can reuse it. Locate it wherever shared UI lives in the project.
+将切换器放在单个共享组件中，以便两个子形状都可以重用它。将其定位到项目中共享 UI 所在的位置。
 
-### 5. Hand it over
+### 5. 移交
+显示 URL（和 `?variant=` 键）。用户只要到达它就会翻阅它。有趣的反馈通常是**“我想要 B 的标题和 C 的侧边栏”** - 这就是他们想要的实际设计。
 
-Surface the URL (and the `?variant=` keys). The user will flip through whenever they get to it. The interesting feedback is usually **"I want the header from B with the sidebar from C"** — that's the actual design they want.
+### 6. 捕获答案并清理
 
-### 6. Capture the answer and clean up
+一旦某个变体获胜，请捕获答案（哪个变体以及原因），然后按照 [SKILL](SKILL.md) 描述的方式捕获原型。将获胜者折叠到真正的代码中，并将其余的移动到一次性分支，而不是主分支：
 
-Once a variant has won, capture the answer — which variant and why — then capture the prototype the way the [SKILL](SKILL.md) describes. Fold the winner into the real code and move the rest onto the throwaway branch, not into main:
+- **子形状 A** — 将获胜者折叠到现有页面中；从主要版本中删除丢失的变体和切换器。
+- **子形状 B** — 将获胜变体推广为真实路线；从主路由中删除一次性路由和切换器。
 
-- **Sub-shape A** — fold the winner into the existing page; drop the losing variants and the switcher from main.
-- **Sub-shape B** — promote the winning variant to a real route; drop the throwaway route and the switcher from main.
+全套变体是主要来源，因此它落在一次性分支上，而不是垃圾箱上——变体组件和留在主分支中的切换器会快速腐烂并迷惑下一个读者。
 
-The full set of variants is the primary source, so it lands on the throwaway branch, not the bin — variant components and the switcher left in the main branch rot fast and confuse the next reader.
+## 反模式
 
-## Anti-patterns
-
-- **Variants that differ only in colour or copy.** That's a tweak, not a prototype. Real variants disagree about structure.
-- **Sharing too much code between variants.** A shared `<Header>` is fine; a shared `<Layout>` defeats the point. Each variant should be free to throw out the layout.
-- **Wiring variants to real mutations.** Read-only prototypes are fine. If a variant needs to mutate, point it at a stub — the question is "what should this look like", not "does the backend work".
-- **Promoting the prototype directly to production.** The variant code was written under prototype constraints (no tests, minimal error handling). Rewrite it properly when you fold it in.
+- **仅在颜色或副本上有所不同的变体。**这是一个调整，而不是原型。真正的变体在结构上不一致。
+- **在变体之间共享太多代码。** 共享 `<Header>` 就可以了；共享的 `<Layout>` 就打败了这一点。每个变体都应该可以自由地抛弃布局。
+- **将变体连接到真正的突变。** 只读原型就可以了。如果一个变体需要变异，请将其指向一个存根 - 问题是“这应该是什么样子”，而不是“后端是否工作”。
+- **将原型直接推广到生产。** 变体代码是在原型约束下编写的（无测试，最少的错误处理）。当你折叠它时，正确地重写它。

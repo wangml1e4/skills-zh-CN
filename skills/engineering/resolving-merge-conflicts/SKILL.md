@@ -1,14 +1,13 @@
 ---
 name: resolving-merge-conflicts
-description: "Use when you need to resolve an in-progress git merge/rebase conflict."
+description: “当您需要解决正在进行的 git merge/rebase 冲突时使用。”
 ---
+1. **查看合并/变基的当前状态**。检查 git 历史记录和冲突文件。
 
-1. **See the current state** of the merge/rebase. Check git history, and the conflicting files.
+2. **找到每个冲突的主要来源**。深刻理解每次改变的原因以及初衷是什么。阅读提交消息，检查 PR，检查原始问题/票据。
 
-2. **Find the primary sources** for each conflict. Understand deeply why each change was made, and what the original intent was. Read the commit messages, check the PRs, check original issues/tickets.
+3. **解决每个问题。** 尽可能保留这两个意图。如果不兼容，请选择与合并既定目标相匹配的选项并记下权衡。 **不要**发明新行为。始终下定决心；从来没有`--abort`。
 
-3. **Resolve each hunk.** Preserve both intents where possible. Where incompatible, pick the one matching the merge's stated goal and note the trade-off. Do **not** invent new behaviour. Always resolve; never `--abort`.
+4. 发现项目的**自动检查**并运行它们 - 通常是类型检查，然后测试，然后格式化。修复合并损坏的所有内容。
 
-4. Discover the project's **automated checks** and run them — typically typecheck, then tests, then format. Fix anything the merge broke.
-
-5. **Finish the merge/rebase.** Stage everything and commit. If rebasing, continue the rebase process until all commits are rebased.
+5. **完成合并/变基。** 暂存所有内容并提交。如果进行变基，请继续变基过程，直到所有提交都变基。

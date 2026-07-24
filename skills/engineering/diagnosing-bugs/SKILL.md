@@ -1,134 +1,134 @@
 ---
 name: diagnosing-bugs
-description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
+description: 诊断硬缺陷和性能回退的循环。当用户说“诊断”或“调试这个”，或者报告某事物损坏、抛出异常、失败或变慢时使用。
 ---
 
-# Diagnosing Bugs
+# 诊断 Bug
 
-A discipline for hard bugs. Skip phases only when explicitly justified.
+针对疑难杂症的纪律。仅在明确有正当理由时才跳过阶段。
 
-When exploring the codebase, read `CONTEXT.md` (if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
+在探索代码库时，如果存在 `CONTEXT.md` 文件请阅读它以建立相关模块的清晰心智模型，并检查你涉及区域的 ADR（架构决策记录）。
 
-## Phase 1 — Build a feedback loop
+## 第一阶段 — 构建反馈循环
 
-**This is the skill.** Everything else is mechanical. If you have a **tight** pass/fail signal for the bug — one that goes red on _this_ bug — you will find the cause; bisection, hypothesis-testing, and instrumentation all just consume it. If you don't have one, no amount of staring at code will save you.
+**这是核心技能。** 其余部分都是机械性的工作。如果你针对该 Bug 拥有一个**紧密**的通过/失败信号——即在该 Bug 上能显示红色状态——你就能找到原因；二分法、假设检验和仪器化都只是消耗资源而已。如果没有这样的信号，无论盯着代码看多久都无济于事。
 
-Spend disproportionate effort here. **Be aggressive. Be creative. Refuse to give up.**
+在此处投入不成比例的努力。**要激进。要有创意。拒绝放弃。**
 
-### Ways to construct one — try them in roughly this order
+### 构建反馈循环的方法 — 按大致顺序尝试它们
 
-1. **Failing test** at whatever seam reaches the bug — unit, integration, e2e.
-2. **Curl / HTTP script** against a running dev server.
-3. **CLI invocation** with a fixture input, diffing stdout against a known-good snapshot.
-4. **Headless browser script** (Playwright / Puppeteer) — drives the UI, asserts on DOM/console/network.
-5. **Replay a captured trace.** Save a real network request / payload / event log to disk; replay it through the code path in isolation.
-6. **Throwaway harness.** Spin up a minimal subset of the system (one service, mocked deps) that exercises the bug code path with a single function call.
-7. **Property / fuzz loop.** If the bug is "sometimes wrong output", run 1000 random inputs and look for the failure mode.
-8. **Bisection harness.** If the bug appeared between two known states (commit, dataset, version), automate "boot at state X, check, repeat" so you can `git bisect run` it.
-9. **Differential loop.** Run the same input through old-version vs new-version (or two configs) and diff outputs.
-10. **HITL bash script.** Last resort. If a human must click, drive _them_ with `scripts/hitl-loop.template.sh` so the loop is still structured. Captured output feeds back to you.
+1. **失败的测试** —— 在能触及该 Bug 的任何接缝（seam）上：单元测试、集成测试或端到端测试。
+2. **Curl / HTTP 脚本** —— 针对正在运行的开发服务器执行操作。
+3. **CLI 调用** —— 使用 fixture 输入，并将 stdout 与已知良好的快照进行 diff 对比。
+4. **无头浏览器脚本**（Playwright / Puppeteer）—— 驱动 UI，对 DOM/控制台/network 进行断言。
+5. **重放捕获的追踪**。将真实的网络请求/payload/event log 保存到磁盘；在隔离的代码路径中重放它。
+6. **一次性测试框架**。启动系统的最小子集（一个服务、模拟依赖），通过单次函数调用来练习 Bug 代码路径。
+7. **属性/模糊循环**。如果 Bug 表现为“有时输出错误”，运行 1000 个随机输入并寻找失败模式。
+8. **二分法测试框架**。如果 Bug 出现在两个已知状态（提交、数据集、版本）之间，自动化执行“在状态 X 启动 -> 检查 -> 重复”的操作，以便你可以 `git bisect run` 它。
+9. **差异循环**。将相同输入通过旧版本与新版本（或两种配置）运行并 diff 输出结果。
+10. **人机交互 (HITL) Bash 脚本** —— 最后的手段。如果必须有人点击操作，使用 `scripts/hitl-loop.template.sh` 驱动他们，使循环仍然保持结构化。捕获的输出会反馈给你。
 
-Build the right feedback loop, and the bug is 90% fixed.
+构建正确的反馈循环后，Bug 就解决了 90%。
 
-### Tighten the loop
+### 收紧循环
 
-Treat the loop as a product. Once you have _a_ loop, **tighten** it:
+将循环视为一个产品。一旦你有了_某个_循环，**收紧**它：
 
-- Can I make it faster? (Cache setup, skip unrelated init, narrow the test scope.)
-- Can I make the signal sharper? (Assert on the specific symptom, not "didn't crash".)
-- Can I make it more deterministic? (Pin time, seed RNG, isolate filesystem, freeze network.)
+- 我能让它更快吗？（缓存设置、跳过不相关的初始化、缩小测试范围。）
+- 我能让信号更尖锐吗？（针对具体症状断言，而不是“没有崩溃”。）
+- 我能让它更具确定性吗？（固定时间、随机数生成器种子、隔离文件系统、冻结网络。）
 
-A 30-second flaky loop is barely better than no loop; a 2-second deterministic one is tight — a debugging superpower.
+一个耗时 30 秒的不稳定循环几乎等同于没有循环；而一个耗时 2 秒的确定型循环则非常紧密——这是调试者的超能力。
 
-### Non-deterministic bugs
+### 非确定性 Bug
 
-The goal is not a clean repro but a **higher reproduction rate**. Loop the trigger 100×, parallelise, add stress, narrow timing windows, inject sleeps. A 50%-flake bug is debuggable; 1% is not — keep raising the rate until it's debuggable.
+目标不是获得完美的复现，而是**更高的复现率**。对触发条件进行 100× 循环、并行化、增加压力、缩小时间窗口、注入睡眠。50% 不稳定的 Bug 是可以调试的；1% 则不行——不断提高复现率直到可以调试为止。
 
-### When you genuinely cannot build a loop
+### 当你确实无法构建循环时
 
-Stop and say so explicitly. List what you tried. Ask the user for: (a) access to whatever environment reproduces it, (b) a captured artifact (HAR file, log dump, core dump, screen recording with timestamps), or (c) permission to add temporary production instrumentation. Do **not** proceed to hypothesise without a loop.
+停下来并明确说明这一点。列出你尝试过的方法。向用户询问：(a) 能够复现该问题的环境访问权限，(b) 捕获的工件（HAR 文件、日志转储、核心转储、带时间戳的屏幕录制），或 (c) 添加临时生产仪器化的许可。**在没有循环的情况下不要继续进行假设**。
 
-### Completion criterion — a tight loop that goes red
+### 完成标准 — 一个能变红的紧密循环
 
-Phase 1 is done when the loop is **tight** and **red-capable**: you can name **one command** — a script path, a test invocation, a curl — that you have **already run at least once** (paste the invocation and its output), and that is:
+当循环**紧密**且具备**红色能力**时，第一阶段才算完成：你可以命名**一条命令**——脚本路径、测试调用或 curl——你已**至少运行过一次**（粘贴该调用及其输出），并且它满足以下条件：
 
-- [ ] **Red-capable** — it drives the actual bug code path and asserts the **user's exact symptom**, so it can go red on this bug and green once fixed. Not "runs without erroring" — it must be able to _catch this specific bug_.
-- [ ] **Deterministic** — same verdict every run (flaky bugs: a pinned, high reproduction rate, per above).
-- [ ] **Fast** — seconds, not minutes.
-- [ ] **Agent-runnable** — you can run it unattended; a human in the loop only via `scripts/hitl-loop.template.sh`.
+- [ ] **具备红色能力** —— 它能驱动实际的 Bug 代码路径并对断言用户的**确切症状**，因此能在当前 Bug 上变红并在修复后变绿。不是“无错误地运行”——它必须能够_捕获这个特定的 Bug_。
+- [ ] **确定性** —— 每次运行的结果一致（对于不稳定的 Bug：如上所述，固定高复现率）。
+- [ ] **快速** —— 耗时以秒计，而非分钟。
+- [ ] **可代理运行** —— 你可以无人值守地运行它；仅在 `scripts/hitl-loop.template.sh` 中通过人机交互介入。
 
-If you catch yourself reading code to build a theory before this command exists, **stop — jumping straight to a hypothesis is the exact failure this skill prevents.** No red-capable command, no Phase 2.
+如果你发现自己在这条命令存在之前就阅读代码来构建理论，请**停止——直接跳到假设正是该技能旨在防止的失败**。没有具备红色能力的命令，就没有第二阶段。
 
-## Phase 2 — Reproduce + minimise
+## 第二阶段 — 复现 + 最小化
 
-Run the loop. Watch it go red — the bug appears.
+运行循环。看着它变红 —— Bug 出现了。
 
-Confirm:
+确认：
 
-- [ ] The loop produces the failure mode the **user** described — not a different failure that happens to be nearby. Wrong bug = wrong fix.
-- [ ] The failure is reproducible across multiple runs (or, for non-deterministic bugs, reproducible at a high enough rate to debug against).
-- [ ] You have captured the exact symptom (error message, wrong output, slow timing) so later phases can verify the fix actually addresses it.
+- [ ] 循环产生了用户描述的故障模式 —— 而不是附近发生的不同故障。错误的 Bug = 错误的修复。
+- [ ] 失败在多次运行中可复现（或者，对于非确定性 Bug，以足够高的速率复现以便调试）。
+- [ ] 你已捕获确切的症状（错误消息、错误输出、慢速时序），以便后续阶段验证修复是否真正解决了问题。
 
-### Minimise
+### 最小化
 
-Once it's red, shrink the repro to the **smallest scenario that still goes red**. Cut inputs, callers, config, data, and steps **one at a time**, re-running the loop after each cut — keep only what's load-bearing for the failure.
+一旦变红，将复现场景缩小到**仍然能变红的最小情况**。逐个裁剪输入、调用方、配置、数据和步骤 —— 每次裁剪后重新运行循环 —— 仅保留对失败负有负载的关键元素。
 
-Why bother: a minimal repro shrinks the hypothesis space in Phase 3 (fewer moving parts left to suspect) and becomes the clean regression test in Phase 5.
+为什么要这样做：最小的复现场景会在第三阶段缩小假设空间（减少需要怀疑的活动部件），并成为第五阶段的干净回归测试用例。
 
-Done when **every remaining element is load-bearing** — removing any one of them makes the loop go green.
+当**所有剩余元素都是关键负载**时完成 —— 移除其中任何一个都会使循环变绿。
 
-Do not proceed until you have reproduced **and** minimised.
+在同时复现并最小化之前不要继续前进。
 
-## Phase 3 — Hypothesise
+## 第三阶段 — 提出假设
 
-Generate **3–5 ranked hypotheses** before testing any of them. Single-hypothesis generation anchors on the first plausible idea.
+在测试任何假设之前生成 **3–5 个排序后的假设**。单一假设的生成会锚定第一个合理的想法。
 
-Each hypothesis must be **falsifiable**: state the prediction it makes.
+每个假设必须是**可证伪的**：陈述它所做出的预测。
 
-> Format: "If <X> is the cause, then <changing Y> will make the bug disappear / <changing Z> will make it worse."
+> 格式：“如果 <X> 是原因，那么 <改变 Y> 会使 Bug 消失 / <改变 Z> 会使它恶化。”
 
-If you cannot state the prediction, the hypothesis is a vibe — discard or sharpen it.
+如果你无法陈述预测，该假设只是感觉 —— 丢弃或使其更尖锐。
 
-**Show the ranked list to the user before testing.** They often have domain knowledge that re-ranks instantly ("we just deployed a change to #3"), or know hypotheses they've already ruled out. Cheap checkpoint, big time saver. Don't block on it — proceed with your ranking if the user is AFK.
+**在测试之前向用户展示排序列表。** 他们通常拥有领域知识可以立即重新排序（“我们刚刚部署了对 #3 的更改”），或者知道他们已经排除过的假设。这是一个廉价的检查点，能节省大量时间。如果用户不在座位上 (AFK)，不要阻塞 —— 继续你的排名。
 
-## Phase 4 — Instrument
+## 第四阶段 — 仪器化/调试
 
-Each probe must map to a specific prediction from Phase 3. **Change one variable at a time.**
+每个探测必须对应第三阶段的特定预测。**一次只改变一个变量**。
 
-Tool preference:
+工具偏好：
 
-1. **Debugger / REPL inspection** if the env supports it. One breakpoint beats ten logs.
-2. **Targeted logs** at the boundaries that distinguish hypotheses.
-3. Never "log everything and grep".
+1. **调试器 / REPL 检查**（如果环境支持）。一个断点胜过十个日志。
+2. **针对性日志** —— 在区分假设的边界处添加。
+3. 永远不要“记录所有内容并 grep”。
 
-**Tag every debug log** with a unique prefix, e.g. `[DEBUG-a4f2]`. Cleanup at the end becomes a single grep. Untagged logs survive; tagged logs die.
+**为每个调试日志标记唯一的前缀**，例如 `[DEBUG-a4f2]`。结束时的清理只需一次 grep。未标记的日志会留存；带标记的日志会被清除。
 
-**Perf branch.** For performance regressions, logs are usually wrong. Instead: establish a baseline measurement (timing harness, `performance.now()`, profiler, query plan), then bisect. Measure first, fix second.
+**性能分支。** 对于性能回归问题，日志通常是错误的。相反：建立基线测量（时序框架、`performance.now()`、分析器、查询计划），然后进行二分法。先测量，后修复。
 
-## Phase 5 — Fix + regression test
+## 第五阶段 — 修复 + 回归测试
 
-Write the regression test **before the fix** — but only if there is a **correct seam** for it.
+在修复之前编写回归测试 —— 但仅当存在**正确的接缝**时。
 
-A correct seam is one where the test exercises the **real bug pattern** as it occurs at the call site. If the only available seam is too shallow (single-caller test when the bug needs multiple callers, unit test that can't replicate the chain that triggered the bug), a regression test there gives false confidence.
+正确的接缝是指测试在该调用站点练习了实际发生的 **真实 Bug 模式**。如果唯一可用的接缝太浅（例如：Bug 需要多个调用方而只有单个调用方的测试，或者无法复制触发该 Bug 的链路的单元测试），在此处的回归测试会给予虚假的信心。
 
-**If no correct seam exists, that itself is the finding.** Note it. The codebase architecture is preventing the bug from being locked down. Flag this for the next phase.
+**如果没有正确的接缝存在，这本身就是发现。** 记录下来。代码库架构正在阻止锁定该 Bug。将此标记为下一阶段的内容。
 
-If a correct seam exists:
+如果存在正确的接缝：
 
-1. Turn the minimised repro into a failing test at that seam.
-2. Watch it fail.
-3. Apply the fix.
-4. Watch it pass.
-5. Re-run the Phase 1 feedback loop against the original (un-minimised) scenario.
+1. 将该最小化的复现场景转换为在该接缝上的失败测试。
+2. 看着它失败。
+3. 应用修复。
+4. 看着它通过。
+5. 针对原始（未最小化）的场景重新运行第一阶段反馈循环。
 
-## Phase 6 — Cleanup + post-mortem
+## 第六阶段 — 清理 + 事后分析
 
-Required before declaring done:
+在宣布完成之前必须执行：
 
-- [ ] Original repro no longer reproduces (re-run the Phase 1 loop)
-- [ ] Regression test passes (or absence of seam is documented)
-- [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
-- [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
-- [ ] The hypothesis that turned out correct is stated in the commit / PR message — so the next debugger learns
+- [ ] 原始复现不再能复现（重新运行第一阶段循环）
+- [ ] 回归测试通过（或记录接缝缺失的情况）
+- [ ] 移除所有 `[DEBUG-...]` 仪器化代码（使用 `grep` 搜索此前缀）
+- [ ] 删除一次性原型（或移至明显标记的调试位置）
+- [ ] 在提交/PR 消息中陈述被证明正确的假设 —— 以便下一个调试者学习
 
-**Then ask: what would have prevented this bug?** If the answer involves architectural change (no good test seam, tangled callers, hidden coupling) hand off to the `/improve-codebase-architecture` skill with the specifics. Make the recommendation **after** the fix is in, not before — you have more information now than when you started.
+**然后问：什么本可以防止这个 Bug？** 如果答案涉及架构变更（没有好的测试接缝、调用方纠缠、隐藏耦合），则与 `/improve-codebase-architecture` 技能交接具体细节。在修复之后提出建议，而不是之前——你现在拥有的信息比开始时更多。

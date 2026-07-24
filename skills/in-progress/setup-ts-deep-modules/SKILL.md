@@ -1,102 +1,99 @@
 ---
 name: setup-ts-deep-modules
-description: Wire dependency-cruiser into a TypeScript repo so each package is a deep module — implementation hidden in subfolders, reachable only through its entry-point files. User-invoked.
+description: 将 dependency-cruiser 连接到 TypeScript 存储库中，以便每个包都是一个深层模块 - 实现隐藏在子文件夹中，只能通过其入口点文件访问。用户调用。
 disable-model-invocation: true
 ---
+# 设置 TS 深度模块
 
-# Setup TS Deep Modules
+使此存储库中的每个包成为**深层模块**：小界面背后有很多行为。包的公共表面是它的**入口点**（包根目录中的文件），并且其子文件夹中的所有内容都是隐藏的。该技能安装 [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) 和使入口点成为唯一入口的规则，然后证明规则的有效性。
 
-Make every package in this repo a **deep module**: a lot of behaviour behind a small interface. A package's public surface is its **entry points** — the files at the package root — and everything in its subfolders is hidden. This skill installs [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) and the rules that make the entry points the only way in, then proves the rules bite.
+对于词汇（深度模块、接口、接缝、深度），运行 `/codebase-design` 技能 - 始终使用其语言。
 
-For the vocabulary (deep module, interface, seam, depth), run the `/codebase-design` skill — use its language throughout.
-
-## The shape this enforces
+## 强制执行的形状
 
 ```
 src/packages/
   <name>/
-    index.ts        ← an entry point (public). Import this from outside.
-    client.ts       ← another entry point. Packages may expose SEVERAL.
-    lib/            ← implementation: hidden from outside, free to import each other.
-    tests/          ← co-located tests + fixtures (a subfolder, so private).
+    index.ts        ← 一个入口点（公开）；从外部导入它。
+    client.ts       ← 另一个入口点；包可以公开多个入口点。
+    lib/            ← 实现：对外隐藏，内部文件可互相导入。
+    tests/          ← 就近放置的测试和夹具（位于子文件夹，故为私有）。
 ```
 
-The public surface is the package's **root files** — not one designated `index.ts`. By convention implementation lives in `lib/` and tests in `tests/`, giving every package the same two-folder shape. The rule itself is general, though: *anything* in *any* subfolder is private, so you never extend the config to add a folder.
+公共表面是包的 **根文件** — 不是指定的 `index.ts`。按照惯例，实现在 `lib/` 中进行，测试在 `tests/` 中进行，为每个包提供相同的两文件夹形状。不过，规则本身是通用的：*任何*子文件夹中的*任何内容都是私有的，因此您永远不会扩展配置来添加文件夹。
 
-Four rules, all `error`:
+四个规则，都是 `error`：
 
-1. **Entry-point boundary** — code outside a package (app code or another package) may import only that package's entry points (its root files), never anything in its subfolders.
-2. **Intra-package freedom** — a package's own files import each other freely.
-3. **Tests through the entry points** — files under `<pkg>/tests/` may import any package's entry points and their own `tests/` fixtures, but never any package's subfolder internals (not even their own). Integration tests across packages are fine; deep imports are not.
-4. **No cycles** — no dependency cycles.
+1. **入口点边界** - 包外部的代码（应用程序代码或另一个包）只能导入该包的入口点（其根文件），而不能导入其子文件夹中的任何内容。
+2. **包内自由** — 包自己的文件可以自由地相互导入。
+3. **通过入口点进行测试** - `<pkg>/tests/` 下的文件可以导入任何包的入口点及其自己的 `tests/` 固定装置，但决不能导入任何包的子文件夹内部（甚至不是它们自己的）。跨包的集成测试很好；深度导入则不然。
+4. **无循环** — 无依赖循环。
 
-**Entry points, not a barrel.** Because the public surface is *every* root file, a package can expose several small entry points (`index.ts`, `client.ts`, `server.ts`) instead of funnelling everything through one giant `index.ts`. Barrel files that re-export a whole subtree are discouraged — keep entry points small and hide implementation in subfolders.
+**入口点，而不是桶。** 因为公共表面是*每个*根文件，所以包可以公开几个小的入口点（`index.ts`、`client.ts`、`server.ts`），而不是通过一个巨大的 `index.ts` 汇集所有内容。不鼓励重新导出整个子树的桶文件 - 保持较小的入口点并隐藏子文件夹中的实现。
 
-Layering (which packages may depend on which) is a *different* concern and is left as a commented stub in the config for this repo to fill in.
+分层（哪些包可能依赖于哪个包）是一个“不同的”问题，并作为配置中的注释存根保留在该存储库中以供填写。
 
-## Steps
+## 步骤
 
-### 1. Detect the environment
+### 1.检测环境
 
-- **Package manager** — `pnpm-lock.yaml` → pnpm, `yarn.lock` → yarn, `bun.lockb` → bun, else npm. Use it for every command below (`pnpm`/`yarn`/`npm run`/`bunx`).
-- **Packages root** — if `src/` exists use `src/packages`, else `packages`. Confirm the choice with the user if the repo already has a different obvious convention.
-- **Existing config** — check for a `.dependency-cruiser.*` file. If one exists, do **not** overwrite it: merge the four rules and the options in, and tell the user what you added.
+- **包管理器** — `pnpm-lock.yaml` → pnpm，`yarn.lock` → 纱线，`bun.lockb` → 包子，否则 npm。将其用于以下每个命令 (`pnpm`/`yarn`/`npm run`/`bunx`)。
+- **包根目录** — 如果 `src/` 存在，则使用 `src/packages`，否则使用 `packages`。如果存储库已经有不同的明显约定，请与用户确认选择。
+- **现有配置** — 检查 `.dependency-cruiser.*` 文件。如果存在，请不要覆盖它：合并四个规则和选项，并告诉用户您添加了什么。
+**完成时间：** 包管理器、包根目录和现有配置状态都是已知的。
 
-**Done when:** package manager, packages root, and existing-config status are all known.
+### 2.安装dependency-cruiser
 
-### 2. Install dependency-cruiser
+使用检测到的包管理器将 `dependency-cruiser` 安装为 devDependency。
 
-Install `dependency-cruiser` as a devDependency with the detected package manager.
+**完成时间：** `dependency-cruiser` 位于 `devDependencies`。
 
-**Done when:** `dependency-cruiser` is in `devDependencies`.
+### 3.编写配置
 
-### 3. Write the config
+将 [`dependency-cruiser.config.cjs`](./dependency-cruiser.config.cjs) 作为 `.dependency-cruiser.cjs` 复制到存储库根目录。将 `PACKAGES_ROOT` 设置为步骤 1 中检测到的根。规则是基于路径深度且与扩展无关的，因此不需要调整其他任何内容。
 
-Copy [`dependency-cruiser.config.cjs`](./dependency-cruiser.config.cjs) to the repo root as `.dependency-cruiser.cjs`. Set `PACKAGES_ROOT` to the root detected in step 1. The rules are path-depth based and extension-agnostic, so nothing else needs adapting.
+**完成时间：** `.dependency-cruiser.cjs` 与正确的 `PACKAGES_ROOT` 一起存在，并且存在四个禁止规则。
 
-**Done when:** `.dependency-cruiser.cjs` exists with the correct `PACKAGES_ROOT`, and the four forbidden rules are present.
+### 4. 将其连接到支票中
 
-### 4. Wire it into the checks
+- 添加 `lint:boundaries` 脚本：`depcruise <packages-root>`（或 `depcruise src`）。
+- 将其折叠到存储库的伞式检查命令中 - 已经运行类型检查的命令（例如 `check` / `ci` / `validate` 脚本）。 **不要**触摸 `tsconfig` 或添加路径别名。
+- 如果没有伞式脚本，请添加 `lint:boundaries` 并告诉用户将其包含在 CI 中。
 
-- Add a `lint:boundaries` script: `depcruise <packages-root>` (or `depcruise src`).
-- Fold it into the repo's umbrella check command — the one that already runs typecheck (e.g. a `check` / `ci` / `validate` script). Do **not** touch `tsconfig` or add path aliases.
-- If there is no umbrella script, add `lint:boundaries` and tell the user to include it in CI.
+**完成时间：** `lint:boundaries` 存在并作为与类型检查相同的命令的一部分运行。
 
-**Done when:** `lint:boundaries` exists and runs as part of the same command as typecheck.
+### 5. 搭建示例包
 
-### 5. Scaffold the example package
+创建一个提交的 `<packages-root>/example/` 作为复制模板：
 
-Create a committed `<packages-root>/example/` as a copy-me template:
+- `index.ts` — 入口点。导出一个委托给内部文件的函数（因此该包明显*深*，而不是传递）。
+- `lib/impl.ts` — **子文件夹**中的内部文件，由 `index.ts` 导入，无法从外部访问。
+- `tests/example.test.ts` — **仅** `../index`（入口点），并对公共函数进行断言。
 
-- `index.ts` — an entry point. Export one function that delegates to an internal file (so the package is visibly *deep*, not a pass-through).
-- `lib/impl.ts` — an internal file in a **subfolder**, imported by `index.ts`, not reachable from outside.
-- `tests/example.test.ts` — imports **only** `../index` (an entry point), and asserts against the public function.
+告诉用户这是要复制或删除的入门模板。
 
-Tell the user this is a starter template to copy or delete.
+**完成时间：** 示例包存在，通过根入口点公开其行为，并将 `impl` 隐藏在子文件夹中。
 
-**Done when:** the example package exists, exposes its behaviour through a root entry point, and hides `impl` in a subfolder.
+### 6. 证明规则的有效性
 
-### 6. Prove the rules bite
+这是整个技能的完成标准——不因违规而失败的配置是毫无价值的。
 
-This is the completion criterion for the whole skill — a config that doesn't fail on a violation is worthless.
+1. 运行 `lint:boundaries`。它必须在干净的示例上**通过**。
+2. 暂时添加对 `tests/example.test.ts` 的深度导入（例如 `import { thing } from "../lib/impl"`）。再次运行 `lint:boundaries` — `tests-through-entrypoints` 一定会**失败**。
+3. 恢复深度导入。再运行一次——它必须**通过**。
 
-1. Run `lint:boundaries`. It must **pass** on the clean example.
-2. Temporarily add a deep import to `tests/example.test.ts` (e.g. `import { thing } from "../lib/impl"`). Run `lint:boundaries` again — it must **fail** with `tests-through-entrypoints`.
-3. Revert the deep import. Run once more — it must **pass**.
+**完成时间：**您观察到一次通过，然后深度导入失败，然后再次通过。如果步骤 2 没有失败，则规则未正确连接 - 在完成之前修复。
 
-**Done when:** you have observed a pass, then a fail on the deep import, then a pass again. If step 2 does not fail, the rules are not wired correctly — fix before finishing.
+### 7. 记录约定
+**在包文件夹** (`<packages-root>/README.md`) 中编写一个 `README.md` - 在它所管理的包旁边 - 涵盖：`src/packages/<name>/` 布局（根目录的入口点，用于实现的 `lib/`，用于测试的 `tests/`），“仅通过包的入口点（其根文件）导入”，以及如何运行 `lint:boundaries`。 **明确阻止桶文件** — 公开几个小入口点，而不是通过一个索引重新导出整个子树。将其保留在“复制我”片段中，并在每个段落中加上四个规则。
 
-### 7. Document the convention
+然后从存储库的代理指令文件中向其添加一个**上下文指针** - 如果存在则为 `CLAUDE.md`，否则为 `AGENTS.md`（如果都不存在则创建 `AGENTS.md`）。一行就足够了，例如“包是深层模块；在新增或导入包前，请阅读 `<packages-root>/README.md`。”这能让智能体发现边界规则，而不是被它绊倒。
 
-Write a `README.md` **in the packages folder** (`<packages-root>/README.md`) — next to the packages it governs — covering: the `src/packages/<name>/` layout (entry points at the root, `lib/` for implementation, `tests/` for tests), "import only through a package's entry points (its root files)", and how to run `lint:boundaries`. **Discourage barrel files** explicitly — expose several small entry points instead of re-exporting a whole subtree through one index. Keep it to the copy-me snippet plus the four rules in one paragraph each.
+**完成时间：** `<packages-root>/README.md` 存在并阻止桶，并且存储库的 `CLAUDE.md`/`AGENTS.md` 链接到它。
 
-Then add a **context pointer** to it from the repo's agent-instructions file — `CLAUDE.md` if present, else `AGENTS.md` (create `AGENTS.md` if neither exists). One line is enough, e.g. `Packages are deep modules — see [src/packages/README.md](./src/packages/README.md) before adding or importing one.` This is what makes an agent discover the boundary rule instead of tripping over it.
+## 注释
 
-**Done when:** `<packages-root>/README.md` exists and discourages barrels, and the repo's `CLAUDE.md`/`AGENTS.md` links to it.
-
-## Notes
-
-- The config's `$1` back-references (dependency-cruiser's group matching) are what let a package reach its own internals while outsiders can't — don't flatten them into separate per-package rules.
-- Public vs private is decided by **depth**: a package's root files are entry points; anything in a subfolder is private. The conventional subfolders are `lib/` (implementation) and `tests/`, but the rule doesn't hardcode them — any subfolder is private, so a new folder never needs a config change. Adding an entry point is just adding a root file — no barrel.
-- Packages are **flat**: one tier of immediate children under the root. A package's internals may nest as deep as you like; a package may not contain another package.
-- Use `.cjs` (not `.js`) so the config's `module.exports` works even in `"type": "module"` repos.
+- 配置的 `$1` 反向引用（依赖巡洋舰的组匹配）可以让包到达其自己的内部，而外部人员则不能 - 不要将它们扁平化为单独的每个包规则。
+- 公共与私有由**深度**决定：包的根文件是入口点；子文件夹中的任何内容都是私有的。传统的子文件夹是 `lib/`（实现）和 `tests/`，但规则不会对它们进行硬编码 - 任何子文件夹都是私有的，因此新文件夹永远不需要更改配置。添加入口点只是添加根文件——没有桶。
+- 包是**扁平**：根目录下的一层直接子级。包的内部可以嵌套任意深的深度；一个包不能包含另一个包。
+- 使用 `.cjs` （不是 `.js`），因此配置的 `module.exports` 即使在 `"type": "module"` 存储库中也能工作。

@@ -1,94 +1,93 @@
 ---
 name: design-an-interface
-description: Generate multiple radically different interface designs for a module using parallel sub-agents. Use when user wants to design an API, explore interface options, compare module shapes, or mentions "design it twice".
+description: 使用并行子代理为模块生成多个完全不同的界面设计。当用户想要设计 API、探索界面选项、比较模块形状或提到“设计两次”时使用。
 ---
+# 设计一个界面
 
-# Design an Interface
+基于《软件设计哲学》中的“两次设计”：你的第一个想法不太可能是最好的。生成多个完全不同的设计，然后进行比较。
 
-Based on "Design It Twice" from "A Philosophy of Software Design": your first idea is unlikely to be the best. Generate multiple radically different designs, then compare.
+## 工作流程
 
-## Workflow
+### 1. 收集需求
 
-### 1. Gather Requirements
+设计之前，先了解：
 
-Before designing, understand:
+- [ ] 该模块解决什么问题？
+- [ ] 来电者是谁？ （其他模块、外部用户、测试）
+- [ ] 有哪些关键操作？
+- [ ] 有什么限制吗？ （性能、兼容性、现有模式）
+- [ ] 什么应该隐藏在里面，什么应该暴露？
 
-- [ ] What problem does this module solve?
-- [ ] Who are the callers? (other modules, external users, tests)
-- [ ] What are the key operations?
-- [ ] Any constraints? (performance, compatibility, existing patterns)
-- [ ] What should be hidden inside vs exposed?
+问：“这个模块需要做什么？谁会使用它？”
 
-Ask: "What does this module need to do? Who will use it?"
+### 2. 生成设计（并行子代理）
 
-### 2. Generate Designs (Parallel Sub-Agents)
-
-Spawn 3+ sub-agents simultaneously using Task tool. Each must produce a **radically different** approach.
+使用任务工具同时生成 3 个以上子代理。每个人都必须产生一种**完全不同的**方法。
 
 ```
-Prompt template for each sub-agent:
+每个子代理的提示模板：
 
-Design an interface for: [module description]
+为以下内容设计一个界面：[模块描述]
 
-Requirements: [gathered requirements]
+要求：[收集的需求]
 
-Constraints for this design: [assign a different constraint to each agent]
-- Agent 1: "Minimize method count - aim for 1-3 methods max"
-- Agent 2: "Maximize flexibility - support many use cases"
-- Agent 3: "Optimize for the most common case"
-- Agent 4: "Take inspiration from [specific paradigm/library]"
+此设计的约束条件：[为每个代理分配不同的约束条件]
+- 代理 1：“最小化方法数量，最多 1–3 个方法”
+- 代理 2：“最大化灵活性，支持多种用例”
+- 代理 3：“针对最常见的情形优化”
+- 代理 4：“从[特定范式/库]中获取灵感”
 
-Output format:
-1. Interface signature (types/methods)
-2. Usage example (how caller uses it)
-3. What this design hides internally
-4. Trade-offs of this approach
+输出格式：
+1. 接口签名（类型/方法）
+2. 使用示例（调用方如何使用它）
+3. 此设计在内部隐藏了什么
+4. 此方案的权衡
 ```
 
-### 3. Present Designs
+### 3. 展示设计
 
-Show each design with:
+显示每个设计：
 
-1. **Interface signature** - types, methods, params
-2. **Usage examples** - how callers actually use it in practice
-3. **What it hides** - complexity kept internal
+1. **接口签名** - 类型、方法、参数
+2. **使用示例** - 调用者如何在实践中实际使用它
+3. **它隐藏了什么** - 复杂性保持在内部
 
-Present designs sequentially so user can absorb each approach before comparison.
+按顺序呈现设计，以便用户可以在比较之前吸收每种方法。
 
-### 4. Compare Designs
+### 4. 比较设计
 
-After showing all designs, compare them on:
+显示所有设计后，将它们进行比较：
 
-- **Interface simplicity**: fewer methods, simpler params
-- **General-purpose vs specialized**: flexibility vs focus
-- **Implementation efficiency**: does shape allow efficient internals?
-- **Depth**: small interface hiding significant complexity (good) vs large interface with thin implementation (bad)
-- **Ease of correct use** vs **ease of misuse**
+- **接口简单**：方法更少，参数更简单
+- **通用与专用**：灵活性与专注
+- **实施效率**：形状是否允许高效的内部结构？
+- **深度**：隐藏显着复杂性的小接口（好）与实施薄弱的大接口（坏）
+- **正确使用的难易程度** vs **误用的难易程度**
 
-Discuss trade-offs in prose, not tables. Highlight where designs diverge most.
+用散文而不是表格来讨论权衡。突出显示设计差异最大的地方。
 
-### 5. Synthesize
+### 5. 综合
 
-Often the best design combines insights from multiple options. Ask:
+通常，最好的设计结合了多种选择的见解。问：
 
-- "Which design best fits your primary use case?"
-- "Any elements from other designs worth incorporating?"
+- “哪种设计最适合您的主要用例？”
+- “其他设计中有哪些值得融入的元素？”
 
-## Evaluation Criteria
+## 评价标准
 
-From "A Philosophy of Software Design":
+摘自《软件设计哲学》：
 
-**Interface simplicity**: Fewer methods, simpler params = easier to learn and use correctly.
+**界面简单**：更少的方法，更简单的参数=更容易学习和正确使用。
 
-**General-purpose**: Can handle future use cases without changes. But beware over-generalization.
+**通用**：无需更改即可处理未来的用例。但要注意过度概括。
 
-**Implementation efficiency**: Does interface shape allow efficient implementation? Or force awkward internals?
+**实施效率**：接口形状是否允许高效实施？或者强迫尴尬的内部？
 
-**Depth**: Small interface hiding significant complexity = deep module (good). Large interface with thin implementation = shallow module (avoid).
+**深度**：隐藏显着复杂性的小接口=深度模块（好）。大接口与薄实现=浅模块（避免）。
 
-## Anti-Patterns
+## 反模式
 
-- Don't let sub-agents produce similar designs - enforce radical difference
-- Don't skip comparison - the value is in contrast
-- Don't implement - this is purely about interface shape
-- Don't evaluate based on implementation effort
+- 不要让子代理产生类似的设计 - 强制执行根本差异
+- 不要跳过比较——价值是对比
+- 不要实现 - 这纯粹是关于界面形状
+- 不要根据实施工作进行评估
