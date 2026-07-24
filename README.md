@@ -1,5 +1,7 @@
 # 中文 Agent Skills
 
+![AI Skills for Real Engineers](./assets/ai-skills-for-real-engineers.png)
+
 面向中文用户的 Agent Skills 技能库：用更清晰的流程帮助你规划工作、编写代码、学习新知识，以及构建自己的 Skill。
 
 这是基于 [Matt Pocock 的 skills](https://github.com/mattpocock/skills) 维护的非官方中文本地化版本。自然语言、输出模板和界面元数据使用中文；目录名、技能名、命令、代码块和 URL 保持兼容，以便可继续使用现有工具链。
