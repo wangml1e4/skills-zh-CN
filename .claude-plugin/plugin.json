@@ -1,12 +1,12 @@
 {
-  "name": "skills-zh-cn",
+  "name": "matt-pocock-skills-cn",
   "version": "1.2.0",
-  "description": "面向中文用户的 Agent Skills 技能库：写 Skill、工程实践、学习与日常工作流。",
+  "description": "matt-pocock-skills—CN：写 Skill、工程实践、学习与日常工作流。",
   "author": {
     "name": "Skills 中文社区",
     "url": "https://github.com/wangml1e4"
   },
-  "homepage": "https://github.com/wangml1e4/skills-zh-CN",
+  "homepage": "https://github.com/wangml1e4/matt-pocock-skills-CN",
   "license": "MIT",
   "keywords": [
     "中文",

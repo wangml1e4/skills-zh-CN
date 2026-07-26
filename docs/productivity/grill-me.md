@@ -1,7 +1,7 @@
 快速入门：
 
 ```bash
-npx skills add wangml1e4/skills-zh-CN --skill=grill-me
+npx skills add wangml1e4/matt-pocock-skills-CN --skill=grill-me
 ```
 
 ```bash

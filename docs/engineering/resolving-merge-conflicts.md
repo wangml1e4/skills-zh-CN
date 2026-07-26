@@ -1,7 +1,7 @@
 快速入门：
 
 ```bash
-npx skills add wangml1e4/skills-zh-CN --skill=resolving-merge-conflicts
+npx skills add wangml1e4/matt-pocock-skills-CN --skill=resolving-merge-conflicts
 ```
 
 ```bash

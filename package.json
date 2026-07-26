@@ -1,11 +1,11 @@
 {
-  "name": "skills-zh-cn",
+  "name": "matt-pocock-skills-cn",
   "version": "1.2.0",
   "private": true,
   "description": "面向中文用户的 Agent Skills 技能库（非官方中文本地化）",
   "repository": {
     "type": "git",
-    "url": "https://github.com/wangml1e4/skills-zh-CN"
+    "url": "https://github.com/wangml1e4/matt-pocock-skills-CN"
   },
   "license": "MIT",
   "scripts": {

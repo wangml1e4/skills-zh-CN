@@ -1,7 +1,7 @@
 快速入门：
 
 ```bash
-npx skills add wangml1e4/skills-zh-CN --skill=codebase-design
+npx skills add wangml1e4/matt-pocock-skills-CN --skill=codebase-design
 ```
 
 ```bash

@@ -1,4 +1,4 @@
-# 中文 Agent Skills
+# matt-pocock-skills—CN
 
 面向中文用户的 Agent Skills 技能库：用更清晰的流程帮助你规划工作、编写代码、学习新知识，以及构建自己的 Skill。
 
@@ -14,17 +14,17 @@
 
 ## 安装
 
-可使用 `wangml1e4/skills-zh-CN` 安装单个技能或完整技能集：
+可使用 `wangml1e4/matt-pocock-skills-CN` 安装单个技能或完整技能集：
 
 ```bash
-npx skills@latest add wangml1e4/skills-zh-CN --skill=writing-great-skills
+npx skills@latest add wangml1e4/matt-pocock-skills-CN --skill=writing-great-skills
 ```
 
 Claude Code 用户也可以通过此仓库的插件市场安装：
 
 ```text
-/plugin marketplace add wangml1e4/skills-zh-CN
-/plugin install skills-zh-cn@skills-zh-cn
+/plugin marketplace add wangml1e4/matt-pocock-skills-CN
+/plugin install matt-pocock-skills-cn@matt-pocock-skills-cn
 ```
 
 ## 如何选择

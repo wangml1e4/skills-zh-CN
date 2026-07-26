@@ -1,15 +1,15 @@
 {
-  "name": "skills-zh-cn",
+  "name": "matt-pocock-skills-cn",
   "owner": {
     "name": "Skills 中文社区",
     "url": "https://github.com/wangml1e4"
   },
-  "description": "面向中文用户的 Agent Skills 技能库，可作为 Claude Code 插件安装。",
+  "description": "matt-pocock-skills—CN：面向中文用户的 Agent Skills 技能库，可作为 Claude Code 插件安装。",
   "plugins": [
     {
-      "name": "skills-zh-cn",
+      "name": "matt-pocock-skills-cn",
       "source": "./",
-      "description": "中文 Agent Skills：写 Skill、工程实践、学习与日常工作流。",
+      "description": "matt-pocock-skills—CN：写 Skill、工程实践、学习与日常工作流。",
       "category": "engineering",
       "keywords": [
         "中文",
